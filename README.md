@@ -14,10 +14,10 @@ Your library and search history are stored locally, without an account. Searchin
 
 ## Screenshots
 
-| Home | Search | Library | Share Studio | Settings |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/home.png" alt="Home screen" width="150" /> | <img src="docs/screenshots/search.png" alt="Search screen" width="150" /> | <img src="docs/screenshots/library.png" alt="Library screen" width="150" /> | <img src="docs/screenshots/share-studio.png" alt="Share Studio screen" width="150" /> | <img src="docs/screenshots/settings.png" alt="Settings screen" width="150" /> |
-| Rediscover recently viewed songs. | Find songs and their lyrics. | Keep favourite songs and saved lines. | Create and share lyric cards. | Make Aftertone your own. |
+| Home | Search | Lyrics | Library | Share Studio | Settings | About |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" alt="Home screen" width="150" /> | <img src="docs/screenshots/search.png" alt="Search screen" width="150" /> | <img src="docs/screenshots/lyrics.png" alt="Lyrics screen" width="150" /> | <img src="docs/screenshots/library.png" alt="Library screen" width="150" /> | <img src="docs/screenshots/share-studio.png" alt="Share Studio screen" width="150" /> | <img src="docs/screenshots/settings.png" alt="Settings screen" width="150" /> | <img src="docs/screenshots/about.png" alt="About screen" width="150" /> |
+| Rediscover songs. | Find lyrics. | Read and select lyrics. | Save songs and lines. | Create lyric cards. | Personalise Aftertone. | App information. |
 
 ## Getting started
 
