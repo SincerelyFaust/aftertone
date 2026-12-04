@@ -6,13 +6,11 @@
 
 ## Features
 
-- Search songs, artists and albums through [LRCLIB](https://lrclib.net/).
-- Read lyrics, save favourite songs and keep meaningful excerpts.
-- Revisit recent searches and recently viewed songs.
-- Create square, portrait and story-sized lyric cards to save or share.
-- Use light, dark or system appearance in English (UK) or Croatian.
+- Discover songs by title, artist or album and read their lyrics.
+- Build a personal library of favourite songs and saved lyric excerpts.
+- Turn meaningful lyrics into shareable cards in square, portrait and story formats.
 
-Your library, search history and preferences are stored locally. No Aftertone account or backend is required. Searches and uncached lyrics require an internet connection.
+Your library and search history are stored locally, without an account. Searching and retrieving uncached lyrics require an internet connection.
 
 ## Getting started
 
