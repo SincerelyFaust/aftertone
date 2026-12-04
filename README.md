@@ -14,15 +14,10 @@ Your library and search history are stored locally, without an account. Searchin
 
 ## Screenshots
 
-<div align="center">
-  <img src="docs/screenshots/home.png" alt="Home" width="180" />
-  <img src="docs/screenshots/search.png" alt="Search" width="180" />
-  <img src="docs/screenshots/library.png" alt="Library" width="180" />
-</div>
-<div align="center">
-  <img src="docs/screenshots/share-studio.png" alt="Share Studio" width="180" />
-  <img src="docs/screenshots/settings.png" alt="Settings" width="180" />
-</div>
+| Home | Search | Library | Share Studio | Settings |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" alt="Home screen" width="150" /> | <img src="docs/screenshots/search.png" alt="Search screen" width="150" /> | <img src="docs/screenshots/library.png" alt="Library screen" width="150" /> | <img src="docs/screenshots/share-studio.png" alt="Share Studio screen" width="150" /> | <img src="docs/screenshots/settings.png" alt="Settings screen" width="150" /> |
+| Rediscover recently viewed songs. | Find songs and their lyrics. | Keep favourite songs and saved lines. | Create and share lyric cards. | Make Aftertone your own. |
 
 ## Getting started
 
