@@ -1,0 +1,109 @@
+import 'package:aftertone/src/widgets/app_skeleton.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Same leading thumbnail and text arrangement as a real SongTile.
+class SongTileSkeleton extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+    child: Row(
+      children: [
+        AppSkeletonBlock(width: 52, height: 52, radius: 14),
+        SizedBox(width: 16),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppSkeletonLine(fraction: 0.72, height: 16),
+              SizedBox(height: 8),
+              AppSkeletonLine(fraction: 0.48, height: 12),
+            ],
+          ),
+        ),
+        SizedBox(width: 20),
+        AppSkeletonBlock(width: 16, height: 16),
+      ],
+    ),
+  );
+}
+
+/// Inline song placeholders for an already scrollable parent (e.g. Home).
+class SongListSkeleton extends StatelessWidget {
+  const new({super.key, this.count = 4, this.separated = false});
+
+  final int count;
+  final bool separated;
+
+  @override
+  Widget build(BuildContext context) => AppSkeleton(
+    child: Column(
+      children: [
+        for (var index = 0; index < count; index++) ...[
+          if (separated && index != 0) const Divider(),
+          const SongTileSkeleton(),
+        ],
+      ],
+    ),
+  );
+}
+
+class LyricsReaderSkeleton extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    top: false,
+    bottom: false,
+    child: ListView(
+      physics: const ScrollPhysics(),
+      padding: EdgeInsets.fromLTRB(
+        20,
+        8,
+        20,
+        24 + MediaQuery.paddingOf(context).bottom,
+      ),
+      children: const [
+        AppSkeleton(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AppSkeletonLine(fraction: 0.78, height: 34),
+              SizedBox(height: 12),
+              AppSkeletonLine(fraction: 0.46, height: 20),
+              SizedBox(height: 8),
+              AppSkeletonLine(fraction: 0.58),
+              SizedBox(height: 30),
+              AppSkeletonLine(fraction: 0.52, height: 12),
+              SizedBox(height: 24),
+              _StanzaSkeleton(fractions: [0.88, 0.70, 0.94, 0.57]),
+              SizedBox(height: 30),
+              _StanzaSkeleton(fractions: [0.74, 0.91, 0.64, 0.82]),
+              SizedBox(height: 30),
+              _StanzaSkeleton(fractions: [0.92, 0.67, 0.79, 0.53]),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _StanzaSkeleton extends StatelessWidget {
+  const new({required this.fractions});
+
+  final List<double> fractions;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      for (final fraction in fractions)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 9),
+          child: AppSkeletonLine(fraction: fraction, height: 20),
+        ),
+    ],
+  );
+}

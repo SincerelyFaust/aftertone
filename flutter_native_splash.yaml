@@ -1,0 +1,135 @@
+# dart run flutter_native_splash:create
+#
+# Restore the default splash screen:
+# dart run flutter_native_splash:remove
+
+flutter_native_splash:
+  # Platforms
+  android: true
+  ios: true
+  web: false
+
+  # ============================================================
+  # GENERAL CONFIGURATION (EXCEPT ANDROID 12+)
+  # ============================================================
+
+  # Background colors.
+  # Specify either a background color or a background image.
+  color: "#101113"
+  color_dark: "#101113"
+
+  # Platform-specific background color overrides.
+  # color_android: "#101113"
+  # color_dark_android: "#101113"
+  # color_ios: "#101113"
+  # color_dark_ios: "#101113"
+  # color_web: "#101113"
+  # color_dark_web: "#101113"
+
+  # Background images.
+  # Remove the corresponding background color before enabling.
+  # background_image: assets/background.png
+  # background_image_dark: assets/background-dark.png
+
+  # Platform-specific background images.
+  # background_image_android: assets/background-android.png
+  # background_image_dark_android: assets/background-android-dark.png
+  # background_image_ios: assets/background-ios.png
+  # background_image_dark_ios: assets/background-ios-dark.png
+  # background_image_web: assets/background-web.png
+  # background_image_dark_web: assets/background-web-dark.png
+
+  # Splash images.
+  # PNG artwork should be prepared at 4x pixel density.
+  image: assets/branding/splash/splash-light.png
+  image_dark: assets/branding/splash/splash-dark.png
+
+  # Platform-specific splash image overrides.
+  # image_android: assets/splash-android.png
+  # image_dark_android: assets/splash-android-dark.png
+  # image_ios: assets/splash-ios.png
+  # image_dark_ios: assets/splash-ios-dark.png
+  # image_web: assets/splash-web.png
+  # image_dark_web: assets/splash-web-dark.png
+
+  # Image alignment (defaults to center).
+  # https://developer.android.com/reference/android/view/Gravity
+  # android_gravity: center
+
+  # https://developer.apple.com/documentation/uikit/uiview/contentmode
+  # ios_content_mode: center
+
+  # Web image modes: center, contain, stretch, cover.
+  # web_image_mode: center
+
+  # Optional branding artwork.
+  # branding: assets/branding.png
+  # branding_dark: assets/branding-dark.png
+
+  # Platform-specific branding overrides.
+  # branding_android: assets/branding-android.png
+  # branding_dark_android: assets/branding-android-dark.png
+  # branding_ios: assets/branding-ios.png
+  # branding_dark_ios: assets/branding-ios-dark.png
+  # branding_web: assets/branding-web.png
+  # branding_dark_web: assets/branding-web-dark.png
+
+  # Branding alignment: bottom, bottomRight, bottomLeft.
+  # branding_mode: bottom
+
+  # Branding bottom padding (defaults to 0).
+  # branding_bottom_padding: 24
+  # branding_bottom_padding_android: 24
+  # branding_bottom_padding_ios: 24
+
+  # Android screen orientation.
+  # https://developer.android.com/guide/topics/manifest/activity-element#screen
+  # android_screen_orientation: sensorLandscape
+
+  # Minimum Android SDK version.
+  # Allows the generator to optimize native resources.
+  # android_min_sdk: 24
+
+  # Fullscreen splash screen (defaults to false).
+  # fullscreen: false
+
+  # Custom iOS Info.plist locations.
+  # Only necessary when using nonstandard plist files.
+  # info_plist_files:
+  #   - ios/Runner/Info-Debug.plist
+  #   - ios/Runner/Info-Release.plist
+
+  # ============================================================
+  # ANDROID 12+ CONFIGURATION
+  # ============================================================
+
+  # Android 12+ uses a separate native splash screen API.
+  # https://developer.android.com/guide/topics/ui/splash-screen
+
+  android_12:
+    # Window background colors.
+    color: "#101113"
+    color_dark: "#101113"
+
+    # Centered splash icon.
+    #
+    # Without icon background:
+    #   Canvas: 1152x1152 px
+    #   Safe circular area: 768 px diameter
+    #
+    # With icon background:
+    #   Canvas: 960x960 px
+    #   Safe circular area: 640 px diameter
+    #
+    # Artwork outside the safe area may be masked.
+    # The launcher icon is used when no image is specified.
+    image: assets/branding/splash/android12-light.png
+    image_dark: assets/branding/splash/android12-dark.png
+
+    # Optional background colors behind the splash icon.
+    # icon_background_color: "#101113"
+    # icon_background_color_dark: "#101113"
+
+    # Optional branding artwork (800x320 px).
+    # branding: assets/branding.png
+    # branding_dark: assets/branding-dark.png

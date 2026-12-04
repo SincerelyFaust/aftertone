@@ -1,0 +1,252 @@
+import 'dart:async';
+
+import 'package:aftertone/src/core/extensions/context_extensions.dart';
+import 'package:aftertone/src/core/localization/generated/strings.g.dart';
+import 'package:aftertone/src/features/library/models/library_data.dart';
+import 'package:aftertone/src/features/library/providers/library_provider.dart';
+import 'package:aftertone/src/features/lyrics/models/song.dart';
+import 'package:aftertone/src/features/lyrics/providers/lyrics_providers.dart';
+import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
+import 'package:aftertone/src/widgets/app_back_button.dart';
+import 'package:aftertone/src/widgets/app_state_view.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+class LyricsScreen extends ConsumerWidget {
+  const new({super.key, required this.id});
+  final int? id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.lyrics;
+    final songId = id;
+    return songId == null
+        ? _empty(context, t.missingSong)
+        : ref
+              .watch(songProvider(songId))
+              .when(
+                loading: () => Scaffold(
+                  appBar: AppBar(
+                    leading: const AppBackButton(fallbackPath: '/search'),
+                  ),
+                  body: const LyricsReaderSkeleton(),
+                ),
+                error: (_, _) => Scaffold(
+                  appBar: AppBar(
+                    leading: const AppBackButton(fallbackPath: '/search'),
+                  ),
+                  body: AppErrorView(
+                    message: t.networkError,
+                    onRetry: () => ref.invalidate(songProvider(songId)),
+                  ),
+                ),
+                data: (value) => value == null
+                    ? _empty(context, t.missingSong)
+                    : _LyricsReader(key: ValueKey(value.id), song: value),
+              );
+  }
+
+  Widget _empty(BuildContext context, String message) => Scaffold(
+    appBar: AppBar(leading: const AppBackButton(fallbackPath: '/search')),
+    body: AppStateView(icon: Icons.music_off, title: message),
+  );
+}
+
+class _LyricsReader extends ConsumerStatefulWidget {
+  const new({super.key, required this.song});
+  final Song song;
+  @override
+  ConsumerState<_LyricsReader> createState() => _LyricsReaderState();
+}
+
+class _LyricsReaderState extends ConsumerState<_LyricsReader> {
+  final Set<int> _selected = {};
+  late final List<String> _lines = widget.song.lyrics.split('\n');
+  String get _selection => (_selected.toList()..sort())
+      .map((index) => _lines[index].trim())
+      .join('\n');
+  SavedLines get _savedLines =>
+      SavedLines(song: widget.song.metadata, text: _selection);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_recordView());
+    });
+  }
+
+  Future<void> _recordView() async {
+    try {
+      await ref.read(libraryProvider.notifier).view(widget.song);
+    } on Object {
+      if (mounted) context.showMessage(context.t.lyrics.saveError);
+    }
+  }
+
+  void _toggle(int index) {
+    if (_selected.contains(index)) {
+      setState(() => _selected.remove(index));
+      return;
+    }
+    if (_selected.length >= 8 ||
+        _selection.length + _lines[index].length + 1 > 400) {
+      context.showMessage(context.t.lyrics.selectionLimit);
+      return;
+    }
+    setState(() => _selected.add(index));
+  }
+
+  Future<void> _save() async {
+    final selection = _savedLines;
+    try {
+      await ref.read(libraryProvider.notifier).saveLines(selection);
+      if (mounted) context.showMessage(context.t.lyrics.savedMessage);
+    } on Object {
+      if (mounted) context.showMessage(context.t.lyrics.saveError);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t.lyrics;
+    final song = widget.song;
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    final favourite =
+        ref
+            .watch(libraryProvider)
+            .asData
+            ?.value
+            .favourites
+            .any((item) => item.id == song.id) ??
+        false;
+    return Scaffold(
+      appBar: AppBar(
+        leading: const AppBackButton(fallbackPath: '/search'),
+        actions: [
+          IconButton(
+            tooltip: favourite ? t.unfavourite : t.favourite,
+            icon: Icon(
+              favourite
+                  ? Icons.bookmark_rounded
+                  : Icons.bookmark_border_rounded,
+            ),
+            onPressed: () async {
+              try {
+                await ref.read(libraryProvider.notifier).toggleFavourite(song);
+              } on Object {
+                if (context.mounted) context.showMessage(t.saveError);
+              }
+            },
+          ),
+        ],
+      ),
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: ListView(
+          physics: const ScrollPhysics(),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            8,
+            20,
+            24 + (_selected.isEmpty ? MediaQuery.paddingOf(context).bottom : 0),
+          ),
+          children: [
+            Text(
+              song.trackName,
+              style: text.headlineLarge?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              song.artistName,
+              style: text.titleMedium?.copyWith(color: scheme.primary),
+            ),
+            if (song.albumName.isNotEmpty)
+              Text(song.albumName, style: text.bodyMedium),
+            const SizedBox(height: 30),
+            if (song.instrumental || song.lyrics.isEmpty)
+              AppStateView(
+                icon: Icons.music_off,
+                title: song.instrumental ? t.instrumental : t.noLyrics,
+              )
+            else ...[
+              Text(
+                t.selectHint,
+                style: text.labelMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 18),
+              for (var index = 0; index < _lines.length; index++)
+                if (_lines[index].trim().isEmpty)
+                  const SizedBox(height: 22)
+                else
+                  Semantics(
+                    selected: _selected.contains(index),
+                    button: true,
+                    child: Material(
+                      color: _selected.contains(index)
+                          ? scheme.primaryContainer
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(10),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(10),
+                        onTap: () => _toggle(index),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 7,
+                            horizontal: 8,
+                          ),
+                          child: Text(
+                            _lines[index],
+                            style: text.titleLarge?.copyWith(
+                              height: 1.4,
+                              color: _selected.contains(index)
+                                  ? scheme.onPrimaryContainer
+                                  : scheme.onSurface,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+            ],
+          ],
+        ),
+      ),
+      bottomNavigationBar: _selected.isEmpty
+          ? null
+          : SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                child: Row(
+                  children: [
+                    IconButton(
+                      tooltip: t.clearSelection,
+                      onPressed: () => setState(_selected.clear),
+                      icon: const Icon(Icons.close),
+                    ),
+                    IconButton(
+                      tooltip: t.saveLines,
+                      onPressed: _save,
+                      icon: const Icon(Icons.bookmark_add_outlined),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: FilledButton.icon(
+                        onPressed: () =>
+                            context.push('/studio', extra: _savedLines),
+                        icon: const Icon(Icons.auto_awesome_outlined),
+                        label: Text('${t.share} (${_selected.length})'),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
+}

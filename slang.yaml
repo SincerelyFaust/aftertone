@@ -1,0 +1,10 @@
+base_locale: en_GB
+input_directory: lib/src/core/localization
+input_file_pattern: .i18n.json
+output_directory: lib/src/core/localization/generated
+output_file_name: strings.g.dart
+flutter_integration: true
+key_case: camel
+param_case: camel
+lazy: false
+timestamp: false

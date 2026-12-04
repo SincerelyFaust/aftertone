@@ -1,0 +1,218 @@
+import 'dart:async';
+
+import 'package:aftertone/src/core/extensions/context_extensions.dart';
+import 'package:aftertone/src/core/localization/generated/strings.g.dart';
+import 'package:aftertone/src/features/lyrics/models/song_summary.dart';
+import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
+import 'package:aftertone/src/features/lyrics/widgets/song_tile.dart';
+import 'package:aftertone/src/features/search/controllers/search_history_controller.dart';
+import 'package:aftertone/src/features/search/providers/search_history_provider.dart';
+import 'package:aftertone/src/features/search/providers/song_search_provider.dart';
+import 'package:aftertone/src/features/search/widgets/recent_searches.dart';
+import 'package:aftertone/src/navigation/main_navigation_shell.dart';
+import 'package:aftertone/src/widgets/app_scroll_edge_fade.dart';
+import 'package:aftertone/src/widgets/app_search_field.dart';
+import 'package:aftertone/src/widgets/app_state_view.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+class SearchScreen extends ConsumerStatefulWidget {
+  const new({super.key});
+
+  @override
+  ConsumerState<SearchScreen> createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends ConsumerState<SearchScreen> {
+  final _controller = TextEditingController();
+  final _scrollController = ScrollController();
+  Timer? _historyTimer;
+  String _query = '';
+
+  void _onChanged(String value) {
+    final query = value.trim();
+    if (query == _query) return;
+
+    _historyTimer?.cancel();
+    setState(() => _query = query);
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
+    MainNavigationRevealNotification(context).dispatch(context);
+  }
+
+  Future<void> _updateHistory(
+    Future<void> Function(SearchHistoryController) update,
+  ) async {
+    try {
+      await update(ref.read(searchHistoryProvider.notifier));
+    } on Object {
+      if (mounted) context.showMessage(context.t.lyrics.saveError);
+    }
+  }
+
+  void _recordQuery(String query) {
+    _historyTimer?.cancel();
+    if (query.isEmpty) return;
+    unawaited(_updateHistory((controller) => controller.record(query)));
+  }
+
+  void _onSubmitted(String value) {
+    _onChanged(value);
+    _recordQuery(_query);
+    context.unfocusKeyboard();
+  }
+
+  void _repeatSearch(String query) {
+    _controller.value = TextEditingValue(
+      text: query,
+      selection: TextSelection.collapsed(offset: query.length),
+    );
+    _onSubmitted(query);
+  }
+
+  @override
+  void dispose() {
+    _historyTimer?.cancel();
+    _scrollController.dispose();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t.lyrics;
+    final query = _query;
+
+    if (query.isNotEmpty) {
+      ref.listen(songSearchProvider(query), (_, next) {
+        // Remember settled queries rather than every intermediate keystroke.
+        _historyTimer?.cancel();
+        if (next is AsyncData<List<SongSummary>>) {
+          _historyTimer = Timer(const Duration(milliseconds: 1200), () {
+            if (mounted && _query == query) _recordQuery(query);
+          });
+        }
+      });
+    }
+
+    return Scaffold(
+      appBar: AppBar(title: Text(t.search)),
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            children: [
+              AppSearchField(
+                controller: _controller,
+                hintText: t.searchHint,
+                onChanged: _onChanged,
+                onSubmitted: _onSubmitted,
+                showSubmitButton: false,
+              ),
+              Expanded(
+                child: query.isEmpty
+                    ? _buildHistory(context)
+                    : _buildResults(context, query),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  EdgeInsets _listPadding(BuildContext context) =>
+      EdgeInsets.only(top: 12, bottom: mainNavigationBottomPadding(context));
+
+  Widget _scrollContent(BuildContext context, Widget child) =>
+      AppScrollEdgeFade(
+        key: ValueKey(child.runtimeType),
+        child: ListView(
+          controller: _scrollController,
+          physics: const ScrollPhysics(),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: _listPadding(context),
+          children: [child],
+        ),
+      );
+
+  Widget _buildHistory(BuildContext context) {
+    final t = context.t.lyrics;
+    return ref
+        .watch(searchHistoryProvider)
+        .when(
+          loading: () => _scrollContent(context, const SongListSkeleton()),
+          error: (_, _) => MainNavigationRevealOnMount(
+            child: AppErrorView(
+              message: t.saveError,
+              onRetry: () => ref.invalidate(searchHistoryProvider),
+            ),
+          ),
+          data: (queries) => queries.isEmpty
+              ? MainNavigationRevealOnMount(
+                  child: AppStateView(
+                    icon: Icons.search_rounded,
+                    title: t.searchPrompt,
+                  ),
+                )
+              : _scrollContent(
+                  context,
+                  RecentSearches(
+                    queries: queries,
+                    onSearch: _repeatSearch,
+                    onRemove: (query) => unawaited(
+                      _updateHistory((controller) => controller.remove(query)),
+                    ),
+                    onClear: () => unawaited(
+                      _updateHistory((controller) => controller.clear()),
+                    ),
+                  ),
+                ),
+        );
+  }
+
+  Widget _buildResults(BuildContext context, String query) {
+    final t = context.t.lyrics;
+    return ref
+        .watch(songSearchProvider(query))
+        .when(
+          skipLoadingOnRefresh: false,
+          skipLoadingOnReload: false,
+          loading: () => _scrollContent(
+            context,
+            const SongListSkeleton(count: 7, separated: true),
+          ),
+          error: (_, _) => MainNavigationRevealOnMount(
+            child: AppErrorView(
+              message: t.networkError,
+              onRetry: () => ref.invalidate(songSearchProvider(query)),
+            ),
+          ),
+          data: (songs) => songs.isEmpty
+              ? MainNavigationRevealOnMount(
+                  child: AppStateView(
+                    icon: Icons.music_off_rounded,
+                    title: t.noResults,
+                    description: t.tryDifferent,
+                  ),
+                )
+              : AppScrollEdgeFade(
+                  key: ValueKey(query),
+                  child: ListView.separated(
+                    controller: _scrollController,
+                    physics: const ScrollPhysics(),
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    padding: _listPadding(context),
+                    itemCount: songs.length,
+                    separatorBuilder: (_, _) => const Divider(),
+                    itemBuilder: (_, index) => SongTile(
+                      song: songs[index].metadata,
+                      onOpen: () => _recordQuery(query),
+                    ),
+                  ),
+                ),
+        );
+  }
+}

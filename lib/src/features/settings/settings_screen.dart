@@ -1,0 +1,102 @@
+import 'package:aftertone/src/core/localization/generated/strings.g.dart';
+import 'package:aftertone/src/features/settings/widgets/language_selector.dart';
+import 'package:aftertone/src/features/settings/widgets/theme_mode_selector.dart';
+import 'package:aftertone/src/widgets/app_back_button.dart';
+import 'package:aftertone/src/widgets/app_section_heading.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+class SettingsScreen extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t.settings;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Scaffold(
+      appBar: AppBar(
+        leading: const AppBackButton(fallbackPath: '/'),
+        titleSpacing: 8,
+        title: Text(t.title),
+      ),
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: ListView(
+          physics: const ScrollPhysics(),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            12,
+            20,
+            36 + MediaQuery.paddingOf(context).bottom,
+          ),
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Row(
+                children: [
+                  Image.asset(
+                    'assets/branding/aftertone-logomark.png',
+                    width: 58,
+                    height: 58,
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'aftertone.',
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            color: scheme.onSurface,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          t.tagline,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 32),
+            AppSectionHeading(t.appearance, subtitle: t.themeDescription),
+            const SizedBox(height: 14),
+            const ThemeModeSelector(),
+            const SizedBox(height: 32),
+            AppSectionHeading(t.language, subtitle: t.languageDescription),
+            const SizedBox(height: 14),
+            const LanguageSelector(),
+            const SizedBox(height: 24),
+            AppSectionHeading(t.information),
+            const SizedBox(height: 14),
+            Card(
+              color: scheme.surfaceContainerLow,
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                leading: Icon(
+                  Icons.info_outline_rounded,
+                  color: scheme.primary,
+                ),
+                title: Text(t.about, style: theme.textTheme.titleMedium),
+                subtitle: Text(t.aboutSubtitle),
+                trailing: const Icon(Icons.arrow_forward_rounded),
+                onTap: () => context.push('/settings/about'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
