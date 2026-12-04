@@ -12,6 +12,18 @@
 
 Your library and search history are stored locally, without an account. Searching and retrieving uncached lyrics require an internet connection.
 
+## Screenshots
+
+<div align="center">
+  <img src="docs/screenshots/home.png" alt="Home" width="180" />
+  <img src="docs/screenshots/search.png" alt="Search" width="180" />
+  <img src="docs/screenshots/library.png" alt="Library" width="180" />
+</div>
+<div align="center">
+  <img src="docs/screenshots/share-studio.png" alt="Share Studio" width="180" />
+  <img src="docs/screenshots/settings.png" alt="Settings" width="180" />
+</div>
+
 ## Getting started
 
 Aftertone is a personal, source-only project for Android and iOS. No prebuilt downloads or app-store releases are provided.
