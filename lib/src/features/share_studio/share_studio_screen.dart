@@ -15,6 +15,7 @@ import 'package:aftertone/src/features/share_studio/widgets/share_options_sheet.
 import 'package:aftertone/src/widgets/app_activity_indicator.dart';
 import 'package:aftertone/src/widgets/app_back_button.dart';
 import 'package:aftertone/src/widgets/app_logotype.dart';
+import 'package:aftertone/src/widgets/app_scroll_edge_fade.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -139,94 +140,97 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
       body: SafeArea(
         top: false,
         bottom: false,
-        child: ListView(
-          physics: const ScrollPhysics(),
-          controller: _scrollController,
-          padding: const EdgeInsets.all(20),
-          children: [
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 340),
-                child: AspectRatio(
-                  aspectRatio: _format.aspectRatio,
-                  child: FittedBox(
-                    child: RepaintBoundary(
-                      key: _previewKey,
-                      child: SizedBox(
-                        width: LyricCardFormat.logicalWidth,
-                        height: _format.logicalHeight,
-                        child: LyricCard(
-                          selection: selection,
-                          background: background,
-                          accent: accent,
-                          foreground: foreground,
-                          fontSize: _font,
+        child: AppScrollEdgeFade(
+          fadeBottom: true,
+          child: ListView(
+            physics: const ScrollPhysics(),
+            controller: _scrollController,
+            padding: const EdgeInsets.all(20),
+            children: [
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 340),
+                  child: AspectRatio(
+                    aspectRatio: _format.aspectRatio,
+                    child: FittedBox(
+                      child: RepaintBoundary(
+                        key: _previewKey,
+                        child: SizedBox(
+                          width: LyricCardFormat.logicalWidth,
+                          height: _format.logicalHeight,
+                          child: LyricCard(
+                            selection: selection,
+                            background: background,
+                            accent: accent,
+                            foreground: foreground,
+                            fontSize: _font,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(height: 24),
-            Text(t.palette, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 10,
-              children: [
-                for (var index = 0; index < _palettes.length; index++)
-                  ChoiceChip(
-                    label: SizedBox(
-                      width: 25,
-                      height: 25,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: _palettes[index].$1,
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: _palettes[index].$2,
-                            width: 3,
+              const SizedBox(height: 24),
+              Text(t.palette, style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 10,
+                children: [
+                  for (var index = 0; index < _palettes.length; index++)
+                    ChoiceChip(
+                      label: SizedBox(
+                        width: 25,
+                        height: 25,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: _palettes[index].$1,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: _palettes[index].$2,
+                              width: 3,
+                            ),
                           ),
                         ),
                       ),
+                      selected: _palette == index,
+                      onSelected: _sharing
+                          ? null
+                          : (_) => setState(() => _palette = index),
                     ),
-                    selected: _palette == index,
-                    onSelected: _sharing
-                        ? null
-                        : (_) => setState(() => _palette = index),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 18),
-            Text(t.format, style: Theme.of(context).textTheme.titleMedium),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final format in LyricCardFormat.values)
-                  ChoiceChip(
-                    label: Text(format.label(context)),
-                    selected: _format == format,
-                    onSelected: _sharing
-                        ? null
-                        : (_) => setState(() => _format = format),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 18),
-            Text(t.fontSize, style: Theme.of(context).textTheme.titleMedium),
-            SizedBox(
-              width: double.infinity,
-              child: Slider(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                value: _font,
-                min: 16,
-                max: 32,
-                onChanged: _sharing
-                    ? null
-                    : (value) => setState(() => _font = value),
+                ],
               ),
-            ),
-          ],
+              const SizedBox(height: 18),
+              Text(t.format, style: Theme.of(context).textTheme.titleMedium),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final format in LyricCardFormat.values)
+                    ChoiceChip(
+                      label: Text(format.label(context)),
+                      selected: _format == format,
+                      onSelected: _sharing
+                          ? null
+                          : (_) => setState(() => _format = format),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              Text(t.fontSize, style: Theme.of(context).textTheme.titleMedium),
+              SizedBox(
+                width: double.infinity,
+                child: Slider(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  value: _font,
+                  min: 16,
+                  max: 32,
+                  onChanged: _sharing
+                      ? null
+                      : (value) => setState(() => _font = value),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: SafeArea(

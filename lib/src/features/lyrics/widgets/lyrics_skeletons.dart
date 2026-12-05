@@ -1,3 +1,4 @@
+import 'package:aftertone/src/widgets/app_scroll_edge_fade.dart';
 import 'package:aftertone/src/widgets/app_skeleton.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -56,36 +57,38 @@ class LyricsReaderSkeleton extends StatelessWidget {
   Widget build(BuildContext context) => SafeArea(
     top: false,
     bottom: false,
-    child: ListView(
-      physics: const ScrollPhysics(),
-      padding: EdgeInsets.fromLTRB(
-        20,
-        8,
-        20,
-        24 + MediaQuery.paddingOf(context).bottom,
-      ),
-      children: const [
-        AppSkeleton(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppSkeletonLine(fraction: 0.78, height: 34),
-              SizedBox(height: 12),
-              AppSkeletonLine(fraction: 0.46, height: 20),
-              SizedBox(height: 8),
-              AppSkeletonLine(fraction: 0.58),
-              SizedBox(height: 30),
-              AppSkeletonLine(fraction: 0.52, height: 12),
-              SizedBox(height: 24),
-              _StanzaSkeleton(fractions: [0.88, 0.70, 0.94, 0.57]),
-              SizedBox(height: 30),
-              _StanzaSkeleton(fractions: [0.74, 0.91, 0.64, 0.82]),
-              SizedBox(height: 30),
-              _StanzaSkeleton(fractions: [0.92, 0.67, 0.79, 0.53]),
-            ],
-          ),
+    child: AppScrollEdgeFade(
+      child: ListView(
+        physics: const ScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(
+          20,
+          8,
+          20,
+          24 + MediaQuery.paddingOf(context).bottom,
         ),
-      ],
+        children: const [
+          AppSkeleton(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppSkeletonLine(fraction: 0.78, height: 34),
+                SizedBox(height: 12),
+                AppSkeletonLine(fraction: 0.46, height: 20),
+                SizedBox(height: 8),
+                AppSkeletonLine(fraction: 0.58),
+                SizedBox(height: 30),
+                AppSkeletonLine(fraction: 0.52, height: 12),
+                SizedBox(height: 24),
+                _StanzaSkeleton(fractions: [0.88, 0.70, 0.94, 0.57]),
+                SizedBox(height: 30),
+                _StanzaSkeleton(fractions: [0.74, 0.91, 0.64, 0.82]),
+                SizedBox(height: 30),
+                _StanzaSkeleton(fractions: [0.92, 0.67, 0.79, 0.53]),
+              ],
+            ),
+          ),
+        ],
+      ),
     ),
   );
 }

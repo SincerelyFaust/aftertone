@@ -1,4 +1,5 @@
 import 'package:aftertone/src/widgets/app_back_button.dart';
+import 'package:aftertone/src/widgets/app_scroll_edge_fade.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Consistent padding and navigation chrome for Settings destination pages.
@@ -18,15 +19,17 @@ class SettingsDetailScaffold extends StatelessWidget {
     body: SafeArea(
       top: false,
       bottom: false,
-      child: ListView(
-        physics: const ScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(
-          20,
-          16,
-          20,
-          36 + MediaQuery.paddingOf(context).bottom,
+      child: AppScrollEdgeFade(
+        child: ListView(
+          physics: const ScrollPhysics(),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            16,
+            20,
+            36 + MediaQuery.paddingOf(context).bottom,
+          ),
+          children: children,
         ),
-        children: children,
       ),
     ),
   );

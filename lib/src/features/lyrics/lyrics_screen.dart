@@ -8,6 +8,7 @@ import 'package:aftertone/src/features/lyrics/models/song.dart';
 import 'package:aftertone/src/features/lyrics/providers/lyrics_providers.dart';
 import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
 import 'package:aftertone/src/widgets/app_back_button.dart';
+import 'package:aftertone/src/widgets/app_scroll_edge_fade.dart';
 import 'package:aftertone/src/widgets/app_state_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -146,75 +147,83 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
       body: SafeArea(
         top: false,
         bottom: false,
-        child: ListView(
-          physics: const ScrollPhysics(),
-          padding: EdgeInsets.fromLTRB(
-            20,
-            8,
-            20,
-            24 + (_selected.isEmpty ? MediaQuery.paddingOf(context).bottom : 0),
-          ),
-          children: [
-            Text(
-              song.trackName,
-              style: text.headlineLarge?.copyWith(fontWeight: FontWeight.w800),
+        child: AppScrollEdgeFade(
+          fadeBottom: _selected.isNotEmpty,
+          child: ListView(
+            physics: const ScrollPhysics(),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              8,
+              20,
+              24 +
+                  (_selected.isEmpty
+                      ? MediaQuery.paddingOf(context).bottom
+                      : 0),
             ),
-            const SizedBox(height: 8),
-            Text(
-              song.artistName,
-              style: text.titleMedium?.copyWith(color: scheme.primary),
-            ),
-            if (song.albumName.isNotEmpty)
-              Text(song.albumName, style: text.bodyMedium),
-            const SizedBox(height: 30),
-            if (song.instrumental || song.lyrics.isEmpty)
-              AppStateView(
-                icon: Icons.music_off,
-                title: song.instrumental ? t.instrumental : t.noLyrics,
-              )
-            else ...[
+            children: [
               Text(
-                t.selectHint,
-                style: text.labelMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
+                song.trackName,
+                style: text.headlineLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
                 ),
               ),
-              const SizedBox(height: 18),
-              for (var index = 0; index < _lines.length; index++)
-                if (_lines[index].trim().isEmpty)
-                  const SizedBox(height: 22)
-                else
-                  Semantics(
-                    selected: _selected.contains(index),
-                    button: true,
-                    child: Material(
-                      color: _selected.contains(index)
-                          ? scheme.primaryContainer
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(10),
-                      child: InkWell(
+              const SizedBox(height: 8),
+              Text(
+                song.artistName,
+                style: text.titleMedium?.copyWith(color: scheme.primary),
+              ),
+              if (song.albumName.isNotEmpty)
+                Text(song.albumName, style: text.bodyMedium),
+              const SizedBox(height: 30),
+              if (song.instrumental || song.lyrics.isEmpty)
+                AppStateView(
+                  icon: Icons.music_off,
+                  title: song.instrumental ? t.instrumental : t.noLyrics,
+                )
+              else ...[
+                Text(
+                  t.selectHint,
+                  style: text.labelMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                for (var index = 0; index < _lines.length; index++)
+                  if (_lines[index].trim().isEmpty)
+                    const SizedBox(height: 22)
+                  else
+                    Semantics(
+                      selected: _selected.contains(index),
+                      button: true,
+                      child: Material(
+                        color: _selected.contains(index)
+                            ? scheme.primaryContainer
+                            : Colors.transparent,
                         borderRadius: BorderRadius.circular(10),
-                        onTap: () => _toggle(index),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: 7,
-                            horizontal: 8,
-                          ),
-                          child: Text(
-                            _lines[index],
-                            style: text.titleLarge?.copyWith(
-                              height: 1.4,
-                              color: _selected.contains(index)
-                                  ? scheme.onPrimaryContainer
-                                  : scheme.onSurface,
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(10),
+                          onTap: () => _toggle(index),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 7,
+                              horizontal: 8,
+                            ),
+                            child: Text(
+                              _lines[index],
+                              style: text.titleLarge?.copyWith(
+                                height: 1.4,
+                                color: _selected.contains(index)
+                                    ? scheme.onPrimaryContainer
+                                    : scheme.onSurface,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
       bottomNavigationBar: _selected.isEmpty

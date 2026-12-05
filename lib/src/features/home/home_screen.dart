@@ -8,6 +8,7 @@ import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
 import 'package:aftertone/src/navigation/main_navigation_shell.dart';
 import 'package:aftertone/src/widgets/app_logomark.dart';
 import 'package:aftertone/src/widgets/app_logotype.dart';
+import 'package:aftertone/src/widgets/app_scroll_edge_fade.dart';
 import 'package:aftertone/src/widgets/app_section_heading.dart';
 import 'package:aftertone/src/widgets/app_state_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,44 +43,46 @@ class HomeScreen extends ConsumerWidget {
       body: SafeArea(
         top: false,
         bottom: false,
-        child: ListView(
-          physics: const ScrollPhysics(),
-          padding: EdgeInsets.fromLTRB(
-            20,
-            12,
-            20,
-            mainNavigationBottomPadding(context),
-          ),
-          children: [
-            const HomeDiscoveryCard(),
-            const SizedBox(height: 20),
-            library.when(
-              loading: () => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  const HomeLibrarySkeleton(),
-                  const SizedBox(height: 28),
-                  AppSectionHeading(t.recent),
-                  const SizedBox(height: 10),
-                  const SongListSkeleton(count: 3),
-                ],
-              ),
-              error: (_, _) => AppErrorView(
-                message: t.saveError,
-                onRetry: () => ref.invalidate(libraryProvider),
-              ),
-              data: (data) => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  HomeLibraryPreview(data: data),
-                  const SizedBox(height: 28),
-                  AppSectionHeading(t.recent),
-                  const SizedBox(height: 10),
-                  HomeRecentSongs(songs: data.recent),
-                ],
-              ),
+        child: AppScrollEdgeFade(
+          child: ListView(
+            physics: const ScrollPhysics(),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              12,
+              20,
+              mainNavigationBottomPadding(context),
             ),
-          ],
+            children: [
+              const HomeDiscoveryCard(),
+              const SizedBox(height: 20),
+              library.when(
+                loading: () => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const HomeLibrarySkeleton(),
+                    const SizedBox(height: 28),
+                    AppSectionHeading(t.recent),
+                    const SizedBox(height: 10),
+                    const SongListSkeleton(count: 3),
+                  ],
+                ),
+                error: (_, _) => AppErrorView(
+                  message: t.saveError,
+                  onRetry: () => ref.invalidate(libraryProvider),
+                ),
+                data: (data) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    HomeLibraryPreview(data: data),
+                    const SizedBox(height: 28),
+                    AppSectionHeading(t.recent),
+                    const SizedBox(height: 10),
+                    HomeRecentSongs(songs: data.recent),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
