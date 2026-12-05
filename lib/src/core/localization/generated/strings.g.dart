@@ -1,6 +1,6 @@
 /// Generated file. Do not edit.
 ///
-/// Source: lib/src/core/localization
+/// Source: i18n
 /// To regenerate, run: `dart run slang`
 ///
 /// Locales: 2
