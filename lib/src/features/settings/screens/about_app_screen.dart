@@ -1,6 +1,8 @@
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/core/providers/package_info_provider.dart';
 import 'package:aftertone/src/features/settings/widgets/settings_detail_scaffold.dart';
+import 'package:aftertone/src/widgets/app_logomark.dart';
+import 'package:aftertone/src/widgets/app_logotype.dart';
 import 'package:aftertone/src/widgets/app_section_heading.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,19 +24,9 @@ class AboutAppScreen extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(vertical: 20),
           child: Column(
             children: [
-              Image.asset(
-                'assets/branding/aftertone-logomark.png',
-                width: 84,
-                height: 84,
-              ),
+              const AppLogomark(size: 84),
               const SizedBox(height: 16),
-              Text(
-                'aftertone.',
-                style: theme.textTheme.headlineLarge?.copyWith(
-                  color: scheme.onSurface,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
+              const AppLogotype(height: 32),
               const SizedBox(height: 8),
               Text(
                 t.tagline,
@@ -89,11 +81,7 @@ class AboutAppScreen extends ConsumerWidget {
                   context: context,
                   applicationName: 'Aftertone',
                   applicationVersion: package.version,
-                  applicationIcon: Image.asset(
-                    'assets/branding/aftertone-logomark.png',
-                    width: 56,
-                    height: 56,
-                  ),
+                  applicationIcon: const AppLogomark(size: 56),
                 ),
               ),
             ),

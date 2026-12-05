@@ -2,6 +2,8 @@ import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/features/settings/widgets/language_selector.dart';
 import 'package:aftertone/src/features/settings/widgets/theme_mode_selector.dart';
 import 'package:aftertone/src/widgets/app_back_button.dart';
+import 'package:aftertone/src/widgets/app_logomark.dart';
+import 'package:aftertone/src/widgets/app_logotype.dart';
 import 'package:aftertone/src/widgets/app_section_heading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,23 +38,13 @@ class SettingsScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Row(
                 children: [
-                  Image.asset(
-                    'assets/branding/aftertone-logomark.png',
-                    width: 58,
-                    height: 58,
-                  ),
+                  const AppLogomark(size: 58),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'aftertone.',
-                          style: theme.textTheme.headlineSmall?.copyWith(
-                            color: scheme.onSurface,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
+                        const AppLogotype(height: 24),
                         const SizedBox(height: 4),
                         Text(
                           t.tagline,

@@ -6,6 +6,8 @@ import 'package:aftertone/src/features/home/widgets/home_recent_songs.dart';
 import 'package:aftertone/src/features/library/providers/library_provider.dart';
 import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
 import 'package:aftertone/src/navigation/main_navigation_shell.dart';
+import 'package:aftertone/src/widgets/app_logomark.dart';
+import 'package:aftertone/src/widgets/app_logotype.dart';
 import 'package:aftertone/src/widgets/app_section_heading.dart';
 import 'package:aftertone/src/widgets/app_state_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,15 +24,11 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Row(
+        title: const Row(
           children: [
-            Image.asset(
-              'assets/branding/aftertone-logomark.png',
-              width: 34,
-              height: 34,
-            ),
-            const SizedBox(width: 9),
-            const Text('aftertone.'),
+            AppLogomark(size: 34),
+            SizedBox(width: 9),
+            AppLogotype(height: 22),
           ],
         ),
         actions: [

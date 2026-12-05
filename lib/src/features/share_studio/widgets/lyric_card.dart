@@ -1,4 +1,5 @@
 import 'package:aftertone/src/features/library/models/library_data.dart';
+import 'package:aftertone/src/widgets/app_logotype.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Card layout is independent of the screen width and export scale.
@@ -68,12 +69,10 @@ class LyricCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            Text(
-              'aftertone.',
-              style: TextStyle(
-                color: accent,
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
+            AppLogotype(
+              height: 14,
+              backgroundBrightness: ThemeData.estimateBrightnessForColor(
+                background,
               ),
             ),
           ],

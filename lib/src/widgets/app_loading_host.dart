@@ -1,5 +1,6 @@
 import 'package:aftertone/src/core/loading/app_loading.dart';
 import 'package:aftertone/src/widgets/app_activity_indicator.dart';
+import 'package:aftertone/src/widgets/app_logomark.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Install once using MaterialApp.builder. Covers every route, including
@@ -39,11 +40,7 @@ class AppLoadingHost extends StatelessWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Image.asset(
-                            'assets/branding/aftertone-logomark.png',
-                            width: 44,
-                            height: 44,
-                          ),
+                          const AppLogomark(size: 44),
                           const SizedBox(height: 12),
                           const AppActivityIndicator(size: 30),
                           const SizedBox(height: 16),
