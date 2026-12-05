@@ -2,14 +2,13 @@
   <img src="assets/branding/aftertone-logo.png" alt="Aftertone" width="360" />
   <p><em>Find your words in music.</em></p>
   <p>An open-source lyrics app for discovering songs, saving meaningful lyrics, and creating shareable lyric cards. Built with Flutter.</p>
+  <p>
+    <a href="https://github.com/sincerelyfaust/aftertone/releases/latest/download/Aftertone.apk"><strong>Android (.apk)</strong></a> ·
+    <a href="https://github.com/sincerelyfaust/aftertone/releases/latest/download/Aftertone.ipa"><strong>iOS (.ipa)</strong></a> ·
+    <a href="https://github.com/sincerelyfaust/aftertone/releases">All releases</a>
+  </p>
+  <p><sub>Android: install the APK directly. iOS: unsigned IPA for sideloading with <a href="https://docs.sidestore.io/docs/installation/install">SideStore</a>.</sub></p>
 </div>
-
-## Downloads
-
-- **[Download for Android (.apk)](https://github.com/sincerelyfaust/aftertone/releases/latest/download/Aftertone.apk)** — open the APK on your device and allow installation from the downloading app if prompted.
-- **[Download for iOS (.ipa)](https://github.com/sincerelyfaust/aftertone/releases/latest/download/Aftertone.ipa)** — an unsigned IPA for sideloading with [SideStore](https://sidestore.io/). Follow the [SideStore setup guide](https://docs.sidestore.io/docs/installation/install) before installing. Apps signed with a free Apple Account need to be refreshed every seven days.
-
-See [GitHub Releases](https://github.com/sincerelyfaust/aftertone/releases) for release notes and checksums.
 
 ## Features
 
@@ -37,6 +36,8 @@ fvm flutter run
 ```
 
 The Flutter version is pinned in [`.fvmrc`](.fvmrc). For iOS development, a Mac with Xcode is required; configure signing if prompted.
+
+See [BUILD.md](BUILD.md) for release signing, building and publishing.
 
 ## Contributing
 
