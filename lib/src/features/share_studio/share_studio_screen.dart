@@ -46,14 +46,12 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
   }
 
   Future<Uint8List> _renderCard() async {
-    final brightness = ThemeData.estimateBrightnessForColor(
-      _palettes[_palette].$1,
-    );
+    final brightness = ThemeData.estimateBrightnessForColor(_palettes[_palette].$1);
     await precacheImage(AppLogotype.imageFor(brightness), context);
     if (!mounted) throw StateError('Share studio is unavailable');
     // Scrolling and preview visibility belong to the screen, not the renderer.
     if (_scrollController.hasClients) _scrollController.jumpTo(0);
-    return await ref
+    return ref
         .read(widgetImageRendererProvider)
         .capturePng(_previewKey, pixelRatio: LyricCardFormat.exportScale);
   }

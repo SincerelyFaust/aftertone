@@ -10,8 +10,8 @@ class AppLogotype extends StatelessWidget {
 
   static AssetImage imageFor(Brightness brightness) =>
       brightness == Brightness.dark
-      ? const AssetImage('assets/branding/aftertone-logotype-dark.png')
-      : const AssetImage('assets/branding/aftertone-logotype-light.png');
+          ? const AssetImage('assets/branding/aftertone-logotype-dark.png')
+          : const AssetImage('assets/branding/aftertone-logotype-light.png');
 
   @override
   Widget build(BuildContext context) {
