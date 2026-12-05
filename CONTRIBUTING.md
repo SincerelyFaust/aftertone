@@ -44,7 +44,7 @@ Run the relevant checks and manually verify affected flows on a device or emulat
 
 ## Translations
 
-Translation sources live in `lib/src/core/localization/`. English (UK) (`en_GB`) is the base locale; Croatian (`hr_HR`) is also supported.
+Translation sources live in `i18n/`. English (UK) (`en_GB`) is the base locale; Croatian (`hr_HR`) is also supported.
 
 Keep translation keys consistent across locales. Use `context.t` in widgets so language changes trigger rebuilds. When adding a language, supply its native `settings.languageName`, regenerate the translations, and check native permission strings where relevant.
 
