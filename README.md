@@ -4,6 +4,13 @@
   <p>An open-source lyrics app for discovering songs, saving meaningful lyrics, and creating shareable lyric cards. Built with Flutter.</p>
 </div>
 
+## Downloads
+
+- **[Download for Android (.apk)](https://github.com/sincerelyfaust/aftertone/releases/latest/download/Aftertone.apk)** — open the APK on your device and allow installation from the downloading app if prompted.
+- **[Download for iOS (.ipa)](https://github.com/sincerelyfaust/aftertone/releases/latest/download/Aftertone.ipa)** — an unsigned IPA for sideloading with [SideStore](https://sidestore.io/). Follow the [SideStore setup guide](https://docs.sidestore.io/docs/installation/install) before installing. Apps signed with a free Apple Account need to be refreshed every seven days.
+
+See [GitHub Releases](https://github.com/sincerelyfaust/aftertone/releases) for release notes and checksums.
+
 ## Features
 
 - Discover songs by title, artist or album and read their lyrics.
