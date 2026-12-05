@@ -21,8 +21,6 @@ Your library and search history are stored locally, without an account. Searchin
 
 ## Getting started
 
-Aftertone is a personal, source-only project for Android and iOS. No prebuilt downloads or app-store releases are provided.
-
 Install [FVM](https://fvm.app/) and set up your [Flutter development environment](https://docs.flutter.dev/get-started/install). From the repository root, run:
 
 ```bash
@@ -35,14 +33,12 @@ The Flutter version is pinned in [`.fvmrc`](.fvmrc). For iOS development, a Mac 
 
 ## Contributing
 
-Bug reports, translations and code contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for development and code generation instructions, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations.
+Contributions are welcome. Please read the [contribution guidelines](CONTRIBUTING.md) before submitting a pull request.
 
-Report security vulnerabilities as described in [SECURITY.md](SECURITY.md).
+For bug reports and feature requests, open an [issue](https://github.com/sincerelyfaust/aftertone/issues).
 
-## Acknowledgements and licence
+## License
 
-- Lyrics and song metadata are retrieved from [LRCLIB](https://lrclib.net/).
-- The [Inter](https://rsms.me/inter/) font is distributed under the [SIL Open Font License](assets/fonts/Inter/OFL.txt).
-- Third-party libraries retain their respective licences.
+Aftertone is licensed under the [MIT License](LICENSE).
 
-Aftertone's source code is licensed under the [MIT License](LICENSE). Song lyrics remain subject to their respective rights holders' copyrights; neither this licence nor access to LRCLIB grants permission to reproduce or redistribute them.
+Lyrics and song metadata are provided by [LRCLIB](https://lrclib.net/). Song lyrics remain subject to their respective rights holders’ copyrights; the software licence does not grant rights to reproduce or redistribute them.

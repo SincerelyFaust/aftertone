@@ -1,6 +1,6 @@
 # Security policy
 
-Aftertone is maintained as a personal source-only project. Security reports should concern the current `main` branch; there are no separately supported release versions.
+Please report vulnerabilities affecting the current `main` branch or an affected release, if applicable.
 
 ## Reporting a vulnerability
 
