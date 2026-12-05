@@ -20,6 +20,9 @@ class AppScrollEdgeFade extends StatefulWidget {
 }
 
 class _AppScrollEdgeFadeState extends State<AppScrollEdgeFade> {
+  static const _duration = Duration(milliseconds: 160);
+  static const Cubic _curve = Curves.easeOut;
+
   static const _gradientStops = [
     0.0,
     0.125,
@@ -52,21 +55,29 @@ class _AppScrollEdgeFadeState extends State<AppScrollEdgeFade> {
   /// Produces a smooth transition with no abrupt changes at either end.
   double _gradientOpacity(double t) => 1 - t * t * (3 - 2 * t);
 
-  Widget _gradient(Color surface, {bool bottom = false}) => IgnorePointer(
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: bottom ? Alignment.bottomCenter : Alignment.topCenter,
-          end: bottom ? Alignment.topCenter : Alignment.bottomCenter,
-          colors: [
-            for (final stop in _gradientStops)
-              surface.withValues(alpha: _gradientOpacity(stop)),
-          ],
-          stops: _gradientStops,
+  Widget _gradient(Color surface, bool visible, {bool bottom = false}) =>
+      IgnorePointer(
+        child: AnimatedOpacity(
+          opacity: visible ? 1 : 0,
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : _duration,
+          curve: _curve,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: bottom ? Alignment.bottomCenter : Alignment.topCenter,
+                end: bottom ? Alignment.topCenter : Alignment.bottomCenter,
+                colors: [
+                  for (final stop in _gradientStops)
+                    surface.withValues(alpha: _gradientOpacity(stop)),
+                ],
+                stops: _gradientStops,
+              ),
+            ),
+          ),
         ),
-      ),
-    ),
-  );
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -87,21 +98,20 @@ class _AppScrollEdgeFadeState extends State<AppScrollEdgeFade> {
           fit: StackFit.passthrough,
           children: [
             widget.child,
-            if (_showTop)
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                height: widget.height,
-                child: _gradient(surface),
-              ),
-            if (widget.fadeBottom && _showBottom)
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: widget.height,
+              child: _gradient(surface, _showTop),
+            ),
+            if (widget.fadeBottom)
               Positioned(
                 bottom: 0,
                 left: 0,
                 right: 0,
                 height: widget.height,
-                child: _gradient(surface, bottom: true),
+                child: _gradient(surface, _showBottom, bottom: true),
               ),
           ],
         ),
