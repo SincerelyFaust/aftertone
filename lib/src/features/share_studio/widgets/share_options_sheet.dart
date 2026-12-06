@@ -1,13 +1,10 @@
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
-import 'package:aftertone/src/features/share_studio/extensions/lyric_card_format_extensions.dart';
-import 'package:aftertone/src/features/share_studio/models/lyric_card_format.dart';
-import 'package:aftertone/src/features/share_studio/models/share_selection.dart';
+import 'package:aftertone/src/features/share_studio/models/share_action.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Secondary, text-only actions. Image actions use the current preview.
 class ShareOptionsSheet extends StatelessWidget {
-  const new({super.key, required this.format});
-
-  final LyricCardFormat format;
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -29,42 +26,17 @@ class ShareOptionsSheet extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              for (final option in LyricCardFormat.values)
-                ListTile(
-                  leading: Icon(option.icon),
-                  title: Text('${t.shareImage} · ${option.label(context)}'),
-                  subtitle: Text(
-                    '${option.exportWidth} × ${option.exportHeight}',
-                  ),
-                  trailing: format == option ? const Icon(Icons.check) : null,
-                  onTap: () => Navigator.pop<ShareSelection>(context, (
-                    ShareAction.image,
-                    option,
-                  )),
-                ),
-              ListTile(
-                leading: const Icon(Icons.download_outlined),
-                title: Text(t.saveImage),
-                onTap: () => Navigator.pop<ShareSelection>(context, (
-                  ShareAction.save,
-                  null,
-                )),
-              ),
               ListTile(
                 leading: const Icon(Icons.copy_rounded),
                 title: Text(t.copyLyrics),
-                onTap: () => Navigator.pop<ShareSelection>(context, (
-                  ShareAction.copy,
-                  null,
-                )),
+                onTap: () =>
+                    Navigator.pop<ShareAction>(context, ShareAction.copy),
               ),
               ListTile(
                 leading: const Icon(Icons.text_fields_rounded),
                 title: Text(t.shareText),
-                onTap: () => Navigator.pop<ShareSelection>(context, (
-                  ShareAction.text,
-                  null,
-                )),
+                onTap: () =>
+                    Navigator.pop<ShareAction>(context, ShareAction.text),
               ),
             ],
           ),

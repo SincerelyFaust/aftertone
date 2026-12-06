@@ -291,8 +291,8 @@ class Translations$lyrics$en_GB {
 	/// en-GB: 'Share studio'
 	String get studio => 'Share studio';
 
-	/// en-GB: 'Card style'
-	String get palette => 'Card style';
+	/// en-GB: 'Colours'
+	String get palette => 'Colours';
 
 	/// en-GB: 'Format'
 	String get format => 'Format';
@@ -306,8 +306,8 @@ class Translations$lyrics$en_GB {
 	/// en-GB: 'Story'
 	String get story => 'Story';
 
-	/// en-GB: 'Share'
-	String get shareOptions => 'Share';
+	/// en-GB: 'More options'
+	String get shareOptions => 'More options';
 
 	/// en-GB: 'Save to gallery'
 	String get saveImage => 'Save to gallery';
@@ -353,6 +353,72 @@ class Translations$lyrics$en_GB {
 
 	/// en-GB: 'Text size'
 	String get fontSize => 'Text size';
+
+	/// en-GB: 'Live preview'
+	String get preview => 'Live preview';
+
+	/// en-GB: 'Expand preview'
+	String get expandPreview => 'Expand preview';
+
+	/// en-GB: 'Layout'
+	String get layout => 'Layout';
+
+	/// en-GB: 'Classic'
+	String get layoutClassic => 'Classic';
+
+	/// en-GB: 'Editorial'
+	String get layoutEditorial => 'Editorial';
+
+	/// en-GB: 'Minimal'
+	String get layoutMinimal => 'Minimal';
+
+	/// en-GB: 'Ink'
+	String get paletteInk => 'Ink';
+
+	/// en-GB: 'Violet'
+	String get paletteViolet => 'Violet';
+
+	/// en-GB: 'Sand'
+	String get paletteSand => 'Sand';
+
+	/// en-GB: 'Tide'
+	String get paletteTide => 'Tide';
+
+	/// en-GB: 'Rose'
+	String get paletteRose => 'Rose';
+
+	/// en-GB: 'Slate'
+	String get paletteSlate => 'Slate';
+
+	/// en-GB: 'Framed'
+	String get layoutFramed => 'Framed';
+
+	/// en-GB: 'Liner notes'
+	String get layoutLinerNotes => 'Liner notes';
+
+	/// en-GB: 'Moss'
+	String get paletteMoss => 'Moss';
+
+	/// en-GB: 'Amber'
+	String get paletteAmber => 'Amber';
+
+	/// en-GB: 'Album name'
+	String get includeAlbum => 'Album name';
+
+	/// en-GB: 'Text style'
+	String get textStyle => 'Text style';
+
+	/// en-GB: 'Bold'
+	String get bold => 'Bold';
+
+	/// en-GB: 'Italic'
+	String get italic => 'Italic';
+
+	/// en-GB: 'Underline'
+	String get underline => 'Underline';
+
+	/// en-GB: 'Strikethrough'
+	String get strikethrough => 'Strikethrough';
 }
 
 /// The flat map containing all translations for locale <en-GB>.
@@ -436,12 +502,12 @@ extension on Translations {
 			'lyrics.savedMessage' => 'Saved to your library.',
 			'lyrics.saveError' => 'Could not save your changes.',
 			'lyrics.studio' => 'Share studio',
-			'lyrics.palette' => 'Card style',
+			'lyrics.palette' => 'Colours',
 			'lyrics.format' => 'Format',
 			'lyrics.square' => 'Square',
 			'lyrics.portrait' => 'Portrait',
 			'lyrics.story' => 'Story',
-			'lyrics.shareOptions' => 'Share',
+			'lyrics.shareOptions' => 'More options',
 			'lyrics.saveImage' => 'Save to gallery',
 			'lyrics.copyLyrics' => 'Copy lyrics',
 			'lyrics.copiedLyrics' => 'Lyrics copied.',
@@ -457,6 +523,28 @@ extension on Translations {
 			'lyrics.selectionLimit' => 'Select up to 8 lines and 400 characters for a card.',
 			'lyrics.missingSong' => 'Song not found',
 			'lyrics.fontSize' => 'Text size',
+			'lyrics.preview' => 'Live preview',
+			'lyrics.expandPreview' => 'Expand preview',
+			'lyrics.layout' => 'Layout',
+			'lyrics.layoutClassic' => 'Classic',
+			'lyrics.layoutEditorial' => 'Editorial',
+			'lyrics.layoutMinimal' => 'Minimal',
+			'lyrics.paletteInk' => 'Ink',
+			'lyrics.paletteViolet' => 'Violet',
+			'lyrics.paletteSand' => 'Sand',
+			'lyrics.paletteTide' => 'Tide',
+			'lyrics.paletteRose' => 'Rose',
+			'lyrics.paletteSlate' => 'Slate',
+			'lyrics.layoutFramed' => 'Framed',
+			'lyrics.layoutLinerNotes' => 'Liner notes',
+			'lyrics.paletteMoss' => 'Moss',
+			'lyrics.paletteAmber' => 'Amber',
+			'lyrics.includeAlbum' => 'Album name',
+			'lyrics.textStyle' => 'Text style',
+			'lyrics.bold' => 'Bold',
+			'lyrics.italic' => 'Italic',
+			'lyrics.underline' => 'Underline',
+			'lyrics.strikethrough' => 'Strikethrough',
 			_ => null,
 		};
 	}

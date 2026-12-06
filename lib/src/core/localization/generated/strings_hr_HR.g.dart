@@ -141,12 +141,12 @@ class _Translations$lyrics$hr_HR implements Translations$lyrics$en_GB {
 	@override String get savedMessage => 'Spremljeno u biblioteku.';
 	@override String get saveError => 'Spremanje nije uspjelo.';
 	@override String get studio => 'Studio za dijeljenje';
-	@override String get palette => 'Stil kartice';
+	@override String get palette => 'Boje';
 	@override String get format => 'Format';
 	@override String get square => 'Kvadrat';
 	@override String get portrait => 'Okomito';
 	@override String get story => 'Priča';
-	@override String get shareOptions => 'Podijeli';
+	@override String get shareOptions => 'Više opcija';
 	@override String get saveImage => 'Spremi u galeriju';
 	@override String get copyLyrics => 'Kopiraj stihove';
 	@override String get copiedLyrics => 'Stihovi su kopirani.';
@@ -162,6 +162,28 @@ class _Translations$lyrics$hr_HR implements Translations$lyrics$en_GB {
 	@override String get selectionLimit => 'Odaberi do 8 stihova i 400 znakova za karticu.';
 	@override String get missingSong => 'Pjesma nije pronađena';
 	@override String get fontSize => 'Veličina teksta';
+	@override String get preview => 'Pretpregled';
+	@override String get expandPreview => 'Povećaj pretpregled';
+	@override String get layout => 'Raspored';
+	@override String get layoutClassic => 'Klasični';
+	@override String get layoutEditorial => 'Urednički';
+	@override String get layoutMinimal => 'Minimalistički';
+	@override String get paletteInk => 'Tinta';
+	@override String get paletteViolet => 'Ljubičasta';
+	@override String get paletteSand => 'Pijesak';
+	@override String get paletteTide => 'Plima';
+	@override String get paletteRose => 'Ružičasta';
+	@override String get paletteSlate => 'Škriljevac';
+	@override String get layoutFramed => 'Uokvireni';
+	@override String get layoutLinerNotes => 'Omot albuma';
+	@override String get paletteMoss => 'Mahovina';
+	@override String get paletteAmber => 'Jantar';
+	@override String get includeAlbum => 'Naziv albuma';
+	@override String get textStyle => 'Stil teksta';
+	@override String get bold => 'Podebljano';
+	@override String get italic => 'Kurziv';
+	@override String get underline => 'Podcrtano';
+	@override String get strikethrough => 'Precrtano';
 }
 
 /// The flat map containing all translations for locale <hr-HR>.
@@ -245,12 +267,12 @@ extension on TranslationsHrHr {
 			'lyrics.savedMessage' => 'Spremljeno u biblioteku.',
 			'lyrics.saveError' => 'Spremanje nije uspjelo.',
 			'lyrics.studio' => 'Studio za dijeljenje',
-			'lyrics.palette' => 'Stil kartice',
+			'lyrics.palette' => 'Boje',
 			'lyrics.format' => 'Format',
 			'lyrics.square' => 'Kvadrat',
 			'lyrics.portrait' => 'Okomito',
 			'lyrics.story' => 'Priča',
-			'lyrics.shareOptions' => 'Podijeli',
+			'lyrics.shareOptions' => 'Više opcija',
 			'lyrics.saveImage' => 'Spremi u galeriju',
 			'lyrics.copyLyrics' => 'Kopiraj stihove',
 			'lyrics.copiedLyrics' => 'Stihovi su kopirani.',
@@ -266,6 +288,28 @@ extension on TranslationsHrHr {
 			'lyrics.selectionLimit' => 'Odaberi do 8 stihova i 400 znakova za karticu.',
 			'lyrics.missingSong' => 'Pjesma nije pronađena',
 			'lyrics.fontSize' => 'Veličina teksta',
+			'lyrics.preview' => 'Pretpregled',
+			'lyrics.expandPreview' => 'Povećaj pretpregled',
+			'lyrics.layout' => 'Raspored',
+			'lyrics.layoutClassic' => 'Klasični',
+			'lyrics.layoutEditorial' => 'Urednički',
+			'lyrics.layoutMinimal' => 'Minimalistički',
+			'lyrics.paletteInk' => 'Tinta',
+			'lyrics.paletteViolet' => 'Ljubičasta',
+			'lyrics.paletteSand' => 'Pijesak',
+			'lyrics.paletteTide' => 'Plima',
+			'lyrics.paletteRose' => 'Ružičasta',
+			'lyrics.paletteSlate' => 'Škriljevac',
+			'lyrics.layoutFramed' => 'Uokvireni',
+			'lyrics.layoutLinerNotes' => 'Omot albuma',
+			'lyrics.paletteMoss' => 'Mahovina',
+			'lyrics.paletteAmber' => 'Jantar',
+			'lyrics.includeAlbum' => 'Naziv albuma',
+			'lyrics.textStyle' => 'Stil teksta',
+			'lyrics.bold' => 'Podebljano',
+			'lyrics.italic' => 'Kurziv',
+			'lyrics.underline' => 'Podcrtano',
+			'lyrics.strikethrough' => 'Precrtano',
 			_ => null,
 		};
 	}
