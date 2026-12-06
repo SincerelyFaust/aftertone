@@ -237,6 +237,7 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
       ),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const Divider(),
           SafeArea(
