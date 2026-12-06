@@ -1,0 +1,231 @@
+import 'package:aftertone/src/core/localization/generated/strings.g.dart';
+import 'package:aftertone/src/features/share_studio/extensions/lyric_card_format_extensions.dart';
+import 'package:aftertone/src/features/share_studio/extensions/lyric_card_layout_extensions.dart';
+import 'package:aftertone/src/features/share_studio/extensions/lyric_card_palette_extensions.dart';
+import 'package:aftertone/src/features/share_studio/models/lyric_card_design.dart';
+import 'package:aftertone/src/features/share_studio/models/lyric_card_format.dart';
+import 'package:aftertone/src/features/share_studio/models/lyric_card_layout.dart';
+import 'package:aftertone/src/features/share_studio/models/lyric_card_palette.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Presentation-only editor controls. The screen owns the current design.
+class StudioControls extends StatelessWidget {
+  const new({
+    super.key,
+    required this.design,
+    required this.hasAlbum,
+    required this.disabled,
+    required this.onChanged,
+  });
+
+  final LyricCardDesign design;
+  final bool hasAlbum;
+  final bool disabled;
+  final ValueChanged<LyricCardDesign> onChanged;
+
+  bool get _isBold =>
+      design.bold ?? (design.layout.defaultFontWeight == FontWeight.bold);
+  bool get _isItalic =>
+      design.italic ?? (design.layout.defaultFontStyle == FontStyle.italic);
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t.lyrics;
+    final text = Theme.of(context).textTheme;
+    return SliverPadding(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+      sliver: SliverToBoxAdapter(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 540),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t.palette, style: text.titleMedium),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 10,
+                  children: [
+                    for (final palette in LyricCardPalette.values)
+                      Tooltip(
+                        message: palette.label(context),
+                        child: ChoiceChip(
+                          showCheckmark: false,
+                          avatar: design.palette == palette
+                              ? const Icon(Icons.check_rounded, size: 18)
+                              : DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    color: palette.background,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: palette.accent,
+                                      width: 3,
+                                    ),
+                                  ),
+                                  child: const SizedBox.square(dimension: 22),
+                                ),
+                          label: Text(palette.label(context)),
+                          selected: design.palette == palette,
+                          onSelected: disabled
+                              ? null
+                              : (_) => onChanged(
+                                  design.copyWith(palette: palette),
+                                ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                Text(t.format, style: text.titleMedium),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final format in LyricCardFormat.values)
+                      ChoiceChip(
+                        showCheckmark: false,
+                        avatar: Icon(
+                          design.format == format
+                              ? Icons.check_rounded
+                              : format.icon,
+                          size: 18,
+                        ),
+                        label: Text(format.label(context)),
+                        selected: design.format == format,
+                        onSelected: disabled
+                            ? null
+                            : (_) => onChanged(design.copyWith(format: format)),
+                      ),
+                  ],
+                ),
+                Text(
+                  '${design.format.exportWidth} × ${design.format.exportHeight}',
+                  style: text.bodySmall,
+                ),
+                const SizedBox(height: 18),
+                Text(t.layout, style: text.titleMedium),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final layout in LyricCardLayout.values)
+                      ChoiceChip(
+                        showCheckmark: false,
+                        avatar: Icon(
+                          design.layout == layout
+                              ? Icons.check_rounded
+                              : layout.icon,
+                          size: 18,
+                        ),
+                        label: Text(layout.label(context)),
+                        selected: design.layout == layout,
+                        onSelected: disabled
+                            ? null
+                            : (_) => onChanged(design.copyWith(layout: layout)),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                Text(t.fontSize, style: text.titleMedium),
+                SizedBox(
+                  width: double.infinity,
+                  child: Slider(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    value: design.fontSize,
+                    min: 16,
+                    max: 32,
+                    onChanged: disabled
+                        ? null
+                        : (value) =>
+                              onChanged(design.copyWith(fontSize: value)),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Text(t.textStyle, style: text.titleMedium),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    FilterChip(
+                      showCheckmark: false,
+                      avatar: Icon(
+                        _isBold ? Icons.check_rounded : Icons.format_bold,
+                        size: 18,
+                      ),
+                      label: Text(t.bold),
+                      selected: _isBold,
+                      onSelected: disabled
+                          ? null
+                          : (value) => onChanged(design.copyWith(bold: value)),
+                    ),
+                    FilterChip(
+                      showCheckmark: false,
+                      avatar: Icon(
+                        _isItalic ? Icons.check_rounded : Icons.format_italic,
+                        size: 18,
+                      ),
+                      label: Text(t.italic),
+                      selected: _isItalic,
+                      onSelected: disabled
+                          ? null
+                          : (value) =>
+                                onChanged(design.copyWith(italic: value)),
+                    ),
+                    FilterChip(
+                      showCheckmark: false,
+                      avatar: Icon(
+                        design.underline
+                            ? Icons.check_rounded
+                            : Icons.format_underlined,
+                        size: 18,
+                      ),
+                      label: Text(t.underline),
+                      selected: design.underline,
+                      onSelected: disabled
+                          ? null
+                          : (value) =>
+                                onChanged(design.copyWith(underline: value)),
+                    ),
+                    FilterChip(
+                      showCheckmark: false,
+                      avatar: Icon(
+                        design.strikethrough
+                            ? Icons.check_rounded
+                            : Icons.format_strikethrough,
+                        size: 18,
+                      ),
+                      label: Text(t.strikethrough),
+                      selected: design.strikethrough,
+                      onSelected: disabled
+                          ? null
+                          : (value) => onChanged(
+                              design.copyWith(strikethrough: value),
+                            ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                MergeSemantics(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(t.includeAlbum, style: text.bodyLarge),
+                      ),
+                      const SizedBox(width: 8),
+                      Switch(
+                        value: design.includeAlbum,
+                        onChanged: disabled || !hasAlbum
+                            ? null
+                            : (value) => onChanged(
+                                design.copyWith(includeAlbum: value),
+                              ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

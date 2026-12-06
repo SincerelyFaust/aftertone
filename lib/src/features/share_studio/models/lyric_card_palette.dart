@@ -1,7 +1,8 @@
+import 'package:aftertone/src/theme/brand_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum LyricCardPalette {
-  ink(Color(0xFF151617), Color(0xFFC5F36B), Color(0xFFF8F8F3)),
+  ink(Color(0xFF151617), BrandColors.lime, Color(0xFFF8F8F3)),
   violet(Color(0xFF30233D), Color(0xFFEACDFF), Color(0xFFFFF3FF)),
   sand(Color(0xFFF0E6D5), Color(0xFF874C38), Color(0xFF392A25)),
   tide(Color(0xFF153D3D), Color(0xFF92E1D2), Color(0xFFF2FFFD)),
