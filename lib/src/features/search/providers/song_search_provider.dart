@@ -1,4 +1,3 @@
-import 'package:aftertone/src/core/async/debouncer.dart';
 import 'package:aftertone/src/features/lyrics/models/song_summary.dart';
 import 'package:aftertone/src/features/lyrics/providers/lyrics_providers.dart';
 import 'package:dio/dio.dart';
@@ -13,13 +12,11 @@ final FutureProviderFamily<List<SongSummary>, String> songSearchProvider =
 
         final repository = ref.watch(lyricsRepositoryProvider);
         final token = CancelToken();
-        final debouncer = Debouncer(const Duration(milliseconds: 450));
         var completed = false;
 
-        // Cancel both a pending debounce and an in-flight request when the
-        // search is replaced, disposed or paused by navigation.
+        // Cancel an in-flight request when the search is replaced, disposed
+        // or paused by navigation.
         void cancelPending() {
-          debouncer.cancel();
           if (!completed && !token.isCancelled) token.cancel();
         }
 
@@ -31,9 +28,6 @@ final FutureProviderFamily<List<SongSummary>, String> songSearchProvider =
         });
 
         try {
-          final ready = await debouncer.wait();
-          if (!ready || token.isCancelled) return [];
-
           return await repository.search(normalizedQuery, cancelToken: token);
         } finally {
           completed = true;

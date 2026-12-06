@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:aftertone/src/core/async/debouncer.dart';
 import 'package:aftertone/src/core/extensions/context_extensions.dart';
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/features/lyrics/models/song_summary.dart';
@@ -27,14 +28,38 @@ class SearchScreen extends ConsumerStatefulWidget {
 class _SearchScreenState extends ConsumerState<SearchScreen> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
+  final _debouncer = Debouncer(const Duration(milliseconds: 450));
   Timer? _historyTimer;
+  String _inputQuery = '';
   String _query = '';
 
   void _onChanged(String value) {
     final query = value.trim();
+    if (query == _inputQuery) return;
+
+    _inputQuery = query;
+    _historyTimer?.cancel();
+    _debouncer.cancel();
+
+    // Clearing the field restores history immediately.
+    if (query.isEmpty) {
+      _applyQuery(query);
+    } else if (query != _query) {
+      unawaited(_debounceQuery(query));
+    }
+  }
+
+  Future<void> _debounceQuery(String query) async {
+    final ready = await _debouncer.wait();
+    if (mounted && ready && query == _inputQuery) {
+      _applyQuery(query);
+    }
+  }
+
+  // Keep the previous content mounted until a settled query is ready.
+  void _applyQuery(String query) {
     if (query == _query) return;
 
-    _historyTimer?.cancel();
     setState(() => _query = query);
     if (_scrollController.hasClients) _scrollController.jumpTo(0);
     MainNavigationRevealNotification(context).dispatch(context);
@@ -57,7 +82,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   }
 
   void _onSubmitted(String value) {
-    _onChanged(value);
+    _debouncer.cancel();
+    _inputQuery = value.trim();
+    _applyQuery(_inputQuery);
     _recordQuery(_query);
     context.unfocusKeyboard();
   }
@@ -72,6 +99,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   @override
   void dispose() {
+    _debouncer.cancel();
     _historyTimer?.cancel();
     _scrollController.dispose();
     _controller.dispose();
@@ -95,9 +123,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       ref.listen(songSearchProvider(query), (_, next) {
         // Remember settled queries rather than every intermediate keystroke.
         _historyTimer?.cancel();
-        if (next is AsyncData<List<SongSummary>>) {
+        if (next is AsyncData<List<SongSummary>> && _inputQuery == query) {
           _historyTimer = Timer(const Duration(milliseconds: 1200), () {
-            if (mounted && _query == query) _recordQuery(query);
+            if (mounted && _query == query && _inputQuery == query) {
+              _recordQuery(query);
+            }
           });
         }
       });
