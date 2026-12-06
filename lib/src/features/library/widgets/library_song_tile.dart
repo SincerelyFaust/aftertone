@@ -4,6 +4,7 @@ import 'package:aftertone/src/features/library/providers/library_provider.dart';
 import 'package:aftertone/src/features/lyrics/models/song_metadata.dart';
 import 'package:aftertone/src/features/lyrics/widgets/song_tile.dart';
 import 'package:aftertone/src/theme/app_shapes.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:material_ui/material_ui.dart';
@@ -66,26 +67,11 @@ class _LibrarySongTileState extends ConsumerState<LibrarySongTile> {
               ),
             ],
           ),
-          child: SongTile(
-            song: widget.song,
-            trailing: PopupMenuButton<String>(
-              tooltip: label,
-              enabled: !_removing,
-              icon: const Icon(Icons.more_horiz_rounded),
-              onSelected: (_) => _remove(),
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  value: 'delete',
-                  child: Row(
-                    children: [
-                      Icon(Icons.delete_outline_rounded, color: scheme.error),
-                      const SizedBox(width: 12),
-                      Text(label, style: TextStyle(color: scheme.error)),
-                    ],
-                  ),
-                ),
-              ],
-            ),
+          child: Semantics(
+            customSemanticsActions: {
+              if (!_removing) CustomSemanticsAction(label: label): _remove,
+            },
+            child: SongTile(song: widget.song),
           ),
         ),
       ),

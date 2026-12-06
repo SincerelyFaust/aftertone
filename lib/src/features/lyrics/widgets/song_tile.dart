@@ -6,10 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SongTile extends StatelessWidget {
-  const new({super.key, required this.song, this.trailing, this.onOpen});
+  const new({super.key, required this.song, this.onOpen});
 
   final SongMetadata song;
-  final Widget? trailing;
   final VoidCallback? onOpen;
 
   @override
@@ -49,7 +48,7 @@ class SongTile extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
-        trailing: trailing ?? const Icon(Icons.chevron_right_rounded),
+        trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () {
           onOpen?.call();
           unawaited(context.push<void>('/songs/${song.id}'));
