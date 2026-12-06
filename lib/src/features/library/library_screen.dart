@@ -26,11 +26,9 @@ class LibraryScreen extends ConsumerWidget {
                 loading: () => const LibrarySkeleton(),
                 error: (_, _) => SliverFillRemaining(
                   hasScrollBody: false,
-                  child: MainNavigationRevealOnMount(
-                    child: AppErrorView(
-                      message: t.saveError,
-                      onRetry: () => ref.invalidate(libraryProvider),
-                    ),
+                  child: AppErrorView(
+                    message: t.saveError,
+                    onRetry: () => ref.invalidate(libraryProvider),
                   ),
                 ),
                 data: (data) => SliverPadding(

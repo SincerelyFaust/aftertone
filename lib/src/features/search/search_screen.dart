@@ -62,7 +62,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
     setState(() => _query = query);
     if (_scrollController.hasClients) _scrollController.jumpTo(0);
-    MainNavigationRevealNotification(context).dispatch(context);
   }
 
   Future<void> _updateHistory(
@@ -178,7 +177,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     hasScrollBody: false,
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: MainNavigationRevealOnMount(child: child),
+      child: child,
     ),
   );
 
