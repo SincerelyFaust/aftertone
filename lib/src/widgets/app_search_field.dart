@@ -1,7 +1,6 @@
 import 'package:aftertone/src/core/extensions/context_extensions.dart';
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/theme/app_shapes.dart';
-import 'package:aftertone/src/widgets/app_activity_indicator.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppSearchField extends StatelessWidget {
@@ -14,7 +13,6 @@ class AppSearchField extends StatelessWidget {
     this.submitTooltip,
     this.showSubmitButton = true,
     this.enabled = true,
-    this.submitting = false,
     this.textCapitalization = TextCapitalization.none,
   });
 
@@ -25,7 +23,6 @@ class AppSearchField extends StatelessWidget {
   final String? submitTooltip;
   final bool showSubmitButton;
   final bool enabled;
-  final bool submitting;
   final TextCapitalization textCapitalization;
 
   @override
@@ -43,7 +40,7 @@ class AppSearchField extends StatelessWidget {
         enabled: enabled,
         textCapitalization: textCapitalization,
         textInputAction: onSubmitted == null ? null : TextInputAction.search,
-        onSubmitted: submitting ? null : onSubmitted,
+        onSubmitted: onSubmitted,
         onTapOutside: (_) => context.unfocusKeyboard(),
         decoration: InputDecoration(
           hintText: hintText,
@@ -88,13 +85,10 @@ class AppSearchField extends StatelessWidget {
                         tooltip:
                             submitTooltip ??
                             MaterialLocalizations.of(context).searchFieldLabel,
-                        onPressed:
-                            !enabled || submitting || value.text.trim().isEmpty
+                        onPressed: !enabled || value.text.trim().isEmpty
                             ? null
                             : () => onSubmitted?.call(value.text),
-                        icon: submitting
-                            ? const AppActivityIndicator(size: 18)
-                            : const Icon(Icons.arrow_forward_rounded),
+                        icon: const Icon(Icons.arrow_forward_rounded),
                       ),
                   ],
                 ),

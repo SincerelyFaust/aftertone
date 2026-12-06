@@ -1,6 +1,5 @@
 import 'package:aftertone/src/core/loading/app_loading.dart';
 import 'package:aftertone/src/widgets/app_activity_indicator.dart';
-import 'package:aftertone/src/widgets/app_logomark.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Install once using MaterialApp.builder. Covers every route, including
@@ -19,38 +18,42 @@ class AppLoadingHost extends StatelessWidget {
           Positioned.fill(
             child: ModalBarrier(
               dismissible: false,
-              color: Theme.of(context).colorScheme.scrim.withValues(alpha: 0.4),
+              color: Theme.of(context).colorScheme.scrim
+                  .withValues(alpha: 0.42),
             ),
           ),
           Positioned.fill(
-            child: Center(
-              child: Semantics(
-                liveRegion: true,
-                label: message,
-                excludeSemantics: true,
-                child: Card(
-                  elevation: 7,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 270),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 26,
-                        vertical: 24,
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const AppLogomark(size: 44),
-                          const SizedBox(height: 12),
-                          const AppActivityIndicator(size: 30),
-                          const SizedBox(height: 16),
-                          Text(
-                            message,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(fontWeight: FontWeight.w600),
+            child: SafeArea(
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Semantics(
+                    liveRegion: true,
+                    label: message,
+                    excludeSemantics: true,
+                    child: Card(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 300),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 20,
                           ),
-                        ],
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const AppActivityIndicator(size: 32),
+                              const SizedBox(width: 16),
+                              Flexible(
+                                child: Text(
+                                  message,
+                                  style: Theme.of(context).textTheme.bodyMedium
+                                      ?.copyWith(fontWeight: FontWeight.w600),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
