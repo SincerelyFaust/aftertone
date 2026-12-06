@@ -98,7 +98,8 @@ class StudioControls extends StatelessWidget {
                   ],
                 ),
                 Text(
-                  '${design.format.exportWidth} × ${design.format.exportHeight}',
+                  '${design.format.exportWidth} × '
+                  '${design.format.exportHeight}',
                   style: text.bodySmall,
                 ),
                 const SizedBox(height: 18),
