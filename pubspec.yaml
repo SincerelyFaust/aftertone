@@ -44,6 +44,7 @@ flutter:
     - assets/branding/aftertone-logomark.png
     - assets/branding/aftertone-logotype-dark.png
     - assets/branding/aftertone-logotype-light.png
+    - assets/fonts/Inter/OFL.txt
 
   fonts:
     - family: Inter
