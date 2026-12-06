@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:go_router/go_router.dart';
@@ -53,6 +55,9 @@ class MainNavigationShell extends StatefulWidget {
 }
 
 class _MainNavigationShellState extends State<MainNavigationShell> {
+  static const _revealDelay = Duration(milliseconds: 400);
+
+  Timer? _revealTimer;
   bool _visible = true;
   bool _keyboardOpen = false;
   bool _routeIsCurrent = true;
@@ -88,14 +93,42 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
     }
   }
 
-  void _resetVisibility() => _visible = true;
+  @override
+  void dispose() {
+    _cancelReveal();
+    super.dispose();
+  }
+
+  void _cancelReveal() {
+    _revealTimer?.cancel();
+    _revealTimer = null;
+  }
+
+  void _resetVisibility() {
+    _cancelReveal();
+    _visible = true;
+  }
 
   void _showNavigation() {
+    _cancelReveal();
     if (mounted && !_visible) setState(_resetVisibility);
   }
 
   void _hideNavigation() {
+    _cancelReveal();
     if (_visible) setState(() => _visible = false);
+  }
+
+  void _scheduleReveal(BuildContext? source) {
+    _cancelReveal();
+    if (_visible) return;
+
+    _revealTimer = Timer(_revealDelay, () {
+      _revealTimer = null;
+      if (mounted && !_keyboardOpen && _isActiveSource(source)) {
+        _showNavigation();
+      }
+    });
   }
 
   bool _isActiveSource(BuildContext? source) {
@@ -132,8 +165,18 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
       return false;
     }
 
+    // Cancel a pending reveal when a new gesture or scroll movement starts.
+    if (notification is ScrollStartNotification ||
+        notification is ScrollUpdateNotification ||
+        notification is OverscrollNotification) {
+      _cancelReveal();
+    }
+
     if (_atTopOrNotScrollable(metrics)) {
       _showNavigation();
+    } else if (notification is ScrollEndNotification) {
+      // ScrollEnd also waits for ballistic scrolling to settle.
+      _scheduleReveal(notification.context);
     } else if (notification is UserScrollNotification) {
       switch (notification.direction) {
         case ScrollDirection.forward:
