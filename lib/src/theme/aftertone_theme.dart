@@ -18,7 +18,7 @@ abstract final class AftertoneTheme {
       colorScheme: scheme,
       textTheme: text,
       scaffoldBackgroundColor: scheme.surface,
-      appBarTheme: AppBarTheme(
+      appBarTheme: AppBarThemeData(
         backgroundColor: scheme.surface,
         foregroundColor: scheme.onSurface,
         titleTextStyle: text.titleLarge,

@@ -4,7 +4,7 @@ import 'package:aftertone/src/features/settings/widgets/theme_mode_selector.dart
 import 'package:aftertone/src/widgets/app_back_button.dart';
 import 'package:aftertone/src/widgets/app_logomark.dart';
 import 'package:aftertone/src/widgets/app_logotype.dart';
-import 'package:aftertone/src/widgets/app_scroll_edge_fade.dart';
+import 'package:aftertone/src/widgets/app_scroll_view.dart';
 import 'package:aftertone/src/widgets/app_section_heading.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,79 +18,79 @@ class SettingsScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return Scaffold(
-      appBar: AppBar(
-        leading: const AppBackButton(fallbackPath: '/'),
-        titleSpacing: 8,
-        title: Text(t.title),
-      ),
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: AppScrollEdgeFade(
-          child: ListView(
-            physics: const ScrollPhysics(),
+      body: AppScrollView(
+        appBar: SliverAppBar(
+          primary: false,
+          leading: const AppBackButton(fallbackPath: '/'),
+          titleSpacing: 8,
+          title: Text(t.title),
+        ),
+        slivers: [
+          SliverPadding(
             padding: EdgeInsets.fromLTRB(
               20,
               12,
               20,
               36 + MediaQuery.paddingOf(context).bottom,
             ),
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Row(
-                  children: [
-                    const AppLogomark(size: 58),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const AppLogotype(height: 24),
-                          const SizedBox(height: 4),
-                          Text(
-                            t.tagline,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: scheme.onSurfaceVariant,
+            sliver: SliverList.list(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Row(
+                    children: [
+                      const AppLogomark(size: 58),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const AppLogotype(height: 24),
+                            const SizedBox(height: 4),
+                            Text(
+                              t.tagline,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 32),
+                AppSectionHeading(t.appearance, subtitle: t.themeDescription),
+                const SizedBox(height: 14),
+                const ThemeModeSelector(),
+                const SizedBox(height: 32),
+                AppSectionHeading(t.language, subtitle: t.languageDescription),
+                const SizedBox(height: 14),
+                const LanguageSelector(),
+                const SizedBox(height: 24),
+                AppSectionHeading(t.information),
+                const SizedBox(height: 14),
+                Card(
+                  color: scheme.surfaceContainerLow,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
                     ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 32),
-              AppSectionHeading(t.appearance, subtitle: t.themeDescription),
-              const SizedBox(height: 14),
-              const ThemeModeSelector(),
-              const SizedBox(height: 32),
-              AppSectionHeading(t.language, subtitle: t.languageDescription),
-              const SizedBox(height: 14),
-              const LanguageSelector(),
-              const SizedBox(height: 24),
-              AppSectionHeading(t.information),
-              const SizedBox(height: 14),
-              Card(
-                color: scheme.surfaceContainerLow,
-                child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
+                    leading: Icon(
+                      Icons.info_outline_rounded,
+                      color: scheme.primary,
+                    ),
+                    title: Text(t.about, style: theme.textTheme.titleMedium),
+                    subtitle: Text(t.aboutSubtitle),
+                    trailing: const Icon(Icons.arrow_forward_rounded),
+                    onTap: () => context.push('/settings/about'),
                   ),
-                  leading: Icon(
-                    Icons.info_outline_rounded,
-                    color: scheme.primary,
-                  ),
-                  title: Text(t.about, style: theme.textTheme.titleMedium),
-                  subtitle: Text(t.aboutSubtitle),
-                  trailing: const Icon(Icons.arrow_forward_rounded),
-                  onTap: () => context.push('/settings/about'),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

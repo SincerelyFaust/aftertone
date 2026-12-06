@@ -1,7 +1,6 @@
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
 import 'package:aftertone/src/navigation/main_navigation_shell.dart';
-import 'package:aftertone/src/widgets/app_scroll_edge_fade.dart';
 import 'package:aftertone/src/widgets/app_section_heading.dart';
 import 'package:aftertone/src/widgets/app_skeleton.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,15 +9,14 @@ class LibrarySkeleton extends StatelessWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) => AppScrollEdgeFade(
-    child: ListView(
-      physics: const ScrollPhysics(),
-      padding: EdgeInsets.fromLTRB(
-        20,
-        12,
-        20,
-        mainNavigationBottomPadding(context),
-      ),
+  Widget build(BuildContext context) => SliverPadding(
+    padding: EdgeInsets.fromLTRB(
+      20,
+      12,
+      20,
+      mainNavigationBottomPadding(context),
+    ),
+    sliver: SliverList.list(
       children: [
         AppSectionHeading(context.t.lyrics.saved),
         const SizedBox(height: 10),

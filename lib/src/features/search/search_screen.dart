@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:aftertone/src/core/extensions/context_extensions.dart';
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
@@ -10,7 +11,7 @@ import 'package:aftertone/src/features/search/providers/search_history_provider.
 import 'package:aftertone/src/features/search/providers/song_search_provider.dart';
 import 'package:aftertone/src/features/search/widgets/recent_searches.dart';
 import 'package:aftertone/src/navigation/main_navigation_shell.dart';
-import 'package:aftertone/src/widgets/app_scroll_edge_fade.dart';
+import 'package:aftertone/src/widgets/app_scroll_view.dart';
 import 'package:aftertone/src/widgets/app_search_field.dart';
 import 'package:aftertone/src/widgets/app_state_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -81,6 +82,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget build(BuildContext context) {
     final t = context.t.lyrics;
     final query = _query;
+    final fieldStyle = Theme.of(context).textTheme.bodyLarge!;
+    // Account for the field's icon height, vertical padding and text scaling.
+    final fieldHeight = math.max(
+      52,
+      MediaQuery.textScalerOf(context).scale(fieldStyle.fontSize!) *
+              (fieldStyle.height ?? 1.0) +
+          28,
+    );
 
     if (query.isNotEmpty) {
       ref.listen(songSearchProvider(query), (_, next) {
@@ -95,47 +104,53 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.search)),
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            children: [
-              AppSearchField(
+      body: AppScrollView(
+        controller: _scrollController,
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        appBar: SliverAppBar(
+          primary: false,
+          floating: true,
+          snap: true,
+          title: Text(t.search),
+          bottom: PreferredSize(
+            preferredSize: Size.fromHeight(fieldHeight + 8),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: AppSearchField(
                 controller: _controller,
                 hintText: t.searchHint,
                 onChanged: _onChanged,
                 onSubmitted: _onSubmitted,
                 showSubmitButton: false,
               ),
-              Expanded(
-                child: query.isEmpty
-                    ? _buildHistory(context)
-                    : _buildResults(context, query),
-              ),
-            ],
+            ),
           ),
         ),
+        slivers: [
+          if (query.isEmpty)
+            _buildHistory(context)
+          else
+            _buildResults(context, query),
+        ],
       ),
     );
   }
 
   EdgeInsets _listPadding(BuildContext context) =>
-      EdgeInsets.only(top: 12, bottom: mainNavigationBottomPadding(context));
+      EdgeInsets.fromLTRB(20, 12, 20, mainNavigationBottomPadding(context));
 
-  Widget _scrollContent(BuildContext context, Widget child) =>
-      AppScrollEdgeFade(
-        key: ValueKey(child.runtimeType),
-        child: ListView(
-          controller: _scrollController,
-          physics: const ScrollPhysics(),
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: _listPadding(context),
-          children: [child],
-        ),
-      );
+  Widget _scrollContent(BuildContext context, Widget child) => SliverPadding(
+    padding: _listPadding(context),
+    sliver: SliverToBoxAdapter(child: child),
+  );
+
+  Widget _emptyContent(Widget child) => SliverFillRemaining(
+    hasScrollBody: false,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: MainNavigationRevealOnMount(child: child),
+    ),
+  );
 
   Widget _buildHistory(BuildContext context) {
     final t = context.t.lyrics;
@@ -143,15 +158,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         .watch(searchHistoryProvider)
         .when(
           loading: () => _scrollContent(context, const SongListSkeleton()),
-          error: (_, _) => MainNavigationRevealOnMount(
-            child: AppErrorView(
+          error: (_, _) => _emptyContent(
+            AppErrorView(
               message: t.saveError,
               onRetry: () => ref.invalidate(searchHistoryProvider),
             ),
           ),
           data: (queries) => queries.isEmpty
-              ? MainNavigationRevealOnMount(
-                  child: AppStateView(
+              ? _emptyContent(
+                  AppStateView(
                     icon: Icons.search_rounded,
                     title: t.searchPrompt,
                   ),
@@ -183,28 +198,23 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             context,
             const SongListSkeleton(count: 7, separated: true),
           ),
-          error: (_, _) => MainNavigationRevealOnMount(
-            child: AppErrorView(
+          error: (_, _) => _emptyContent(
+            AppErrorView(
               message: t.networkError,
               onRetry: () => ref.invalidate(songSearchProvider(query)),
             ),
           ),
           data: (songs) => songs.isEmpty
-              ? MainNavigationRevealOnMount(
-                  child: AppStateView(
+              ? _emptyContent(
+                  AppStateView(
                     icon: Icons.music_off_rounded,
                     title: t.noResults,
                     description: t.tryDifferent,
                   ),
                 )
-              : AppScrollEdgeFade(
-                  key: ValueKey(query),
-                  child: ListView.separated(
-                    controller: _scrollController,
-                    physics: const ScrollPhysics(),
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    padding: _listPadding(context),
+              : SliverPadding(
+                  padding: _listPadding(context),
+                  sliver: SliverList.separated(
                     itemCount: songs.length,
                     separatorBuilder: (_, _) => const Divider(),
                     itemBuilder: (_, index) => SongTile(

@@ -8,7 +8,7 @@ import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
 import 'package:aftertone/src/navigation/main_navigation_shell.dart';
 import 'package:aftertone/src/widgets/app_logomark.dart';
 import 'package:aftertone/src/widgets/app_logotype.dart';
-import 'package:aftertone/src/widgets/app_scroll_edge_fade.dart';
+import 'package:aftertone/src/widgets/app_scroll_view.dart';
 import 'package:aftertone/src/widgets/app_section_heading.dart';
 import 'package:aftertone/src/widgets/app_state_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,66 +24,66 @@ class HomeScreen extends ConsumerWidget {
     final library = ref.watch(libraryProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Row(
-          children: [
-            AppLogomark(size: 34),
-            SizedBox(width: 9),
-            AppLogotype(height: 22),
+      body: AppScrollView(
+        appBar: SliverAppBar(
+          primary: false,
+          title: const Row(
+            children: [
+              AppLogomark(size: 34),
+              SizedBox(width: 9),
+              AppLogotype(height: 22),
+            ],
+          ),
+          actions: [
+            IconButton(
+              tooltip: context.t.settings.title,
+              onPressed: () => context.push('/settings'),
+              icon: const Icon(Icons.settings_outlined),
+            ),
           ],
         ),
-        actions: [
-          IconButton(
-            tooltip: context.t.settings.title,
-            onPressed: () => context.push('/settings'),
-            icon: const Icon(Icons.settings_outlined),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: AppScrollEdgeFade(
-          child: ListView(
-            physics: const ScrollPhysics(),
+        slivers: [
+          SliverPadding(
             padding: EdgeInsets.fromLTRB(
               20,
               12,
               20,
               mainNavigationBottomPadding(context),
             ),
-            children: [
-              const HomeDiscoveryCard(),
-              const SizedBox(height: 20),
-              library.when(
-                loading: () => Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const HomeLibrarySkeleton(),
-                    const SizedBox(height: 28),
-                    AppSectionHeading(t.recent),
-                    const SizedBox(height: 10),
-                    const SongListSkeleton(count: 3),
-                  ],
+            sliver: SliverList.list(
+              children: [
+                const HomeDiscoveryCard(),
+                const SizedBox(height: 20),
+                library.when(
+                  loading: () => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const HomeLibrarySkeleton(),
+                      const SizedBox(height: 28),
+                      AppSectionHeading(t.recent),
+                      const SizedBox(height: 10),
+                      const SongListSkeleton(count: 3),
+                    ],
+                  ),
+                  error: (_, _) => AppErrorView(
+                    message: t.saveError,
+                    onRetry: () => ref.invalidate(libraryProvider),
+                  ),
+                  data: (data) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      HomeLibraryPreview(data: data),
+                      const SizedBox(height: 28),
+                      AppSectionHeading(t.recent),
+                      const SizedBox(height: 10),
+                      HomeRecentSongs(songs: data.recent),
+                    ],
+                  ),
                 ),
-                error: (_, _) => AppErrorView(
-                  message: t.saveError,
-                  onRetry: () => ref.invalidate(libraryProvider),
-                ),
-                data: (data) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    HomeLibraryPreview(data: data),
-                    const SizedBox(height: 28),
-                    AppSectionHeading(t.recent),
-                    const SizedBox(height: 10),
-                    HomeRecentSongs(songs: data.recent),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
