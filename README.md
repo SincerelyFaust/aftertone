@@ -1,5 +1,10 @@
 <div align="center">
-  <img src="assets/branding/aftertone-logo.png" alt="Aftertone" width="360" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/vector/aftertone-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/branding/vector/aftertone-logo-light.svg" />
+    <img src="assets/branding/vector/aftertone-logo-light.svg" alt="Aftertone" width="250" />
+  </picture>
+  <br /><br />
   <p><em>Find your words in music.</em></p>
   <p>An open-source lyrics app for discovering songs, saving meaningful lyrics, and creating shareable lyric cards. Built with Flutter.</p>
   <p>
