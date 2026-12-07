@@ -141,6 +141,9 @@ class _Translations$lyrics$hr_HR implements Translations$lyrics$en_GB {
 	@override String get savedMessage => 'Spremljeno u biblioteku.';
 	@override String get saveError => 'Spremanje nije uspjelo.';
 	@override String get studio => 'Studio za dijeljenje';
+	@override String get studioCardSection => 'Kartica';
+	@override String get studioTextSection => 'Tekst';
+	@override String get studioSongSection => 'Podaci o pjesmi';
 	@override String get palette => 'Boje';
 	@override String get format => 'Format';
 	@override String get square => 'Kvadrat';
@@ -267,6 +270,9 @@ extension on TranslationsHrHr {
 			'lyrics.savedMessage' => 'Spremljeno u biblioteku.',
 			'lyrics.saveError' => 'Spremanje nije uspjelo.',
 			'lyrics.studio' => 'Studio za dijeljenje',
+			'lyrics.studioCardSection' => 'Kartica',
+			'lyrics.studioTextSection' => 'Tekst',
+			'lyrics.studioSongSection' => 'Podaci o pjesmi',
 			'lyrics.palette' => 'Boje',
 			'lyrics.format' => 'Format',
 			'lyrics.square' => 'Kvadrat',

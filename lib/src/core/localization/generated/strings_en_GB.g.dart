@@ -291,6 +291,15 @@ class Translations$lyrics$en_GB {
 	/// en-GB: 'Share studio'
 	String get studio => 'Share studio';
 
+	/// en-GB: 'Card'
+	String get studioCardSection => 'Card';
+
+	/// en-GB: 'Text'
+	String get studioTextSection => 'Text';
+
+	/// en-GB: 'Song details'
+	String get studioSongSection => 'Song details';
+
 	/// en-GB: 'Colours'
 	String get palette => 'Colours';
 
@@ -502,6 +511,9 @@ extension on Translations {
 			'lyrics.savedMessage' => 'Saved to your library.',
 			'lyrics.saveError' => 'Could not save your changes.',
 			'lyrics.studio' => 'Share studio',
+			'lyrics.studioCardSection' => 'Card',
+			'lyrics.studioTextSection' => 'Text',
+			'lyrics.studioSongSection' => 'Song details',
 			'lyrics.palette' => 'Colours',
 			'lyrics.format' => 'Format',
 			'lyrics.square' => 'Square',

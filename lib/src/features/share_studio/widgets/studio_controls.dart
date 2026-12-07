@@ -6,6 +6,7 @@ import 'package:aftertone/src/features/share_studio/models/lyric_card_design.dar
 import 'package:aftertone/src/features/share_studio/models/lyric_card_format.dart';
 import 'package:aftertone/src/features/share_studio/models/lyric_card_layout.dart';
 import 'package:aftertone/src/features/share_studio/models/lyric_card_palette.dart';
+import 'package:aftertone/src/widgets/app_section_heading.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Presentation-only editor controls. The screen owns the current design.
@@ -41,41 +42,8 @@ class StudioControls extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(t.palette, style: text.titleMedium),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 10,
-                  children: [
-                    for (final palette in LyricCardPalette.values)
-                      Tooltip(
-                        message: palette.label(context),
-                        child: ChoiceChip(
-                          showCheckmark: false,
-                          avatar: design.palette == palette
-                              ? const Icon(Icons.check_rounded, size: 18)
-                              : DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    color: palette.background,
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: palette.accent,
-                                      width: 3,
-                                    ),
-                                  ),
-                                  child: const SizedBox.square(dimension: 22),
-                                ),
-                          label: Text(palette.label(context)),
-                          selected: design.palette == palette,
-                          onSelected: disabled
-                              ? null
-                              : (_) => onChanged(
-                                  design.copyWith(palette: palette),
-                                ),
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 18),
+                AppSectionHeading(t.studioCardSection),
+                const SizedBox(height: 14),
                 Text(t.format, style: text.titleMedium),
                 Wrap(
                   spacing: 8,
@@ -125,6 +93,43 @@ class StudioControls extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 18),
+                Text(t.palette, style: text.titleMedium),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 10,
+                  children: [
+                    for (final palette in LyricCardPalette.values)
+                      Tooltip(
+                        message: palette.label(context),
+                        child: ChoiceChip(
+                          showCheckmark: false,
+                          avatar: design.palette == palette
+                              ? const Icon(Icons.check_rounded, size: 18)
+                              : DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    color: palette.background,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: palette.accent,
+                                      width: 3,
+                                    ),
+                                  ),
+                                  child: const SizedBox.square(dimension: 22),
+                                ),
+                          label: Text(palette.label(context)),
+                          selected: design.palette == palette,
+                          onSelected: disabled
+                              ? null
+                              : (_) => onChanged(
+                                  design.copyWith(palette: palette),
+                                ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 32),
+                AppSectionHeading(t.studioTextSection),
+                const SizedBox(height: 14),
                 Text(t.fontSize, style: text.titleMedium),
                 SizedBox(
                   width: double.infinity,
@@ -202,7 +207,9 @@ class StudioControls extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 32),
+                AppSectionHeading(t.studioSongSection),
+                const SizedBox(height: 14),
                 MergeSemantics(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
