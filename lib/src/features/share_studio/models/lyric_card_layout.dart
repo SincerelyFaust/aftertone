@@ -1,1 +1,10 @@
-enum LyricCardLayout { classic, editorial, minimal, framed, linerNotes }
+enum LyricCardLayout {
+  classic,
+  still,
+  offset,
+  highlight,
+  poster,
+  split,
+  margin,
+  statement,
+}

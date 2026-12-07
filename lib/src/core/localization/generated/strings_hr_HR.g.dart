@@ -386,10 +386,13 @@ class _Translations$shareStudio$card$layout$hr_HR implements Translations$shareS
 	// Translations
 	@override String get title => 'Raspored';
 	@override String get classic => 'Klasični';
-	@override String get editorial => 'Urednički';
-	@override String get minimal => 'Minimalistički';
-	@override String get framed => 'Uokvireni';
-	@override String get linerNotes => 'Omot albuma';
+	@override String get still => 'Mirni';
+	@override String get offset => 'Asimetrični';
+	@override String get highlight => 'Istaknuti';
+	@override String get poster => 'Plakat';
+	@override String get split => 'Podijeljeni';
+	@override String get margin => 'Margina';
+	@override String get statement => 'Izjava';
 }
 
 // Path: shareStudio.card.palette
@@ -529,10 +532,13 @@ extension on TranslationsHrHr {
 			'shareStudio.card.format.story' => 'Priča',
 			'shareStudio.card.layout.title' => 'Raspored',
 			'shareStudio.card.layout.classic' => 'Klasični',
-			'shareStudio.card.layout.editorial' => 'Urednički',
-			'shareStudio.card.layout.minimal' => 'Minimalistički',
-			'shareStudio.card.layout.framed' => 'Uokvireni',
-			'shareStudio.card.layout.linerNotes' => 'Omot albuma',
+			'shareStudio.card.layout.still' => 'Mirni',
+			'shareStudio.card.layout.offset' => 'Asimetrični',
+			'shareStudio.card.layout.highlight' => 'Istaknuti',
+			'shareStudio.card.layout.poster' => 'Plakat',
+			'shareStudio.card.layout.split' => 'Podijeljeni',
+			'shareStudio.card.layout.margin' => 'Margina',
+			'shareStudio.card.layout.statement' => 'Izjava',
 			'shareStudio.card.palette.title' => 'Boje',
 			'shareStudio.card.palette.ink' => 'Tinta',
 			'shareStudio.card.palette.violet' => 'Ljubičasta',

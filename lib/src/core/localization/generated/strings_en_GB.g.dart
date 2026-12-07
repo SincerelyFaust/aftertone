@@ -585,17 +585,26 @@ class Translations$shareStudio$card$layout$en_GB {
 	/// en-GB: 'Classic'
 	String get classic => 'Classic';
 
-	/// en-GB: 'Editorial'
-	String get editorial => 'Editorial';
+	/// en-GB: 'Still'
+	String get still => 'Still';
 
-	/// en-GB: 'Minimal'
-	String get minimal => 'Minimal';
+	/// en-GB: 'Offset'
+	String get offset => 'Offset';
 
-	/// en-GB: 'Framed'
-	String get framed => 'Framed';
+	/// en-GB: 'Highlight'
+	String get highlight => 'Highlight';
 
-	/// en-GB: 'Liner notes'
-	String get linerNotes => 'Liner notes';
+	/// en-GB: 'Poster'
+	String get poster => 'Poster';
+
+	/// en-GB: 'Split'
+	String get split => 'Split';
+
+	/// en-GB: 'Margin'
+	String get margin => 'Margin';
+
+	/// en-GB: 'Statement'
+	String get statement => 'Statement';
 }
 
 // Path: shareStudio.card.palette
@@ -779,10 +788,13 @@ extension on Translations {
 			'shareStudio.card.format.story' => 'Story',
 			'shareStudio.card.layout.title' => 'Layout',
 			'shareStudio.card.layout.classic' => 'Classic',
-			'shareStudio.card.layout.editorial' => 'Editorial',
-			'shareStudio.card.layout.minimal' => 'Minimal',
-			'shareStudio.card.layout.framed' => 'Framed',
-			'shareStudio.card.layout.linerNotes' => 'Liner notes',
+			'shareStudio.card.layout.still' => 'Still',
+			'shareStudio.card.layout.offset' => 'Offset',
+			'shareStudio.card.layout.highlight' => 'Highlight',
+			'shareStudio.card.layout.poster' => 'Poster',
+			'shareStudio.card.layout.split' => 'Split',
+			'shareStudio.card.layout.margin' => 'Margin',
+			'shareStudio.card.layout.statement' => 'Statement',
 			'shareStudio.card.palette.title' => 'Colours',
 			'shareStudio.card.palette.ink' => 'Ink',
 			'shareStudio.card.palette.violet' => 'Violet',

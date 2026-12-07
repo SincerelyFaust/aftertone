@@ -83,10 +83,13 @@
       "layout": {
         "title": "Layout",
         "classic": "Classic",
-        "editorial": "Editorial",
-        "minimal": "Minimal",
-        "framed": "Framed",
-        "linerNotes": "Liner notes"
+        "still": "Still",
+        "offset": "Offset",
+        "highlight": "Highlight",
+        "poster": "Poster",
+        "split": "Split",
+        "margin": "Margin",
+        "statement": "Statement"
       },
       "palette": {
         "title": "Colours",

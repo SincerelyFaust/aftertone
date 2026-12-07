@@ -24,7 +24,8 @@ class StudioControls extends StatelessWidget {
   final ValueChanged<LyricCardDesign> onChanged;
 
   bool get _isBold =>
-      design.bold ?? (design.layout.defaultFontWeight == FontWeight.bold);
+      design.bold ??
+      (design.layout.defaultFontWeight.value >= FontWeight.bold.value);
   bool get _isItalic =>
       design.italic ?? (design.layout.defaultFontStyle == FontStyle.italic);
 

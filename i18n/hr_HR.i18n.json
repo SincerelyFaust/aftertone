@@ -83,10 +83,13 @@
       "layout": {
         "title": "Raspored",
         "classic": "Klasični",
-        "editorial": "Urednički",
-        "minimal": "Minimalistički",
-        "framed": "Uokvireni",
-        "linerNotes": "Omot albuma"
+        "still": "Mirni",
+        "offset": "Asimetrični",
+        "highlight": "Istaknuti",
+        "poster": "Plakat",
+        "split": "Podijeljeni",
+        "margin": "Margina",
+        "statement": "Izjava"
       },
       "palette": {
         "title": "Boje",
