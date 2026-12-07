@@ -127,8 +127,26 @@ class LyricCard extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 3),
-      Text(
-        selection.song.artistName,
+      Text.rich(
+        TextSpan(
+          text: selection.song.artistName,
+          children: [
+            if (includeAlbum && selection.song.albumName.trim().isNotEmpty) ...[
+              TextSpan(
+                text: ' · ',
+                style: TextStyle(
+                  color: palette.foreground.withValues(alpha: .4),
+                ),
+              ),
+              TextSpan(
+                text: selection.song.albumName.trim(),
+                style: TextStyle(
+                  color: palette.foreground.withValues(alpha: .65),
+                ),
+              ),
+            ],
+          ],
+        ),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         textAlign: _textAlign,
@@ -140,23 +158,6 @@ class LyricCard extends StatelessWidget {
           height: 1.3,
         ),
       ),
-      if (includeAlbum && selection.song.albumName.trim().isNotEmpty) ...[
-        const SizedBox(height: 3),
-        Text(
-          selection.song.albumName.trim(),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          textAlign: _textAlign,
-          style: TextStyle(
-            inherit: false,
-            fontFamily: 'Inter',
-            color: palette.foreground.withValues(alpha: .8),
-            fontSize: 11,
-            fontStyle: FontStyle.italic,
-            height: 1.3,
-          ),
-        ),
-      ],
     ],
   );
 
