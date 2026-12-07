@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/features/share_studio/extensions/lyric_card_format_extensions.dart';
 import 'package:aftertone/src/features/share_studio/extensions/lyric_card_layout_extensions.dart';
@@ -13,15 +15,20 @@ class StudioControls extends StatelessWidget {
   const new({
     super.key,
     required this.design,
+    required this.maxFontSize,
     required this.hasAlbum,
     required this.disabled,
     required this.onChanged,
   });
 
   final LyricCardDesign design;
+  final double maxFontSize;
   final bool hasAlbum;
   final bool disabled;
   final ValueChanged<LyricCardDesign> onChanged;
+
+  double get _minFontSize =>
+      math.min(8, math.min(design.fontSize, maxFontSize / 2));
 
   bool get _isBold =>
       design.bold ??
@@ -143,9 +150,9 @@ class StudioControls extends StatelessWidget {
                   width: double.infinity,
                   child: Slider(
                     padding: const EdgeInsets.symmetric(vertical: 12),
-                    value: design.fontSize,
-                    min: 16,
-                    max: 32,
+                    value: design.fontSize.clamp(_minFontSize, maxFontSize),
+                    min: _minFontSize,
+                    max: maxFontSize,
                     onChanged: disabled
                         ? null
                         : (value) =>

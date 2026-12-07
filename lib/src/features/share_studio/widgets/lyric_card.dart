@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:aftertone/src/features/library/models/library_data.dart';
 import 'package:aftertone/src/features/share_studio/extensions/lyric_card_layout_extensions.dart';
 import 'package:aftertone/src/features/share_studio/models/lyric_card_format.dart';
@@ -7,7 +9,7 @@ import 'package:aftertone/src/widgets/app_logotype.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A fixed-width composition used by both the live preview and PNG export.
-/// Long lyrics scale down within the available space, never get ellipsised.
+/// Lyrics use the available width and fit by font size, never by truncation.
 class LyricCard extends StatelessWidget {
   const new({
     super.key,
@@ -20,6 +22,7 @@ class LyricCard extends StatelessWidget {
     this.italic,
     this.underline = false,
     this.strikethrough = false,
+    this.onMaxFontSizeChanged,
   });
 
   final SavedLines selection;
@@ -32,6 +35,9 @@ class LyricCard extends StatelessWidget {
   final bool? italic;
   final bool underline;
   final bool strikethrough;
+  final ValueChanged<double>? onMaxFontSizeChanged;
+
+  static const double maxFontSize = 32;
 
   static const double _padding = 28;
   static const double _marginIndent = 20;
@@ -74,18 +80,18 @@ class LyricCard extends StatelessWidget {
     child: ColoredBox(color: palette.accent),
   );
 
-  TextStyle get _lyricStyle => TextStyle(
+  TextStyle _lyricStyle(double size) => TextStyle(
     inherit: false,
     fontFamily: 'Inter',
     color: _lyricColor,
     fontSize: switch (layout) {
-      LyricCardLayout.poster => fontSize * 1.3,
-      LyricCardLayout.statement => fontSize * 1.45,
-      _ => fontSize,
+      LyricCardLayout.poster => size * 1.3,
+      LyricCardLayout.statement => size * 1.45,
+      _ => size,
     },
     letterSpacing: switch (layout) {
-      LyricCardLayout.poster => -.8,
-      LyricCardLayout.statement => -1.2,
+      LyricCardLayout.poster => -.8 * size / 21,
+      LyricCardLayout.statement => -1.2 * size / 21,
       _ => null,
     },
     fontWeight: switch (bold) {
@@ -103,31 +109,100 @@ class LyricCard extends StatelessWidget {
       if (strikethrough) TextDecoration.lineThrough,
     ]),
     decorationColor: _lyricColor,
+    leadingDistribution: layout == LyricCardLayout.highlight
+        ? TextLeadingDistribution.even
+        : null,
     height: switch (layout) {
       LyricCardLayout.classic => 1.25,
-      LyricCardLayout.highlight => 1.55,
+      LyricCardLayout.highlight => 1.2,
       LyricCardLayout.poster || LyricCardLayout.statement => 1.15,
       _ => 1.4,
     },
   );
 
   Widget _lyrics() => Expanded(
-    child: Align(
-      alignment: _alignment,
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: _alignment,
-        child: SizedBox(
-          width: _contentWidth,
-          child: layout == LyricCardLayout.highlight
-              ? _HighlightedLyrics(
-                  text: selection.text,
-                  style: _lyricStyle,
-                  color: palette.accent,
-                )
-              : Text(selection.text, textAlign: _textAlign, style: _lyricStyle),
-        ),
-      ),
+    child: LayoutBuilder(
+      builder: (context, constraints) {
+        final direction = Directionality.of(context);
+        final locale = Localizations.maybeLocaleOf(context);
+        final boldText = MediaQuery.boldTextOf(context);
+        final highlighted = layout == LyricCardLayout.highlight;
+
+        TextStyle styleFor(double size) {
+          final style = _lyricStyle(size);
+          return boldText ? style.copyWith(fontWeight: FontWeight.bold) : style;
+        }
+
+        _LyricTextLayout measure(double size) => _LyricTextLayout.measure(
+          text: selection.text,
+          style: styleFor(size),
+          width: constraints.maxWidth,
+          textAlign: _textAlign,
+          direction: direction,
+          locale: locale,
+          highlighted: highlighted,
+        );
+
+        bool fits(double size) => measure(size).height <= constraints.maxHeight;
+
+        // Find the largest font that fits the real lyric area, rewrapping at
+        // each candidate size rather than shrinking an already wrapped block.
+        double largestFittingSize(double limit) {
+          if (fits(limit)) return limit;
+
+          var lower = .5;
+          var upper = limit;
+
+          for (var i = 0; i < 12; i++) {
+            final middle = (lower + upper) / 2;
+            if (fits(middle)) {
+              lower = middle;
+            } else {
+              upper = middle;
+            }
+          }
+          return (lower * 10).floorToDouble() / 10;
+        }
+
+        final maximum = largestFittingSize(maxFontSize);
+        final requested = math.min(fontSize, maximum);
+        final requestedLayout = measure(requested);
+        final fitted = requestedLayout.height <= constraints.maxHeight
+            ? requested
+            : largestFittingSize(requested);
+        final measured = fitted == requested
+            ? requestedLayout
+            : measure(fitted);
+        final style = styleFor(fitted);
+        final onChanged = onMaxFontSizeChanged;
+        if (onChanged != null) {
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => onChanged(maximum),
+          );
+        }
+
+        return Align(
+          alignment: _alignment,
+          child: SizedBox(
+            width: constraints.maxWidth,
+            child: highlighted
+                ? _HighlightedLyrics(
+                    text: selection.text,
+                    lines: measured.lines,
+                    style: style,
+                    color: palette.accent,
+                    direction: direction,
+                    locale: locale,
+                  )
+                : RichText(
+                    text: TextSpan(text: selection.text, style: style),
+                    textAlign: _textAlign,
+                    textDirection: direction,
+                    locale: locale,
+                  ),
+          ),
+        );
+      },
     ),
   );
 
@@ -332,51 +407,85 @@ class LyricCard extends StatelessWidget {
   }
 }
 
-/// Paints a separate highlight behind each visual line, including soft wraps.
-class _HighlightedLyrics extends StatelessWidget {
-  const new({required this.text, required this.style, required this.color});
+/// Measures the same text and padding used by the rendered lyric widgets.
+class _LyricTextLayout {
+  const new({required this.height, this.lines = const []});
 
-  final String text;
-  final TextStyle style;
-  final Color color;
+  factory measure({
+    required String text,
+    required TextStyle style,
+    required double width,
+    required TextAlign textAlign,
+    required TextDirection direction,
+    required Locale? locale,
+    required bool highlighted,
+  }) {
+    TextPainter painterFor(String value, double maxWidth) => TextPainter(
+      text: TextSpan(text: value, style: style),
+      textAlign: textAlign,
+      textDirection: direction,
+      locale: locale,
+    )..layout(maxWidth: maxWidth);
 
-  static const double _horizontalPadding = 6;
-  static const double _lineGap = 4;
+    if (!highlighted) {
+      final painter = painterFor(text, width)
+        ..layout(minWidth: width, maxWidth: width);
+      final height = painter.height;
+      painter.dispose();
+      return _LyricTextLayout(height: height);
+    }
 
-  @override
-  Widget build(BuildContext context) {
-    final direction = Directionality.of(context);
-    final locale = Localizations.maybeLocaleOf(context);
-    final effectiveStyle = MediaQuery.boldTextOf(context)
-        ? style.merge(const TextStyle(fontWeight: FontWeight.bold))
-        : style;
-    return CustomPaint(
-      painter: _LyricHighlightPainter(
-        text: text,
-        style: effectiveStyle,
-        color: color,
-        direction: direction,
-        locale: locale,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: _horizontalPadding),
-        child: Text(
-          text,
-          style: style,
-          textAlign: TextAlign.start,
-          textDirection: direction,
-          locale: locale,
-          textHeightBehavior: const TextHeightBehavior(),
-          textWidthBasis: TextWidthBasis.parent,
-        ),
-      ),
+    final lineWidth = math.max<double>(
+      0,
+      width - 2 * _HighlightedLyrics.horizontalPadding,
     );
+    final lines = <String>[];
+    var height = 0.0;
+
+    // Resolve soft wraps at the final available text width, preserving hard
+    // line breaks and empty lines. Each visual line gets its own padding.
+    for (final paragraph in text.split(RegExp(r'\r\n|[\n\r\u2028\u2029]'))) {
+      if (paragraph.isEmpty) {
+        lines.add('');
+        continue;
+      }
+
+      final painter = painterFor(paragraph, lineWidth);
+      var offset = 0;
+      while (offset < paragraph.length) {
+        final boundary = painter.getLineBoundary(TextPosition(offset: offset));
+        final end = boundary.end;
+        if (end <= offset || end > paragraph.length) {
+          // Retain the remaining text if a platform reports an invalid range.
+          lines.add(paragraph.substring(offset).trimRight());
+          break;
+        }
+        lines.add(paragraph.substring(offset, end).trimRight());
+        offset = end;
+      }
+      painter.dispose();
+    }
+
+    for (final line in lines) {
+      final painter = painterFor(line.isEmpty ? ' ' : line, lineWidth);
+      height += painter.height + 2 * _HighlightedLyrics.verticalPadding;
+      painter.dispose();
+    }
+
+    height += math.max(0, lines.length - 1) * _HighlightedLyrics.lineGap;
+    return _LyricTextLayout(height: height, lines: lines);
   }
+
+  final double height;
+  final List<String> lines;
 }
 
-class _LyricHighlightPainter extends CustomPainter {
+/// Separate padded backgrounds keep the gap and padding independent of font
+/// metrics and avoid drawing a second, potentially misaligned text layout.
+class _HighlightedLyrics extends StatelessWidget {
   const new({
     required this.text,
+    required this.lines,
     required this.style,
     required this.color,
     required this.direction,
@@ -384,55 +493,45 @@ class _LyricHighlightPainter extends CustomPainter {
   });
 
   final String text;
+  final List<String> lines;
   final TextStyle style;
   final Color color;
   final TextDirection direction;
   final Locale? locale;
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    const padding = _HighlightedLyrics._horizontalPadding;
-    const gap = _HighlightedLyrics._lineGap;
-    final width = size.width - 2 * padding;
-    if (width <= 0) return;
-
-    final painter = TextPainter(
-      text: TextSpan(text: text, style: style),
-      textDirection: direction,
-      locale: locale,
-      textHeightBehavior: const TextHeightBehavior(),
-    )..layout(minWidth: width, maxWidth: width);
-
-    final lines = painter.computeLineMetrics();
-    final paint = Paint()..color = color;
-    for (var i = 0; i < lines.length; i++) {
-      final line = lines[i];
-      if (line.width <= 0) continue;
-
-      final top = line.baseline - line.ascent;
-      final bottom = i + 1 < lines.length
-          ? lines[i + 1].baseline - lines[i + 1].ascent
-          : painter.height;
-      // Reserve half the gap on either side of every line boundary.
-      // The text is inset by [padding] on both sides of its highlight.
-      canvas.drawRect(
-        Rect.fromLTRB(
-          line.left,
-          top + gap / 2,
-          line.left + line.width + 2 * padding,
-          bottom - gap / 2,
-        ),
-        paint,
-      );
-    }
-    painter.dispose();
-  }
+  static const double horizontalPadding = 6;
+  static const double verticalPadding = 3;
+  static const double lineGap = 4;
 
   @override
-  bool shouldRepaint(covariant _LyricHighlightPainter oldDelegate) =>
-      text != oldDelegate.text ||
-      style != oldDelegate.style ||
-      color != oldDelegate.color ||
-      direction != oldDelegate.direction ||
-      locale != oldDelegate.locale;
+  Widget build(BuildContext context) => Semantics(
+    label: text,
+    excludeSemantics: true,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < lines.length; i++) ...[
+          if (i > 0) const SizedBox(height: lineGap),
+          ColoredBox(
+            color: lines[i].trim().isEmpty ? Colors.transparent : color,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: horizontalPadding,
+                vertical: verticalPadding,
+              ),
+              child: RichText(
+                text: TextSpan(
+                  text: lines[i].isEmpty ? ' ' : lines[i],
+                  style: style,
+                ),
+                textDirection: direction,
+                locale: locale,
+              ),
+            ),
+          ),
+        ],
+      ],
+    ),
+  );
 }

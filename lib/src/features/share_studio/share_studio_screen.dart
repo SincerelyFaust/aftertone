@@ -34,6 +34,7 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
   final GlobalKey<State<StatefulWidget>> _moreButtonKey = GlobalKey();
   final _scrollController = ScrollController();
   LyricCardDesign _design = const LyricCardDesign();
+  double _maxFontSize = LyricCard.maxFontSize;
   ShareAction? _activeAction;
 
   bool get _sharing => _activeAction != null;
@@ -44,7 +45,7 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
     super.dispose();
   }
 
-  Widget _buildCard() => LyricCard(
+  Widget _buildCard({ValueChanged<double>? onMaxFontSizeChanged}) => LyricCard(
     selection: widget.selection,
     palette: _design.palette,
     layout: _design.layout,
@@ -54,7 +55,13 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
     italic: _design.italic,
     underline: _design.underline,
     strikethrough: _design.strikethrough,
+    onMaxFontSizeChanged: onMaxFontSizeChanged,
   );
+
+  void _updateMaxFontSize(double value) {
+    if (!mounted || _maxFontSize == value) return;
+    setState(() => _maxFontSize = value);
+  }
 
   Future<Uint8List> _renderCard() async {
     final brightness = ThemeData.estimateBrightnessForColor(
@@ -177,10 +184,11 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
                 format: _design.format,
                 maxHeight: constraints.maxHeight,
                 previewKey: _previewKey,
-                card: _buildCard(),
+                card: _buildCard(onMaxFontSizeChanged: _updateMaxFontSize),
               ),
               StudioControls(
                 design: _design,
+                maxFontSize: _maxFontSize,
                 hasAlbum: widget.selection.song.albumName.trim().isNotEmpty,
                 disabled: _sharing,
                 onChanged: (design) => setState(() => _design = design),
