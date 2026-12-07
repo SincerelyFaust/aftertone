@@ -8,9 +8,10 @@
   <p><em>Find your words in music.</em></p>
   <p>An open-source lyrics app for discovering songs, saving meaningful lyrics, and creating shareable lyric cards. Built with Flutter.</p>
   <p>
-    <a href="https://github.com/sincerelyfaust/aftertone/releases/latest/download/Aftertone.apk"><strong>Android (.apk)</strong></a> ·
-    <a href="https://github.com/sincerelyfaust/aftertone/releases/latest/download/Aftertone.ipa"><strong>iOS (.ipa)</strong></a> ·
-    <a href="https://github.com/sincerelyfaust/aftertone/releases">All releases</a>
+    <a href="https://aftertone.marinhedes.com/download/android"><strong>Android (.apk)</strong></a> ·
+    <a href="https://aftertone.marinhedes.com/download/ios"><strong>iOS (.ipa)</strong></a> ·
+    <a href="https://aftertone.marinhedes.com/releases">All releases</a> ·
+    <a href="https://aftertone.marinhedes.com">Website</a>
   </p>
   <p><sub>Android: install the APK directly. iOS: unsigned IPA for sideloading with <a href="https://docs.sidestore.io/docs/installation/install">SideStore</a>.</sub></p>
 </div>
@@ -48,7 +49,7 @@ See [BUILD.md](BUILD.md) for release signing, building and publishing.
 
 Contributions are welcome. Please read the [contribution guidelines](CONTRIBUTING.md) before submitting a pull request.
 
-For bug reports and feature requests, open an [issue](https://github.com/sincerelyfaust/aftertone/issues).
+For bug reports and feature requests, open an [issue](https://github.com/SincerelyFaust/aftertone/issues).
 
 ## License
 

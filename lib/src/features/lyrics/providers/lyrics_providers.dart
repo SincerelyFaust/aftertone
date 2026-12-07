@@ -14,7 +14,7 @@ final lyricsApiClientProvider = Provider<ApiClient>((ref) {
     headers: {
       'Accept': 'application/json',
       'User-Agent':
-          'Aftertone/${packageInfo.version} (https://sincerelyfaust.com)',
+          'Aftertone/${packageInfo.version} (https://aftertone.marinhedes.com)',
     },
     omittedBodyFields: LyricsService.omittedBodyFields,
   );
