@@ -42,8 +42,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 	late final Translations$common$en_GB common = Translations$common$en_GB._(_root);
-	late final Translations$settings$en_GB settings = Translations$settings$en_GB._(_root);
+	late final Translations$home$en_GB home = Translations$home$en_GB._(_root);
+	late final Translations$search$en_GB search = Translations$search$en_GB._(_root);
+	late final Translations$library$en_GB library = Translations$library$en_GB._(_root);
 	late final Translations$lyrics$en_GB lyrics = Translations$lyrics$en_GB._(_root);
+	late final Translations$shareStudio$en_GB shareStudio = Translations$shareStudio$en_GB._(_root);
+	late final Translations$settings$en_GB settings = Translations$settings$en_GB._(_root);
 }
 
 // Path: common
@@ -89,6 +93,112 @@ class Translations$common$en_GB {
 
 	/// en-GB: 'No matching options'
 	String get noMatchingOptions => 'No matching options';
+
+	/// en-GB: 'Find your words in music.'
+	String get tagline => 'Find your words in music.';
+
+	/// en-GB: 'Could not save your changes.'
+	String get saveError => 'Could not save your changes.';
+}
+
+// Path: home
+class Translations$home$en_GB {
+	Translations$home$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Home'
+	String get title => 'Home';
+
+	/// en-GB: 'Discover lyrics, save the songs that stay with you and share the lines that matter.'
+	String get intro => 'Discover lyrics, save the songs that stay with you and share the lines that matter.';
+
+	late final Translations$home$recent$en_GB recent = Translations$home$recent$en_GB._(_root);
+}
+
+// Path: search
+class Translations$search$en_GB {
+	Translations$search$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Search'
+	String get title => 'Search';
+
+	late final Translations$search$history$en_GB history = Translations$search$history$en_GB._(_root);
+
+	/// en-GB: 'Song, artist or album'
+	String get hint => 'Song, artist or album';
+
+	/// en-GB: 'Find a song to read its lyrics.'
+	String get prompt => 'Find a song to read its lyrics.';
+
+	late final Translations$search$results$en_GB results = Translations$search$results$en_GB._(_root);
+}
+
+// Path: library
+class Translations$library$en_GB {
+	Translations$library$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Library'
+	String get title => 'Library';
+
+	late final Translations$library$savedSongs$en_GB savedSongs = Translations$library$savedSongs$en_GB._(_root);
+	late final Translations$library$savedLines$en_GB savedLines = Translations$library$savedLines$en_GB._(_root);
+
+	/// en-GB: 'Saved to your library.'
+	String get savedMessage => 'Saved to your library.';
+}
+
+// Path: lyrics
+class Translations$lyrics$en_GB {
+	Translations$lyrics$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Could not load lyrics. Check your connection and try again.'
+	String get networkError => 'Could not load lyrics. Check your connection and try again.';
+
+	/// en-GB: 'Lyrics unavailable'
+	String get unavailable => 'Lyrics unavailable';
+
+	/// en-GB: 'This track is instrumental.'
+	String get instrumental => 'This track is instrumental.';
+
+	late final Translations$lyrics$selection$en_GB selection = Translations$lyrics$selection$en_GB._(_root);
+	late final Translations$lyrics$favourite$en_GB favourite = Translations$lyrics$favourite$en_GB._(_root);
+
+	/// en-GB: 'Song not found'
+	String get missingSong => 'Song not found';
+}
+
+// Path: shareStudio
+class Translations$shareStudio$en_GB {
+	Translations$shareStudio$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Share studio'
+	String get title => 'Share studio';
+
+	late final Translations$shareStudio$preview$en_GB preview = Translations$shareStudio$preview$en_GB._(_root);
+	late final Translations$shareStudio$card$en_GB card = Translations$shareStudio$card$en_GB._(_root);
+	late final Translations$shareStudio$text$en_GB text = Translations$shareStudio$text$en_GB._(_root);
+	late final Translations$shareStudio$song$en_GB song = Translations$shareStudio$song$en_GB._(_root);
+	late final Translations$shareStudio$actions$en_GB actions = Translations$shareStudio$actions$en_GB._(_root);
+	late final Translations$shareStudio$feedback$en_GB feedback = Translations$shareStudio$feedback$en_GB._(_root);
 }
 
 // Path: settings
@@ -117,59 +227,307 @@ class Translations$settings$en_GB {
 	/// en-GB: 'Appearance'
 	String get appearance => 'Appearance';
 
+	late final Translations$settings$theme$en_GB theme = Translations$settings$theme$en_GB._(_root);
+	late final Translations$settings$language$en_GB language = Translations$settings$language$en_GB._(_root);
+	late final Translations$settings$about$en_GB about = Translations$settings$about$en_GB._(_root);
+}
+
+// Path: home.recent
+class Translations$home$recent$en_GB {
+	Translations$home$recent$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Recently viewed'
+	String get title => 'Recently viewed';
+
+	/// en-GB: 'Songs you open will appear here.'
+	String get empty => 'Songs you open will appear here.';
+}
+
+// Path: search.history
+class Translations$search$history$en_GB {
+	Translations$search$history$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Recently searched'
+	String get title => 'Recently searched';
+
+	/// en-GB: 'Clear all'
+	String get clear => 'Clear all';
+
+	/// en-GB: 'Remove search'
+	String get remove => 'Remove search';
+}
+
+// Path: search.results
+class Translations$search$results$en_GB {
+	Translations$search$results$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'No songs found'
+	String get empty => 'No songs found';
+
+	/// en-GB: 'Try a different title or artist.'
+	String get tryDifferent => 'Try a different title or artist.';
+}
+
+// Path: library.savedSongs
+class Translations$library$savedSongs$en_GB {
+	Translations$library$savedSongs$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Saved songs'
+	String get title => 'Saved songs';
+
+	/// en-GB: 'Your favourite songs will appear here.'
+	String get empty => 'Your favourite songs will appear here.';
+}
+
+// Path: library.savedLines
+class Translations$library$savedLines$en_GB {
+	Translations$library$savedLines$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Saved lines'
+	String get title => 'Saved lines';
+
+	/// en-GB: 'Save a selection of lyrics to revisit it here.'
+	String get empty => 'Save a selection of lyrics to revisit it here.';
+
+	/// en-GB: 'Remove saved lines'
+	String get remove => 'Remove saved lines';
+}
+
+// Path: lyrics.selection
+class Translations$lyrics$selection$en_GB {
+	Translations$lyrics$selection$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Tap lines to select them.'
+	String get hint => 'Tap lines to select them.';
+
+	/// en-GB: 'Save lines'
+	String get save => 'Save lines';
+
+	/// en-GB: 'Clear selection'
+	String get clear => 'Clear selection';
+
+	/// en-GB: 'Select up to 8 lines and 400 characters for a card.'
+	String get limit => 'Select up to 8 lines and 400 characters for a card.';
+}
+
+// Path: lyrics.favourite
+class Translations$lyrics$favourite$en_GB {
+	Translations$lyrics$favourite$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Save song'
+	String get save => 'Save song';
+
+	/// en-GB: 'Remove saved song'
+	String get remove => 'Remove saved song';
+}
+
+// Path: shareStudio.preview
+class Translations$shareStudio$preview$en_GB {
+	Translations$shareStudio$preview$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Live preview'
+	String get title => 'Live preview';
+
+	/// en-GB: 'Expand preview'
+	String get expand => 'Expand preview';
+}
+
+// Path: shareStudio.card
+class Translations$shareStudio$card$en_GB {
+	Translations$shareStudio$card$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Card'
+	String get title => 'Card';
+
+	late final Translations$shareStudio$card$format$en_GB format = Translations$shareStudio$card$format$en_GB._(_root);
+	late final Translations$shareStudio$card$layout$en_GB layout = Translations$shareStudio$card$layout$en_GB._(_root);
+	late final Translations$shareStudio$card$palette$en_GB palette = Translations$shareStudio$card$palette$en_GB._(_root);
+}
+
+// Path: shareStudio.text
+class Translations$shareStudio$text$en_GB {
+	Translations$shareStudio$text$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Text'
+	String get title => 'Text';
+
+	/// en-GB: 'Text size'
+	String get size => 'Text size';
+
+	late final Translations$shareStudio$text$style$en_GB style = Translations$shareStudio$text$style$en_GB._(_root);
+}
+
+// Path: shareStudio.song
+class Translations$shareStudio$song$en_GB {
+	Translations$shareStudio$song$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Song details'
+	String get title => 'Song details';
+
+	/// en-GB: 'Album name'
+	String get includeAlbum => 'Album name';
+}
+
+// Path: shareStudio.actions
+class Translations$shareStudio$actions$en_GB {
+	Translations$shareStudio$actions$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Create card'
+	String get createCard => 'Create card';
+
+	/// en-GB: 'More options'
+	String get more => 'More options';
+
+	/// en-GB: 'Save to gallery'
+	String get saveImage => 'Save to gallery';
+
+	/// en-GB: 'Copy lyrics'
+	String get copyLyrics => 'Copy lyrics';
+
+	/// en-GB: 'Share image'
+	String get shareImage => 'Share image';
+
+	/// en-GB: 'Share text'
+	String get shareText => 'Share text';
+}
+
+// Path: shareStudio.feedback
+class Translations$shareStudio$feedback$en_GB {
+	Translations$shareStudio$feedback$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Lyrics copied.'
+	String get copiedLyrics => 'Lyrics copied.';
+
+	/// en-GB: 'Image saved to your gallery.'
+	String get imageSaved => 'Image saved to your gallery.';
+
+	/// en-GB: 'Could not save the image. Check photo permissions and try again.'
+	String get imageSaveError => 'Could not save the image. Check photo permissions and try again.';
+
+	/// en-GB: 'Could not share this card.'
+	String get shareError => 'Could not share this card.';
+}
+
+// Path: settings.theme
+class Translations$settings$theme$en_GB {
+	Translations$settings$theme$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
 	/// en-GB: 'App theme'
-	String get theme => 'App theme';
+	String get title => 'App theme';
 
 	/// en-GB: 'Follow your device or choose your own theme.'
-	String get themeDescription => 'Follow your device or choose your own theme.';
+	String get description => 'Follow your device or choose your own theme.';
 
-	/// en-GB: 'System'
-	String get system => 'System';
-
-	/// en-GB: 'Light'
-	String get light => 'Light';
-
-	/// en-GB: 'Dark'
-	String get dark => 'Dark';
-
-	/// en-GB: 'Matches your device appearance.'
-	String get systemThemeDescription => 'Matches your device appearance.';
-
-	/// en-GB: 'Bright surfaces and dark text.'
-	String get lightThemeDescription => 'Bright surfaces and dark text.';
-
-	/// en-GB: 'Dark surfaces and light text.'
-	String get darkThemeDescription => 'Dark surfaces and light text.';
+	late final Translations$settings$theme$system$en_GB system = Translations$settings$theme$system$en_GB._(_root);
+	late final Translations$settings$theme$light$en_GB light = Translations$settings$theme$light$en_GB._(_root);
+	late final Translations$settings$theme$dark$en_GB dark = Translations$settings$theme$dark$en_GB._(_root);
 
 	/// en-GB: 'Could not save the app theme.'
-	String get themeSaveError => 'Could not save the app theme.';
+	String get saveError => 'Could not save the app theme.';
+}
+
+// Path: settings.language
+class Translations$settings$language$en_GB {
+	Translations$settings$language$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
 
 	/// en-GB: 'Language'
-	String get language => 'Language';
+	String get title => 'Language';
 
 	/// en-GB: 'App language'
-	String get languageTitle => 'App language';
+	String get appTitle => 'App language';
 
 	/// en-GB: 'Choose the app language.'
-	String get languageDescription => 'Choose the app language.';
+	String get description => 'Choose the app language.';
 
 	/// en-GB: 'Current app language'
-	String get currentLanguage => 'Current app language';
+	String get current => 'Current app language';
 
 	/// en-GB: 'Select language'
-	String get selectLanguage => 'Select language';
+	String get select => 'Select language';
 
 	/// en-GB: 'Could not save the app language.'
-	String get languageSaveError => 'Could not save the app language.';
+	String get saveError => 'Could not save the app language.';
 
 	/// en-GB: 'English (UK)'
-	String get languageName => 'English (UK)';
+	String get name => 'English (UK)';
+}
+
+// Path: settings.about
+class Translations$settings$about$en_GB {
+	Translations$settings$about$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
 
 	/// en-GB: 'About'
-	String get about => 'About';
+	String get title => 'About';
 
 	/// en-GB: 'Version, information and licenses'
-	String get aboutSubtitle => 'Version, information and licenses';
+	String get subtitle => 'Version, information and licenses';
+
+	/// en-GB: 'Discover lyrics, save favourite songs and create cards to share.'
+	String get description => 'Discover lyrics, save favourite songs and create cards to share.';
 
 	/// en-GB: 'Platforms'
 	String get platforms => 'Platforms';
@@ -189,122 +547,19 @@ class Translations$settings$en_GB {
 	/// en-GB: 'Legal information'
 	String get legal => 'Legal information';
 
-	/// en-GB: 'Open source licenses'
-	String get licenses => 'Open source licenses';
-
-	/// en-GB: 'View licenses for the libraries used'
-	String get licensesSubtitle => 'View licenses for the libraries used';
-
-	/// en-GB: 'Find your words in music.'
-	String get tagline => 'Find your words in music.';
-
-	/// en-GB: 'Discover lyrics, save favourite songs and create cards to share.'
-	String get aboutDescription => 'Discover lyrics, save favourite songs and create cards to share.';
+	late final Translations$settings$about$licenses$en_GB licenses = Translations$settings$about$licenses$en_GB._(_root);
 }
 
-// Path: lyrics
-class Translations$lyrics$en_GB {
-	Translations$lyrics$en_GB._(this._root);
+// Path: shareStudio.card.format
+class Translations$shareStudio$card$format$en_GB {
+	Translations$shareStudio$card$format$en_GB._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en-GB: 'Home'
-	String get home => 'Home';
-
-	/// en-GB: 'Search'
-	String get search => 'Search';
-
-	/// en-GB: 'Library'
-	String get library => 'Library';
-
-	/// en-GB: 'Find your words in music.'
-	String get headline => 'Find your words in music.';
-
-	/// en-GB: 'Discover lyrics, save the songs that stay with you and share the lines that matter.'
-	String get intro => 'Discover lyrics, save the songs that stay with you and share the lines that matter.';
-
-	/// en-GB: 'Recently viewed'
-	String get recent => 'Recently viewed';
-
-	/// en-GB: 'Songs you open will appear here.'
-	String get noRecent => 'Songs you open will appear here.';
-
-	/// en-GB: 'Recently searched'
-	String get recentSearches => 'Recently searched';
-
-	/// en-GB: 'Clear all'
-	String get clearSearchHistory => 'Clear all';
-
-	/// en-GB: 'Remove search'
-	String get removeSearch => 'Remove search';
-
-	/// en-GB: 'Song, artist or album'
-	String get searchHint => 'Song, artist or album';
-
-	/// en-GB: 'Find a song to read its lyrics.'
-	String get searchPrompt => 'Find a song to read its lyrics.';
-
-	/// en-GB: 'No songs found'
-	String get noResults => 'No songs found';
-
-	/// en-GB: 'Try a different title or artist.'
-	String get tryDifferent => 'Try a different title or artist.';
-
-	/// en-GB: 'Could not load lyrics. Check your connection and try again.'
-	String get networkError => 'Could not load lyrics. Check your connection and try again.';
-
-	/// en-GB: 'Saved songs'
-	String get saved => 'Saved songs';
-
-	/// en-GB: 'Your favourite songs will appear here.'
-	String get noSaved => 'Your favourite songs will appear here.';
-
-	/// en-GB: 'Saved lines'
-	String get savedLines => 'Saved lines';
-
-	/// en-GB: 'Save a selection of lyrics to revisit it here.'
-	String get noLines => 'Save a selection of lyrics to revisit it here.';
-
-	/// en-GB: 'Lyrics unavailable'
-	String get noLyrics => 'Lyrics unavailable';
-
-	/// en-GB: 'This track is instrumental.'
-	String get instrumental => 'This track is instrumental.';
-
-	/// en-GB: 'Tap lines to select them.'
-	String get selectHint => 'Tap lines to select them.';
-
-	/// en-GB: 'Create card'
-	String get share => 'Create card';
-
-	/// en-GB: 'Save lines'
-	String get saveLines => 'Save lines';
-
-	/// en-GB: 'Saved to your library.'
-	String get savedMessage => 'Saved to your library.';
-
-	/// en-GB: 'Could not save your changes.'
-	String get saveError => 'Could not save your changes.';
-
-	/// en-GB: 'Share studio'
-	String get studio => 'Share studio';
-
-	/// en-GB: 'Card'
-	String get studioCardSection => 'Card';
-
-	/// en-GB: 'Text'
-	String get studioTextSection => 'Text';
-
-	/// en-GB: 'Song details'
-	String get studioSongSection => 'Song details';
-
-	/// en-GB: 'Colours'
-	String get palette => 'Colours';
-
 	/// en-GB: 'Format'
-	String get format => 'Format';
+	String get title => 'Format';
 
 	/// en-GB: 'Square'
 	String get square => 'Square';
@@ -314,108 +569,81 @@ class Translations$lyrics$en_GB {
 
 	/// en-GB: 'Story'
 	String get story => 'Story';
+}
 
-	/// en-GB: 'More options'
-	String get shareOptions => 'More options';
+// Path: shareStudio.card.layout
+class Translations$shareStudio$card$layout$en_GB {
+	Translations$shareStudio$card$layout$en_GB._(this._root);
 
-	/// en-GB: 'Save to gallery'
-	String get saveImage => 'Save to gallery';
+	final Translations _root; // ignore: unused_field
 
-	/// en-GB: 'Copy lyrics'
-	String get copyLyrics => 'Copy lyrics';
-
-	/// en-GB: 'Lyrics copied.'
-	String get copiedLyrics => 'Lyrics copied.';
-
-	/// en-GB: 'Image saved to your gallery.'
-	String get imageSaved => 'Image saved to your gallery.';
-
-	/// en-GB: 'Could not save the image. Check photo permissions and try again.'
-	String get imageSaveError => 'Could not save the image. Check photo permissions and try again.';
-
-	/// en-GB: 'Share image'
-	String get shareImage => 'Share image';
-
-	/// en-GB: 'Share text'
-	String get shareText => 'Share text';
-
-	/// en-GB: 'Could not share this card.'
-	String get shareError => 'Could not share this card.';
-
-	/// en-GB: 'Clear selection'
-	String get clearSelection => 'Clear selection';
-
-	/// en-GB: 'Save song'
-	String get favourite => 'Save song';
-
-	/// en-GB: 'Remove saved song'
-	String get unfavourite => 'Remove saved song';
-
-	/// en-GB: 'Remove saved lines'
-	String get removeLine => 'Remove saved lines';
-
-	/// en-GB: 'Select up to 8 lines and 400 characters for a card.'
-	String get selectionLimit => 'Select up to 8 lines and 400 characters for a card.';
-
-	/// en-GB: 'Song not found'
-	String get missingSong => 'Song not found';
-
-	/// en-GB: 'Text size'
-	String get fontSize => 'Text size';
-
-	/// en-GB: 'Live preview'
-	String get preview => 'Live preview';
-
-	/// en-GB: 'Expand preview'
-	String get expandPreview => 'Expand preview';
+	// Translations
 
 	/// en-GB: 'Layout'
-	String get layout => 'Layout';
+	String get title => 'Layout';
 
 	/// en-GB: 'Classic'
-	String get layoutClassic => 'Classic';
+	String get classic => 'Classic';
 
 	/// en-GB: 'Editorial'
-	String get layoutEditorial => 'Editorial';
+	String get editorial => 'Editorial';
 
 	/// en-GB: 'Minimal'
-	String get layoutMinimal => 'Minimal';
-
-	/// en-GB: 'Ink'
-	String get paletteInk => 'Ink';
-
-	/// en-GB: 'Violet'
-	String get paletteViolet => 'Violet';
-
-	/// en-GB: 'Sand'
-	String get paletteSand => 'Sand';
-
-	/// en-GB: 'Tide'
-	String get paletteTide => 'Tide';
-
-	/// en-GB: 'Rose'
-	String get paletteRose => 'Rose';
-
-	/// en-GB: 'Slate'
-	String get paletteSlate => 'Slate';
+	String get minimal => 'Minimal';
 
 	/// en-GB: 'Framed'
-	String get layoutFramed => 'Framed';
+	String get framed => 'Framed';
 
 	/// en-GB: 'Liner notes'
-	String get layoutLinerNotes => 'Liner notes';
+	String get linerNotes => 'Liner notes';
+}
+
+// Path: shareStudio.card.palette
+class Translations$shareStudio$card$palette$en_GB {
+	Translations$shareStudio$card$palette$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Colours'
+	String get title => 'Colours';
+
+	/// en-GB: 'Ink'
+	String get ink => 'Ink';
+
+	/// en-GB: 'Violet'
+	String get violet => 'Violet';
+
+	/// en-GB: 'Sand'
+	String get sand => 'Sand';
+
+	/// en-GB: 'Tide'
+	String get tide => 'Tide';
+
+	/// en-GB: 'Rose'
+	String get rose => 'Rose';
+
+	/// en-GB: 'Slate'
+	String get slate => 'Slate';
 
 	/// en-GB: 'Moss'
-	String get paletteMoss => 'Moss';
+	String get moss => 'Moss';
 
 	/// en-GB: 'Amber'
-	String get paletteAmber => 'Amber';
+	String get amber => 'Amber';
+}
 
-	/// en-GB: 'Album name'
-	String get includeAlbum => 'Album name';
+// Path: shareStudio.text.style
+class Translations$shareStudio$text$style$en_GB {
+	Translations$shareStudio$text$style$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
 
 	/// en-GB: 'Text style'
-	String get textStyle => 'Text style';
+	String get title => 'Text style';
 
 	/// en-GB: 'Bold'
 	String get bold => 'Bold';
@@ -428,6 +656,66 @@ class Translations$lyrics$en_GB {
 
 	/// en-GB: 'Strikethrough'
 	String get strikethrough => 'Strikethrough';
+}
+
+// Path: settings.theme.system
+class Translations$settings$theme$system$en_GB {
+	Translations$settings$theme$system$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'System'
+	String get title => 'System';
+
+	/// en-GB: 'Matches your device appearance.'
+	String get description => 'Matches your device appearance.';
+}
+
+// Path: settings.theme.light
+class Translations$settings$theme$light$en_GB {
+	Translations$settings$theme$light$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Light'
+	String get title => 'Light';
+
+	/// en-GB: 'Bright surfaces and dark text.'
+	String get description => 'Bright surfaces and dark text.';
+}
+
+// Path: settings.theme.dark
+class Translations$settings$theme$dark$en_GB {
+	Translations$settings$theme$dark$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Dark'
+	String get title => 'Dark';
+
+	/// en-GB: 'Dark surfaces and light text.'
+	String get description => 'Dark surfaces and light text.';
+}
+
+// Path: settings.about.licenses
+class Translations$settings$about$licenses$en_GB {
+	Translations$settings$about$licenses$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Open source licenses'
+	String get title => 'Open source licenses';
+
+	/// en-GB: 'View licenses for the libraries used'
+	String get subtitle => 'View licenses for the libraries used';
 }
 
 /// The flat map containing all translations for locale <en-GB>.
@@ -450,113 +738,112 @@ extension on Translations {
 			'common.unavailable' => 'Unavailable',
 			'common.notSpecified' => 'Not specified',
 			'common.noMatchingOptions' => 'No matching options',
+			'common.tagline' => 'Find your words in music.',
+			'common.saveError' => 'Could not save your changes.',
+			'home.title' => 'Home',
+			'home.intro' => 'Discover lyrics, save the songs that stay with you and share the lines that matter.',
+			'home.recent.title' => 'Recently viewed',
+			'home.recent.empty' => 'Songs you open will appear here.',
+			'search.title' => 'Search',
+			'search.history.title' => 'Recently searched',
+			'search.history.clear' => 'Clear all',
+			'search.history.remove' => 'Remove search',
+			'search.hint' => 'Song, artist or album',
+			'search.prompt' => 'Find a song to read its lyrics.',
+			'search.results.empty' => 'No songs found',
+			'search.results.tryDifferent' => 'Try a different title or artist.',
+			'library.title' => 'Library',
+			'library.savedSongs.title' => 'Saved songs',
+			'library.savedSongs.empty' => 'Your favourite songs will appear here.',
+			'library.savedLines.title' => 'Saved lines',
+			'library.savedLines.empty' => 'Save a selection of lyrics to revisit it here.',
+			'library.savedLines.remove' => 'Remove saved lines',
+			'library.savedMessage' => 'Saved to your library.',
+			'lyrics.networkError' => 'Could not load lyrics. Check your connection and try again.',
+			'lyrics.unavailable' => 'Lyrics unavailable',
+			'lyrics.instrumental' => 'This track is instrumental.',
+			'lyrics.selection.hint' => 'Tap lines to select them.',
+			'lyrics.selection.save' => 'Save lines',
+			'lyrics.selection.clear' => 'Clear selection',
+			'lyrics.selection.limit' => 'Select up to 8 lines and 400 characters for a card.',
+			'lyrics.favourite.save' => 'Save song',
+			'lyrics.favourite.remove' => 'Remove saved song',
+			'lyrics.missingSong' => 'Song not found',
+			'shareStudio.title' => 'Share studio',
+			'shareStudio.preview.title' => 'Live preview',
+			'shareStudio.preview.expand' => 'Expand preview',
+			'shareStudio.card.title' => 'Card',
+			'shareStudio.card.format.title' => 'Format',
+			'shareStudio.card.format.square' => 'Square',
+			'shareStudio.card.format.portrait' => 'Portrait',
+			'shareStudio.card.format.story' => 'Story',
+			'shareStudio.card.layout.title' => 'Layout',
+			'shareStudio.card.layout.classic' => 'Classic',
+			'shareStudio.card.layout.editorial' => 'Editorial',
+			'shareStudio.card.layout.minimal' => 'Minimal',
+			'shareStudio.card.layout.framed' => 'Framed',
+			'shareStudio.card.layout.linerNotes' => 'Liner notes',
+			'shareStudio.card.palette.title' => 'Colours',
+			'shareStudio.card.palette.ink' => 'Ink',
+			'shareStudio.card.palette.violet' => 'Violet',
+			'shareStudio.card.palette.sand' => 'Sand',
+			'shareStudio.card.palette.tide' => 'Tide',
+			'shareStudio.card.palette.rose' => 'Rose',
+			'shareStudio.card.palette.slate' => 'Slate',
+			'shareStudio.card.palette.moss' => 'Moss',
+			'shareStudio.card.palette.amber' => 'Amber',
+			'shareStudio.text.title' => 'Text',
+			'shareStudio.text.size' => 'Text size',
+			'shareStudio.text.style.title' => 'Text style',
+			'shareStudio.text.style.bold' => 'Bold',
+			'shareStudio.text.style.italic' => 'Italic',
+			'shareStudio.text.style.underline' => 'Underline',
+			'shareStudio.text.style.strikethrough' => 'Strikethrough',
+			'shareStudio.song.title' => 'Song details',
+			'shareStudio.song.includeAlbum' => 'Album name',
+			'shareStudio.actions.createCard' => 'Create card',
+			'shareStudio.actions.more' => 'More options',
+			'shareStudio.actions.saveImage' => 'Save to gallery',
+			'shareStudio.actions.copyLyrics' => 'Copy lyrics',
+			'shareStudio.actions.shareImage' => 'Share image',
+			'shareStudio.actions.shareText' => 'Share text',
+			'shareStudio.feedback.copiedLyrics' => 'Lyrics copied.',
+			'shareStudio.feedback.imageSaved' => 'Image saved to your gallery.',
+			'shareStudio.feedback.imageSaveError' => 'Could not save the image. Check photo permissions and try again.',
+			'shareStudio.feedback.shareError' => 'Could not share this card.',
 			'settings.title' => 'Settings',
 			'settings.subtitle' => 'Customize the app and manage your data.',
 			'settings.customization' => 'Customization',
 			'settings.data' => 'Data',
 			'settings.information' => 'Information',
 			'settings.appearance' => 'Appearance',
-			'settings.theme' => 'App theme',
-			'settings.themeDescription' => 'Follow your device or choose your own theme.',
-			'settings.system' => 'System',
-			'settings.light' => 'Light',
-			'settings.dark' => 'Dark',
-			'settings.systemThemeDescription' => 'Matches your device appearance.',
-			'settings.lightThemeDescription' => 'Bright surfaces and dark text.',
-			'settings.darkThemeDescription' => 'Dark surfaces and light text.',
-			'settings.themeSaveError' => 'Could not save the app theme.',
-			'settings.language' => 'Language',
-			'settings.languageTitle' => 'App language',
-			'settings.languageDescription' => 'Choose the app language.',
-			'settings.currentLanguage' => 'Current app language',
-			'settings.selectLanguage' => 'Select language',
-			'settings.languageSaveError' => 'Could not save the app language.',
-			'settings.languageName' => 'English (UK)',
-			'settings.about' => 'About',
-			'settings.aboutSubtitle' => 'Version, information and licenses',
-			'settings.platforms' => 'Platforms',
-			'settings.platformNames' => 'Android and iOS',
-			'settings.notAvailable' => 'Not available',
-			'settings.version' => 'Version',
-			'settings.buildNumber' => 'Build number',
-			'settings.legal' => 'Legal information',
-			'settings.licenses' => 'Open source licenses',
-			'settings.licensesSubtitle' => 'View licenses for the libraries used',
-			'settings.tagline' => 'Find your words in music.',
-			'settings.aboutDescription' => 'Discover lyrics, save favourite songs and create cards to share.',
-			'lyrics.home' => 'Home',
-			'lyrics.search' => 'Search',
-			'lyrics.library' => 'Library',
-			'lyrics.headline' => 'Find your words in music.',
-			'lyrics.intro' => 'Discover lyrics, save the songs that stay with you and share the lines that matter.',
-			'lyrics.recent' => 'Recently viewed',
-			'lyrics.noRecent' => 'Songs you open will appear here.',
-			'lyrics.recentSearches' => 'Recently searched',
-			'lyrics.clearSearchHistory' => 'Clear all',
-			'lyrics.removeSearch' => 'Remove search',
-			'lyrics.searchHint' => 'Song, artist or album',
-			'lyrics.searchPrompt' => 'Find a song to read its lyrics.',
-			'lyrics.noResults' => 'No songs found',
-			'lyrics.tryDifferent' => 'Try a different title or artist.',
-			'lyrics.networkError' => 'Could not load lyrics. Check your connection and try again.',
-			'lyrics.saved' => 'Saved songs',
-			'lyrics.noSaved' => 'Your favourite songs will appear here.',
-			'lyrics.savedLines' => 'Saved lines',
-			'lyrics.noLines' => 'Save a selection of lyrics to revisit it here.',
-			'lyrics.noLyrics' => 'Lyrics unavailable',
-			'lyrics.instrumental' => 'This track is instrumental.',
-			'lyrics.selectHint' => 'Tap lines to select them.',
-			'lyrics.share' => 'Create card',
-			'lyrics.saveLines' => 'Save lines',
-			'lyrics.savedMessage' => 'Saved to your library.',
-			'lyrics.saveError' => 'Could not save your changes.',
-			'lyrics.studio' => 'Share studio',
-			'lyrics.studioCardSection' => 'Card',
-			'lyrics.studioTextSection' => 'Text',
-			'lyrics.studioSongSection' => 'Song details',
-			'lyrics.palette' => 'Colours',
-			'lyrics.format' => 'Format',
-			'lyrics.square' => 'Square',
-			'lyrics.portrait' => 'Portrait',
-			'lyrics.story' => 'Story',
-			'lyrics.shareOptions' => 'More options',
-			'lyrics.saveImage' => 'Save to gallery',
-			'lyrics.copyLyrics' => 'Copy lyrics',
-			'lyrics.copiedLyrics' => 'Lyrics copied.',
-			'lyrics.imageSaved' => 'Image saved to your gallery.',
-			'lyrics.imageSaveError' => 'Could not save the image. Check photo permissions and try again.',
-			'lyrics.shareImage' => 'Share image',
-			'lyrics.shareText' => 'Share text',
-			'lyrics.shareError' => 'Could not share this card.',
-			'lyrics.clearSelection' => 'Clear selection',
-			'lyrics.favourite' => 'Save song',
-			'lyrics.unfavourite' => 'Remove saved song',
-			'lyrics.removeLine' => 'Remove saved lines',
-			'lyrics.selectionLimit' => 'Select up to 8 lines and 400 characters for a card.',
-			'lyrics.missingSong' => 'Song not found',
-			'lyrics.fontSize' => 'Text size',
-			'lyrics.preview' => 'Live preview',
-			'lyrics.expandPreview' => 'Expand preview',
-			'lyrics.layout' => 'Layout',
-			'lyrics.layoutClassic' => 'Classic',
-			'lyrics.layoutEditorial' => 'Editorial',
-			'lyrics.layoutMinimal' => 'Minimal',
-			'lyrics.paletteInk' => 'Ink',
-			'lyrics.paletteViolet' => 'Violet',
-			'lyrics.paletteSand' => 'Sand',
-			'lyrics.paletteTide' => 'Tide',
-			'lyrics.paletteRose' => 'Rose',
-			'lyrics.paletteSlate' => 'Slate',
-			'lyrics.layoutFramed' => 'Framed',
-			'lyrics.layoutLinerNotes' => 'Liner notes',
-			'lyrics.paletteMoss' => 'Moss',
-			'lyrics.paletteAmber' => 'Amber',
-			'lyrics.includeAlbum' => 'Album name',
-			'lyrics.textStyle' => 'Text style',
-			'lyrics.bold' => 'Bold',
-			'lyrics.italic' => 'Italic',
-			'lyrics.underline' => 'Underline',
-			'lyrics.strikethrough' => 'Strikethrough',
+			'settings.theme.title' => 'App theme',
+			'settings.theme.description' => 'Follow your device or choose your own theme.',
+			'settings.theme.system.title' => 'System',
+			'settings.theme.system.description' => 'Matches your device appearance.',
+			'settings.theme.light.title' => 'Light',
+			'settings.theme.light.description' => 'Bright surfaces and dark text.',
+			'settings.theme.dark.title' => 'Dark',
+			'settings.theme.dark.description' => 'Dark surfaces and light text.',
+			'settings.theme.saveError' => 'Could not save the app theme.',
+			'settings.language.title' => 'Language',
+			'settings.language.appTitle' => 'App language',
+			'settings.language.description' => 'Choose the app language.',
+			'settings.language.current' => 'Current app language',
+			'settings.language.select' => 'Select language',
+			'settings.language.saveError' => 'Could not save the app language.',
+			'settings.language.name' => 'English (UK)',
+			'settings.about.title' => 'About',
+			'settings.about.subtitle' => 'Version, information and licenses',
+			'settings.about.description' => 'Discover lyrics, save favourite songs and create cards to share.',
+			'settings.about.platforms' => 'Platforms',
+			'settings.about.platformNames' => 'Android and iOS',
+			'settings.about.notAvailable' => 'Not available',
+			'settings.about.version' => 'Version',
+			'settings.about.buildNumber' => 'Build number',
+			'settings.about.legal' => 'Legal information',
+			'settings.about.licenses.title' => 'Open source licenses',
+			'settings.about.licenses.subtitle' => 'View licenses for the libraries used',
 			_ => null,
 		};
 	}

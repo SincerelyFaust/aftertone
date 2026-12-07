@@ -17,7 +17,7 @@ class LanguageSelector extends ConsumerWidget {
       await ref.read(languageProvider.notifier).setLocale(locale);
     } on Object {
       if (context.mounted) {
-        context.showMessage(context.t.settings.languageSaveError);
+        context.showMessage(context.t.settings.language.saveError);
       }
     }
   }

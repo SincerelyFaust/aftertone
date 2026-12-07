@@ -80,21 +80,21 @@ class _CompactNavigation extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             _NavigationItem(
-              label: t.lyrics.home,
+              label: t.home.title,
               icon: Icons.home_outlined,
               selected: selectedIndex == 0,
               onTap: () => onTap(0),
             ),
             const SizedBox(width: 3),
             _NavigationItem(
-              label: t.lyrics.search,
+              label: t.search.title,
               icon: Icons.search_rounded,
               selected: selectedIndex == 1,
               onTap: () => onTap(1),
             ),
             const SizedBox(width: 3),
             _NavigationItem(
-              label: t.lyrics.library,
+              label: t.library.title,
               icon: Icons.bookmark_border_rounded,
               selected: selectedIndex == 2,
               onTap: () => onTap(2),

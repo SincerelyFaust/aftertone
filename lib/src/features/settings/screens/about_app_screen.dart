@@ -13,12 +13,12 @@ class AboutAppScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = context.t.settings;
+    final t = context.t;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final package = ref.watch(packageInfoProvider);
     return SettingsDetailScaffold(
-      title: t.about,
+      title: t.settings.about.title,
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 20),
@@ -29,7 +29,7 @@ class AboutAppScreen extends ConsumerWidget {
               const AppLogotype(height: 32),
               const SizedBox(height: 8),
               Text(
-                t.tagline,
+                t.common.tagline,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyLarge?.copyWith(
                   color: scheme.onSurfaceVariant,
@@ -39,9 +39,9 @@ class AboutAppScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 20),
-        Text(t.aboutDescription, style: theme.textTheme.bodyLarge),
+        Text(t.settings.about.description, style: theme.textTheme.bodyLarge),
         const SizedBox(height: 28),
-        AppSectionHeading(t.information),
+        AppSectionHeading(t.settings.information),
         const SizedBox(height: 12),
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -50,21 +50,27 @@ class AboutAppScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: _InfoCard(label: t.version, value: package.version),
+                  child: _InfoCard(
+                    label: t.settings.about.version,
+                    value: package.version,
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: _InfoCard(
-                    label: t.buildNumber,
+                    label: t.settings.about.buildNumber,
                     value: package.buildNumber,
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 10),
-            _InfoCard(label: t.platforms, value: t.platformNames),
+            _InfoCard(
+              label: t.settings.about.platforms,
+              value: t.settings.about.platformNames,
+            ),
             const SizedBox(height: 28),
-            AppSectionHeading(t.legal),
+            AppSectionHeading(t.settings.about.legal),
             const SizedBox(height: 12),
             Card(
               color: scheme.surfaceContainerLow,
@@ -74,8 +80,8 @@ class AboutAppScreen extends ConsumerWidget {
                   vertical: 8,
                 ),
                 leading: Icon(Icons.article_outlined, color: scheme.primary),
-                title: Text(t.licenses),
-                subtitle: Text(t.licensesSubtitle),
+                title: Text(t.settings.about.licenses.title),
+                subtitle: Text(t.settings.about.licenses.subtitle),
                 trailing: const Icon(Icons.arrow_forward_rounded),
                 onTap: () => showLicensePage(
                   context: context,

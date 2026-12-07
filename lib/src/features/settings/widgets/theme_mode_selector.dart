@@ -18,14 +18,14 @@ class ThemeModeSelector extends ConsumerWidget {
       await ref.read(themeModeProvider.notifier).setMode(mode);
     } on Object {
       if (context.mounted) {
-        context.showMessage(context.t.settings.themeSaveError);
+        context.showMessage(context.t.settings.theme.saveError);
       }
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = context.t.settings;
+    final t = context.t.settings.theme;
     final current = ref.watch(themeModeProvider);
     final scheme = Theme.of(context).colorScheme;
     return Column(
@@ -40,9 +40,9 @@ class ThemeModeSelector extends ConsumerWidget {
                 child: _ThemeOption(
                   mode: mode,
                   title: switch (mode) {
-                    ThemeMode.system => t.system,
-                    ThemeMode.light => t.light,
-                    ThemeMode.dark => t.dark,
+                    ThemeMode.system => t.system.title,
+                    ThemeMode.light => t.light.title,
+                    ThemeMode.dark => t.dark.title,
                   },
                   selected: current == mode,
                   onTap: () => _choose(context, ref, mode),
@@ -54,9 +54,9 @@ class ThemeModeSelector extends ConsumerWidget {
         const SizedBox(height: 12),
         Text(
           switch (current) {
-            ThemeMode.system => t.systemThemeDescription,
-            ThemeMode.light => t.lightThemeDescription,
-            ThemeMode.dark => t.darkThemeDescription,
+            ThemeMode.system => t.system.description,
+            ThemeMode.light => t.light.description,
+            ThemeMode.dark => t.dark.description,
           },
           style: Theme.of(context).textTheme.bodySmall
               ?.copyWith(color: scheme.onSurfaceVariant),

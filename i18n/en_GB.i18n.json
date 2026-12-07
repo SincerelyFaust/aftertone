@@ -11,7 +11,124 @@
     "available": "Available",
     "unavailable": "Unavailable",
     "notSpecified": "Not specified",
-    "noMatchingOptions": "No matching options"
+    "noMatchingOptions": "No matching options",
+    "tagline": "Find your words in music.",
+    "saveError": "Could not save your changes."
+  },
+  "home": {
+    "title": "Home",
+    "intro": "Discover lyrics, save the songs that stay with you and share the lines that matter.",
+    "recent": {
+      "title": "Recently viewed",
+      "empty": "Songs you open will appear here."
+    }
+  },
+  "search": {
+    "title": "Search",
+    "history": {
+      "title": "Recently searched",
+      "clear": "Clear all",
+      "remove": "Remove search"
+    },
+    "hint": "Song, artist or album",
+    "prompt": "Find a song to read its lyrics.",
+    "results": {
+      "empty": "No songs found",
+      "tryDifferent": "Try a different title or artist."
+    }
+  },
+  "library": {
+    "title": "Library",
+    "savedSongs": {
+      "title": "Saved songs",
+      "empty": "Your favourite songs will appear here."
+    },
+    "savedLines": {
+      "title": "Saved lines",
+      "empty": "Save a selection of lyrics to revisit it here.",
+      "remove": "Remove saved lines"
+    },
+    "savedMessage": "Saved to your library."
+  },
+  "lyrics": {
+    "networkError": "Could not load lyrics. Check your connection and try again.",
+    "unavailable": "Lyrics unavailable",
+    "instrumental": "This track is instrumental.",
+    "selection": {
+      "hint": "Tap lines to select them.",
+      "save": "Save lines",
+      "clear": "Clear selection",
+      "limit": "Select up to 8 lines and 400 characters for a card."
+    },
+    "favourite": {
+      "save": "Save song",
+      "remove": "Remove saved song"
+    },
+    "missingSong": "Song not found"
+  },
+  "shareStudio": {
+    "title": "Share studio",
+    "preview": {
+      "title": "Live preview",
+      "expand": "Expand preview"
+    },
+    "card": {
+      "title": "Card",
+      "format": {
+        "title": "Format",
+        "square": "Square",
+        "portrait": "Portrait",
+        "story": "Story"
+      },
+      "layout": {
+        "title": "Layout",
+        "classic": "Classic",
+        "editorial": "Editorial",
+        "minimal": "Minimal",
+        "framed": "Framed",
+        "linerNotes": "Liner notes"
+      },
+      "palette": {
+        "title": "Colours",
+        "ink": "Ink",
+        "violet": "Violet",
+        "sand": "Sand",
+        "tide": "Tide",
+        "rose": "Rose",
+        "slate": "Slate",
+        "moss": "Moss",
+        "amber": "Amber"
+      }
+    },
+    "text": {
+      "title": "Text",
+      "size": "Text size",
+      "style": {
+        "title": "Text style",
+        "bold": "Bold",
+        "italic": "Italic",
+        "underline": "Underline",
+        "strikethrough": "Strikethrough"
+      }
+    },
+    "song": {
+      "title": "Song details",
+      "includeAlbum": "Album name"
+    },
+    "actions": {
+      "createCard": "Create card",
+      "more": "More options",
+      "saveImage": "Save to gallery",
+      "copyLyrics": "Copy lyrics",
+      "shareImage": "Share image",
+      "shareText": "Share text"
+    },
+    "feedback": {
+      "copiedLyrics": "Lyrics copied.",
+      "imageSaved": "Image saved to your gallery.",
+      "imageSaveError": "Could not save the image. Check photo permissions and try again.",
+      "shareError": "Could not share this card."
+    }
   },
   "settings": {
     "title": "Settings",
@@ -20,108 +137,46 @@
     "data": "Data",
     "information": "Information",
     "appearance": "Appearance",
-    "theme": "App theme",
-    "themeDescription": "Follow your device or choose your own theme.",
-    "system": "System",
-    "light": "Light",
-    "dark": "Dark",
-    "systemThemeDescription": "Matches your device appearance.",
-    "lightThemeDescription": "Bright surfaces and dark text.",
-    "darkThemeDescription": "Dark surfaces and light text.",
-    "themeSaveError": "Could not save the app theme.",
-    "language": "Language",
-    "languageTitle": "App language",
-    "languageDescription": "Choose the app language.",
-    "currentLanguage": "Current app language",
-    "selectLanguage": "Select language",
-    "languageSaveError": "Could not save the app language.",
-    "languageName": "English (UK)",
-    "about": "About",
-    "aboutSubtitle": "Version, information and licenses",
-    "platforms": "Platforms",
-    "platformNames": "Android and iOS",
-    "notAvailable": "Not available",
-    "version": "Version",
-    "buildNumber": "Build number",
-    "legal": "Legal information",
-    "licenses": "Open source licenses",
-    "licensesSubtitle": "View licenses for the libraries used",
-    "tagline": "Find your words in music.",
-    "aboutDescription": "Discover lyrics, save favourite songs and create cards to share."
-  },
-  "lyrics": {
-    "home": "Home",
-    "search": "Search",
-    "library": "Library",
-    "headline": "Find your words in music.",
-    "intro": "Discover lyrics, save the songs that stay with you and share the lines that matter.",
-    "recent": "Recently viewed",
-    "noRecent": "Songs you open will appear here.",
-    "recentSearches": "Recently searched",
-    "clearSearchHistory": "Clear all",
-    "removeSearch": "Remove search",
-    "searchHint": "Song, artist or album",
-    "searchPrompt": "Find a song to read its lyrics.",
-    "noResults": "No songs found",
-    "tryDifferent": "Try a different title or artist.",
-    "networkError": "Could not load lyrics. Check your connection and try again.",
-    "saved": "Saved songs",
-    "noSaved": "Your favourite songs will appear here.",
-    "savedLines": "Saved lines",
-    "noLines": "Save a selection of lyrics to revisit it here.",
-    "noLyrics": "Lyrics unavailable",
-    "instrumental": "This track is instrumental.",
-    "selectHint": "Tap lines to select them.",
-    "share": "Create card",
-    "saveLines": "Save lines",
-    "savedMessage": "Saved to your library.",
-    "saveError": "Could not save your changes.",
-    "studio": "Share studio",
-    "studioCardSection": "Card",
-    "studioTextSection": "Text",
-    "studioSongSection": "Song details",
-    "palette": "Colours",
-    "format": "Format",
-    "square": "Square",
-    "portrait": "Portrait",
-    "story": "Story",
-    "shareOptions": "More options",
-    "saveImage": "Save to gallery",
-    "copyLyrics": "Copy lyrics",
-    "copiedLyrics": "Lyrics copied.",
-    "imageSaved": "Image saved to your gallery.",
-    "imageSaveError": "Could not save the image. Check photo permissions and try again.",
-    "shareImage": "Share image",
-    "shareText": "Share text",
-    "shareError": "Could not share this card.",
-    "clearSelection": "Clear selection",
-    "favourite": "Save song",
-    "unfavourite": "Remove saved song",
-    "removeLine": "Remove saved lines",
-    "selectionLimit": "Select up to 8 lines and 400 characters for a card.",
-    "missingSong": "Song not found",
-    "fontSize": "Text size",
-    "preview": "Live preview",
-    "expandPreview": "Expand preview",
-    "layout": "Layout",
-    "layoutClassic": "Classic",
-    "layoutEditorial": "Editorial",
-    "layoutMinimal": "Minimal",
-    "paletteInk": "Ink",
-    "paletteViolet": "Violet",
-    "paletteSand": "Sand",
-    "paletteTide": "Tide",
-    "paletteRose": "Rose",
-    "paletteSlate": "Slate",
-    "layoutFramed": "Framed",
-    "layoutLinerNotes": "Liner notes",
-    "paletteMoss": "Moss",
-    "paletteAmber": "Amber",
-    "includeAlbum": "Album name",
-    "textStyle": "Text style",
-    "bold": "Bold",
-    "italic": "Italic",
-    "underline": "Underline",
-    "strikethrough": "Strikethrough"
+    "theme": {
+      "title": "App theme",
+      "description": "Follow your device or choose your own theme.",
+      "system": {
+        "title": "System",
+        "description": "Matches your device appearance."
+      },
+      "light": {
+        "title": "Light",
+        "description": "Bright surfaces and dark text."
+      },
+      "dark": {
+        "title": "Dark",
+        "description": "Dark surfaces and light text."
+      },
+      "saveError": "Could not save the app theme."
+    },
+    "language": {
+      "title": "Language",
+      "appTitle": "App language",
+      "description": "Choose the app language.",
+      "current": "Current app language",
+      "select": "Select language",
+      "saveError": "Could not save the app language.",
+      "name": "English (UK)"
+    },
+    "about": {
+      "title": "About",
+      "subtitle": "Version, information and licenses",
+      "description": "Discover lyrics, save favourite songs and create cards to share.",
+      "platforms": "Platforms",
+      "platformNames": "Android and iOS",
+      "notAvailable": "Not available",
+      "version": "Version",
+      "buildNumber": "Build number",
+      "legal": "Legal information",
+      "licenses": {
+        "title": "Open source licenses",
+        "subtitle": "View licenses for the libraries used"
+      }
+    }
   }
 }

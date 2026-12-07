@@ -24,7 +24,7 @@ class _SavedLinesCardState extends ConsumerState<SavedLinesCard> {
     try {
       await ref.read(libraryProvider.notifier).removeLines(widget.selection);
     } on Object {
-      if (mounted) context.showMessage(context.t.lyrics.saveError);
+      if (mounted) context.showMessage(context.t.common.saveError);
     } finally {
       if (mounted) setState(() => _removing = false);
     }
@@ -34,7 +34,7 @@ class _SavedLinesCardState extends ConsumerState<SavedLinesCard> {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.lyrics;
+    final t = context.t;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final selection = widget.selection;
@@ -121,12 +121,12 @@ class _SavedLinesCardState extends ConsumerState<SavedLinesCard> {
                     child: TextButton.icon(
                       onPressed: _openStudio,
                       icon: const Icon(Icons.auto_awesome_outlined, size: 18),
-                      label: Text(t.share),
+                      label: Text(t.shareStudio.actions.createCard),
                     ),
                   ),
                 ),
                 IconButton(
-                  tooltip: t.removeLine,
+                  tooltip: t.library.savedLines.remove,
                   onPressed: _removing ? null : _remove,
                   icon: const Icon(Icons.delete_outline_rounded),
                   color: scheme.onSurfaceVariant,

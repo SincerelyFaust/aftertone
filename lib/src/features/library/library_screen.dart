@@ -15,10 +15,10 @@ class LibraryScreen extends ConsumerWidget {
   const new({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = context.t.lyrics;
+    final t = context.t;
     return Scaffold(
       body: AppScrollView(
-        appBar: SliverAppBar(primary: false, title: Text(t.library)),
+        appBar: SliverAppBar(primary: false, title: Text(t.library.title)),
         slivers: [
           ref
               .watch(libraryProvider)
@@ -27,7 +27,7 @@ class LibraryScreen extends ConsumerWidget {
                 error: (_, _) => SliverFillRemaining(
                   hasScrollBody: false,
                   child: AppErrorView(
-                    message: t.saveError,
+                    message: t.common.saveError,
                     onRetry: () => ref.invalidate(libraryProvider),
                   ),
                 ),
@@ -40,9 +40,10 @@ class LibraryScreen extends ConsumerWidget {
                   ),
                   sliver: SliverList.list(
                     children: [
-                      AppSectionHeading(t.saved),
+                      AppSectionHeading(t.library.savedSongs.title),
                       const SizedBox(height: 10),
-                      if (data.favourites.isEmpty) Text(t.noSaved),
+                      if (data.favourites.isEmpty)
+                        Text(t.library.savedSongs.empty),
                       SlidableAutoCloseBehavior(
                         child: Column(
                           children: [
@@ -56,9 +57,9 @@ class LibraryScreen extends ConsumerWidget {
                         ),
                       ),
                       const SizedBox(height: 28),
-                      AppSectionHeading(t.savedLines),
+                      AppSectionHeading(t.library.savedLines.title),
                       const SizedBox(height: 12),
-                      if (data.lines.isEmpty) Text(t.noLines),
+                      if (data.lines.isEmpty) Text(t.library.savedLines.empty),
                       for (final selection in data.lines)
                         Padding(
                           key: ValueKey((selection.song.id, selection.text)),

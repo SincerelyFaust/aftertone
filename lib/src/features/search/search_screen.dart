@@ -70,7 +70,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     try {
       await update(ref.read(searchHistoryProvider.notifier));
     } on Object {
-      if (mounted) context.showMessage(context.t.lyrics.saveError);
+      if (mounted) context.showMessage(context.t.common.saveError);
     }
   }
 
@@ -107,7 +107,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.lyrics;
+    final t = context.t;
     final query = _query;
     final fieldStyle = Theme.of(context).textTheme.bodyLarge!;
     // Account for the field's icon height, vertical padding and text scaling.
@@ -140,14 +140,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           primary: false,
           floating: true,
           snap: true,
-          title: Text(t.search),
+          title: Text(t.search.title),
           bottom: PreferredSize(
             preferredSize: Size.fromHeight(fieldHeight + 8),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: AppSearchField(
                 controller: _controller,
-                hintText: t.searchHint,
+                hintText: t.search.hint,
                 onChanged: _onChanged,
                 onSubmitted: _onSubmitted,
                 showSubmitButton: false,
@@ -182,14 +182,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   );
 
   Widget _buildHistory(BuildContext context) {
-    final t = context.t.lyrics;
+    final t = context.t;
     return ref
         .watch(searchHistoryProvider)
         .when(
           loading: () => _scrollContent(context, const SongListSkeleton()),
           error: (_, _) => _emptyContent(
             AppErrorView(
-              message: t.saveError,
+              message: t.common.saveError,
               onRetry: () => ref.invalidate(searchHistoryProvider),
             ),
           ),
@@ -197,7 +197,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               ? _emptyContent(
                   AppStateView(
                     icon: Icons.search_rounded,
-                    title: t.searchPrompt,
+                    title: t.search.prompt,
                   ),
                 )
               : _scrollContent(
@@ -217,7 +217,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   }
 
   Widget _buildResults(BuildContext context, String query) {
-    final t = context.t.lyrics;
+    final t = context.t;
     return ref
         .watch(songSearchProvider(query))
         .when(
@@ -229,7 +229,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           ),
           error: (_, _) => _emptyContent(
             AppErrorView(
-              message: t.networkError,
+              message: t.lyrics.networkError,
               onRetry: () => ref.invalidate(songSearchProvider(query)),
             ),
           ),
@@ -237,8 +237,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               ? _emptyContent(
                   AppStateView(
                     icon: Icons.music_off_rounded,
-                    title: t.noResults,
-                    description: t.tryDifferent,
+                    title: t.search.results.empty,
+                    description: t.search.results.tryDifferent,
                   ),
                 )
               : SliverPadding(

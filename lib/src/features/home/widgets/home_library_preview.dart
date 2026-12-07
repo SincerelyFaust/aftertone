@@ -11,7 +11,7 @@ class HomeLibraryPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.lyrics;
+    final t = context.t.library;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
@@ -34,7 +34,7 @@ class HomeLibraryPreview extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(t.library, style: theme.textTheme.titleMedium),
+                    child: Text(t.title, style: theme.textTheme.titleMedium),
                   ),
                   Icon(Icons.arrow_forward_rounded, color: scheme.primary),
                 ],
@@ -49,7 +49,7 @@ class HomeLibraryPreview extends StatelessWidget {
                     child: _LibraryCount(
                       icon: Icons.bookmark_border_rounded,
                       count: data.favourites.length,
-                      label: t.saved,
+                      label: t.savedSongs.title,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -57,7 +57,7 @@ class HomeLibraryPreview extends StatelessWidget {
                     child: _LibraryCount(
                       icon: Icons.format_quote_rounded,
                       count: data.lines.length,
-                      label: t.savedLines,
+                      label: t.savedLines.title,
                     ),
                   ),
                 ],

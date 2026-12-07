@@ -11,7 +11,124 @@
     "available": "Dostupno",
     "unavailable": "Nedostupno",
     "notSpecified": "Nije navedeno",
-    "noMatchingOptions": "Nema odgovarajućih opcija"
+    "noMatchingOptions": "Nema odgovarajućih opcija",
+    "tagline": "Pronađi svoje riječi u glazbi.",
+    "saveError": "Spremanje nije uspjelo."
+  },
+  "home": {
+    "title": "Početna",
+    "intro": "Otkrij tekstove, spremi pjesme koje pamtiš i podijeli stihove koji ti znače.",
+    "recent": {
+      "title": "Nedavno pregledano",
+      "empty": "Pjesme koje otvoriš pojavit će se ovdje."
+    }
+  },
+  "search": {
+    "title": "Pretraga",
+    "history": {
+      "title": "Nedavne pretrage",
+      "clear": "Obriši sve",
+      "remove": "Ukloni pretragu"
+    },
+    "hint": "Pjesma, izvođač ili album",
+    "prompt": "Pronađi pjesmu i pročitaj stihove.",
+    "results": {
+      "empty": "Nema rezultata",
+      "tryDifferent": "Pokušaj s drugim naslovom ili izvođačem."
+    }
+  },
+  "library": {
+    "title": "Biblioteka",
+    "savedSongs": {
+      "title": "Spremljene pjesme",
+      "empty": "Tvoje omiljene pjesme pojavit će se ovdje."
+    },
+    "savedLines": {
+      "title": "Spremljeni stihovi",
+      "empty": "Spremi odabrane stihove za kasnije.",
+      "remove": "Ukloni spremljene stihove"
+    },
+    "savedMessage": "Spremljeno u biblioteku."
+  },
+  "lyrics": {
+    "networkError": "Učitavanje nije uspjelo. Provjeri vezu i pokušaj ponovno.",
+    "unavailable": "Stihovi nisu dostupni",
+    "instrumental": "Ova je pjesma instrumentalna.",
+    "selection": {
+      "hint": "Dodirni stihove za odabir.",
+      "save": "Spremi stihove",
+      "clear": "Očisti odabir",
+      "limit": "Odaberi do 8 stihova i 400 znakova za karticu."
+    },
+    "favourite": {
+      "save": "Spremi pjesmu",
+      "remove": "Ukloni spremljenu pjesmu"
+    },
+    "missingSong": "Pjesma nije pronađena"
+  },
+  "shareStudio": {
+    "title": "Studio za dijeljenje",
+    "preview": {
+      "title": "Pretpregled",
+      "expand": "Povećaj pretpregled"
+    },
+    "card": {
+      "title": "Kartica",
+      "format": {
+        "title": "Format",
+        "square": "Kvadrat",
+        "portrait": "Okomito",
+        "story": "Priča"
+      },
+      "layout": {
+        "title": "Raspored",
+        "classic": "Klasični",
+        "editorial": "Urednički",
+        "minimal": "Minimalistički",
+        "framed": "Uokvireni",
+        "linerNotes": "Omot albuma"
+      },
+      "palette": {
+        "title": "Boje",
+        "ink": "Tinta",
+        "violet": "Ljubičasta",
+        "sand": "Pijesak",
+        "tide": "Plima",
+        "rose": "Ružičasta",
+        "slate": "Škriljevac",
+        "moss": "Mahovina",
+        "amber": "Jantar"
+      }
+    },
+    "text": {
+      "title": "Tekst",
+      "size": "Veličina teksta",
+      "style": {
+        "title": "Stil teksta",
+        "bold": "Podebljano",
+        "italic": "Kurziv",
+        "underline": "Podcrtano",
+        "strikethrough": "Precrtano"
+      }
+    },
+    "song": {
+      "title": "Podaci o pjesmi",
+      "includeAlbum": "Naziv albuma"
+    },
+    "actions": {
+      "createCard": "Izradi karticu",
+      "more": "Više opcija",
+      "saveImage": "Spremi u galeriju",
+      "copyLyrics": "Kopiraj stihove",
+      "shareImage": "Podijeli sliku",
+      "shareText": "Podijeli tekst"
+    },
+    "feedback": {
+      "copiedLyrics": "Stihovi su kopirani.",
+      "imageSaved": "Slika je spremljena u galeriju.",
+      "imageSaveError": "Slika nije spremljena. Provjeri dozvole za fotografije i pokušaj ponovno.",
+      "shareError": "Dijeljenje nije uspjelo."
+    }
   },
   "settings": {
     "title": "Postavke",
@@ -20,108 +137,46 @@
     "data": "Podaci",
     "information": "Informacije",
     "appearance": "Izgled",
-    "theme": "Tema aplikacije",
-    "themeDescription": "Prati uređaj ili odaberi svoju temu.",
-    "system": "Sustav",
-    "light": "Svijetla",
-    "dark": "Tamna",
-    "systemThemeDescription": "Prati izgled vašeg uređaja.",
-    "lightThemeDescription": "Svijetle površine i taman tekst.",
-    "darkThemeDescription": "Tamne površine i svijetao tekst.",
-    "themeSaveError": "Izgled aplikacije nije moguće spremiti.",
-    "language": "Jezik",
-    "languageTitle": "Jezik aplikacije",
-    "languageDescription": "Odaberite jezik aplikacije.",
-    "currentLanguage": "Trenutačni jezik aplikacije",
-    "selectLanguage": "Odaberi jezik",
-    "languageSaveError": "Jezik aplikacije nije moguće spremiti.",
-    "languageName": "Hrvatski",
-    "about": "O aplikaciji",
-    "aboutSubtitle": "Verzija, informacije i licence",
-    "platforms": "Platforme",
-    "platformNames": "Android i iOS",
-    "notAvailable": "Nije dostupno",
-    "version": "Verzija",
-    "buildNumber": "Broj izdanja",
-    "legal": "Pravne informacije",
-    "licenses": "Licence otvorenog koda",
-    "licensesSubtitle": "Pregled licenci korištenih biblioteka",
-    "tagline": "Pronađi svoje riječi u glazbi.",
-    "aboutDescription": "Otkrij stihove, spremi omiljene pjesme i izradi kartice za dijeljenje."
-  },
-  "lyrics": {
-    "home": "Početna",
-    "search": "Pretraga",
-    "library": "Biblioteka",
-    "headline": "Pronađi svoje riječi u glazbi.",
-    "intro": "Otkrij tekstove, spremi pjesme koje pamtiš i podijeli stihove koji ti znače.",
-    "recent": "Nedavno pregledano",
-    "noRecent": "Pjesme koje otvoriš pojavit će se ovdje.",
-    "recentSearches": "Nedavne pretrage",
-    "clearSearchHistory": "Obriši sve",
-    "removeSearch": "Ukloni pretragu",
-    "searchHint": "Pjesma, izvođač ili album",
-    "searchPrompt": "Pronađi pjesmu i pročitaj stihove.",
-    "noResults": "Nema rezultata",
-    "tryDifferent": "Pokušaj s drugim naslovom ili izvođačem.",
-    "networkError": "Učitavanje nije uspjelo. Provjeri vezu i pokušaj ponovno.",
-    "saved": "Spremljene pjesme",
-    "noSaved": "Tvoje omiljene pjesme pojavit će se ovdje.",
-    "savedLines": "Spremljeni stihovi",
-    "noLines": "Spremi odabrane stihove za kasnije.",
-    "noLyrics": "Stihovi nisu dostupni",
-    "instrumental": "Ova je pjesma instrumentalna.",
-    "selectHint": "Dodirni stihove za odabir.",
-    "share": "Izradi karticu",
-    "saveLines": "Spremi stihove",
-    "savedMessage": "Spremljeno u biblioteku.",
-    "saveError": "Spremanje nije uspjelo.",
-    "studio": "Studio za dijeljenje",
-    "studioCardSection": "Kartica",
-    "studioTextSection": "Tekst",
-    "studioSongSection": "Podaci o pjesmi",
-    "palette": "Boje",
-    "format": "Format",
-    "square": "Kvadrat",
-    "portrait": "Okomito",
-    "story": "Priča",
-    "shareOptions": "Više opcija",
-    "saveImage": "Spremi u galeriju",
-    "copyLyrics": "Kopiraj stihove",
-    "copiedLyrics": "Stihovi su kopirani.",
-    "imageSaved": "Slika je spremljena u galeriju.",
-    "imageSaveError": "Slika nije spremljena. Provjeri dozvole za fotografije i pokušaj ponovno.",
-    "shareImage": "Podijeli sliku",
-    "shareText": "Podijeli tekst",
-    "shareError": "Dijeljenje nije uspjelo.",
-    "clearSelection": "Očisti odabir",
-    "favourite": "Spremi pjesmu",
-    "unfavourite": "Ukloni spremljenu pjesmu",
-    "removeLine": "Ukloni spremljene stihove",
-    "selectionLimit": "Odaberi do 8 stihova i 400 znakova za karticu.",
-    "missingSong": "Pjesma nije pronađena",
-    "fontSize": "Veličina teksta",
-    "preview": "Pretpregled",
-    "expandPreview": "Povećaj pretpregled",
-    "layout": "Raspored",
-    "layoutClassic": "Klasični",
-    "layoutEditorial": "Urednički",
-    "layoutMinimal": "Minimalistički",
-    "paletteInk": "Tinta",
-    "paletteViolet": "Ljubičasta",
-    "paletteSand": "Pijesak",
-    "paletteTide": "Plima",
-    "paletteRose": "Ružičasta",
-    "paletteSlate": "Škriljevac",
-    "layoutFramed": "Uokvireni",
-    "layoutLinerNotes": "Omot albuma",
-    "paletteMoss": "Mahovina",
-    "paletteAmber": "Jantar",
-    "includeAlbum": "Naziv albuma",
-    "textStyle": "Stil teksta",
-    "bold": "Podebljano",
-    "italic": "Kurziv",
-    "underline": "Podcrtano",
-    "strikethrough": "Precrtano"
+    "theme": {
+      "title": "Tema aplikacije",
+      "description": "Prati uređaj ili odaberi svoju temu.",
+      "system": {
+        "title": "Sustav",
+        "description": "Prati izgled vašeg uređaja."
+      },
+      "light": {
+        "title": "Svijetla",
+        "description": "Svijetle površine i taman tekst."
+      },
+      "dark": {
+        "title": "Tamna",
+        "description": "Tamne površine i svijetao tekst."
+      },
+      "saveError": "Izgled aplikacije nije moguće spremiti."
+    },
+    "language": {
+      "title": "Jezik",
+      "appTitle": "Jezik aplikacije",
+      "description": "Odaberite jezik aplikacije.",
+      "current": "Trenutačni jezik aplikacije",
+      "select": "Odaberi jezik",
+      "saveError": "Jezik aplikacije nije moguće spremiti.",
+      "name": "Hrvatski"
+    },
+    "about": {
+      "title": "O aplikaciji",
+      "subtitle": "Verzija, informacije i licence",
+      "description": "Otkrij stihove, spremi omiljene pjesme i izradi kartice za dijeljenje.",
+      "platforms": "Platforme",
+      "platformNames": "Android i iOS",
+      "notAvailable": "Nije dostupno",
+      "version": "Verzija",
+      "buildNumber": "Broj izdanja",
+      "legal": "Pravne informacije",
+      "licenses": {
+        "title": "Licence otvorenog koda",
+        "subtitle": "Pregled licenci korištenih biblioteka"
+      }
+    }
   }
 }

@@ -8,7 +8,7 @@ class ShareOptionsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.lyrics;
+    final t = context.t.shareStudio;
     return SafeArea(
       child: SingleChildScrollView(
         physics: const ScrollPhysics(),
@@ -21,20 +21,20 @@ class ShareOptionsSheet extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
-                  t.shareOptions,
+                  t.actions.more,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
               const SizedBox(height: 8),
               ListTile(
                 leading: const Icon(Icons.copy_rounded),
-                title: Text(t.copyLyrics),
+                title: Text(t.actions.copyLyrics),
                 onTap: () =>
                     Navigator.pop<ShareAction>(context, ShareAction.copy),
               ),
               ListTile(
                 leading: const Icon(Icons.text_fields_rounded),
-                title: Text(t.shareText),
+                title: Text(t.actions.shareText),
                 onTap: () =>
                     Navigator.pop<ShareAction>(context, ShareAction.text),
               ),

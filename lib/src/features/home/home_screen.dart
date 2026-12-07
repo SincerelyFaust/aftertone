@@ -20,7 +20,7 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = context.t.lyrics;
+    final t = context.t;
     final library = ref.watch(libraryProvider);
 
     return Scaffold(
@@ -60,13 +60,13 @@ class HomeScreen extends ConsumerWidget {
                     children: [
                       const HomeLibrarySkeleton(),
                       const SizedBox(height: 28),
-                      AppSectionHeading(t.recent),
+                      AppSectionHeading(t.home.recent.title),
                       const SizedBox(height: 10),
                       const SongListSkeleton(count: 3),
                     ],
                   ),
                   error: (_, _) => AppErrorView(
-                    message: t.saveError,
+                    message: t.common.saveError,
                     onRetry: () => ref.invalidate(libraryProvider),
                   ),
                   data: (data) => Column(
@@ -74,7 +74,7 @@ class HomeScreen extends ConsumerWidget {
                     children: [
                       HomeLibraryPreview(data: data),
                       const SizedBox(height: 28),
-                      AppSectionHeading(t.recent),
+                      AppSectionHeading(t.home.recent.title),
                       const SizedBox(height: 10),
                       HomeRecentSongs(songs: data.recent),
                     ],

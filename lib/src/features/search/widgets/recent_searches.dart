@@ -19,7 +19,7 @@ class RecentSearches extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.lyrics;
+    final t = context.t.search;
     final scheme = Theme.of(context).colorScheme;
     const shape = RoundedRectangleBorder(borderRadius: AppShapes.songTile);
 
@@ -28,8 +28,8 @@ class RecentSearches extends StatelessWidget {
       children: [
         Row(
           children: [
-            Expanded(child: AppSectionHeading(t.recentSearches)),
-            TextButton(onPressed: onClear, child: Text(t.clearSearchHistory)),
+            Expanded(child: AppSectionHeading(t.history.title)),
+            TextButton(onPressed: onClear, child: Text(t.history.clear)),
           ],
         ),
         const SizedBox(height: 8),
@@ -56,7 +56,7 @@ class RecentSearches extends StatelessWidget {
               ),
               title: Text(query, maxLines: 2, overflow: TextOverflow.ellipsis),
               trailing: IconButton(
-                tooltip: t.removeSearch,
+                tooltip: t.history.remove,
                 icon: const Icon(Icons.close_rounded),
                 onPressed: () => onRemove(query),
               ),

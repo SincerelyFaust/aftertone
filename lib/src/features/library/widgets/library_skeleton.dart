@@ -18,11 +18,11 @@ class LibrarySkeleton extends StatelessWidget {
     ),
     sliver: SliverList.list(
       children: [
-        AppSectionHeading(context.t.lyrics.saved),
+        AppSectionHeading(context.t.library.savedSongs.title),
         const SizedBox(height: 10),
         const SongListSkeleton(count: 3),
         const SizedBox(height: 28),
-        AppSectionHeading(context.t.lyrics.savedLines),
+        AppSectionHeading(context.t.library.savedLines.title),
         const SizedBox(height: 12),
         const AppSkeleton(
           child: Column(

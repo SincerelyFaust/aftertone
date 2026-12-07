@@ -31,7 +31,7 @@ class StudioControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.lyrics;
+    final t = context.t.shareStudio;
     final text = Theme.of(context).textTheme;
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
@@ -42,9 +42,9 @@ class StudioControls extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppSectionHeading(t.studioCardSection),
+                AppSectionHeading(t.card.title),
                 const SizedBox(height: 14),
-                Text(t.format, style: text.titleMedium),
+                Text(t.card.format.title, style: text.titleMedium),
                 Wrap(
                   spacing: 8,
                   children: [
@@ -71,7 +71,7 @@ class StudioControls extends StatelessWidget {
                   style: text.bodySmall,
                 ),
                 const SizedBox(height: 18),
-                Text(t.layout, style: text.titleMedium),
+                Text(t.card.layout.title, style: text.titleMedium),
                 Wrap(
                   spacing: 8,
                   children: [
@@ -93,7 +93,7 @@ class StudioControls extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 18),
-                Text(t.palette, style: text.titleMedium),
+                Text(t.card.palette.title, style: text.titleMedium),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 10,
@@ -128,9 +128,9 @@ class StudioControls extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 32),
-                AppSectionHeading(t.studioTextSection),
+                AppSectionHeading(t.text.title),
                 const SizedBox(height: 14),
-                Text(t.fontSize, style: text.titleMedium),
+                Text(t.text.size, style: text.titleMedium),
                 SizedBox(
                   width: double.infinity,
                   child: Slider(
@@ -145,7 +145,7 @@ class StudioControls extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 18),
-                Text(t.textStyle, style: text.titleMedium),
+                Text(t.text.style.title, style: text.titleMedium),
                 Wrap(
                   spacing: 8,
                   children: [
@@ -155,7 +155,7 @@ class StudioControls extends StatelessWidget {
                         _isBold ? Icons.check_rounded : Icons.format_bold,
                         size: 18,
                       ),
-                      label: Text(t.bold),
+                      label: Text(t.text.style.bold),
                       selected: _isBold,
                       onSelected: disabled
                           ? null
@@ -167,7 +167,7 @@ class StudioControls extends StatelessWidget {
                         _isItalic ? Icons.check_rounded : Icons.format_italic,
                         size: 18,
                       ),
-                      label: Text(t.italic),
+                      label: Text(t.text.style.italic),
                       selected: _isItalic,
                       onSelected: disabled
                           ? null
@@ -182,7 +182,7 @@ class StudioControls extends StatelessWidget {
                             : Icons.format_underlined,
                         size: 18,
                       ),
-                      label: Text(t.underline),
+                      label: Text(t.text.style.underline),
                       selected: design.underline,
                       onSelected: disabled
                           ? null
@@ -197,7 +197,7 @@ class StudioControls extends StatelessWidget {
                             : Icons.format_strikethrough,
                         size: 18,
                       ),
-                      label: Text(t.strikethrough),
+                      label: Text(t.text.style.strikethrough),
                       selected: design.strikethrough,
                       onSelected: disabled
                           ? null
@@ -208,14 +208,14 @@ class StudioControls extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 32),
-                AppSectionHeading(t.studioSongSection),
+                AppSectionHeading(t.song.title),
                 const SizedBox(height: 14),
                 MergeSemantics(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Expanded(
-                        child: Text(t.includeAlbum, style: text.bodyLarge),
+                        child: Text(t.song.includeAlbum, style: text.bodyLarge),
                       ),
                       const SizedBox(width: 8),
                       Switch(

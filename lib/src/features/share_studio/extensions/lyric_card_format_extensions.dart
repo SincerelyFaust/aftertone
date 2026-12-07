@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 extension LyricCardFormatPresentation on LyricCardFormat {
   String label(BuildContext context) => switch (this) {
-    LyricCardFormat.square => context.t.lyrics.square,
-    LyricCardFormat.portrait => context.t.lyrics.portrait,
-    LyricCardFormat.story => context.t.lyrics.story,
+    LyricCardFormat.square => context.t.shareStudio.card.format.square,
+    LyricCardFormat.portrait => context.t.shareStudio.card.format.portrait,
+    LyricCardFormat.story => context.t.shareStudio.card.format.story,
   };
 
   IconData get icon => switch (this) {

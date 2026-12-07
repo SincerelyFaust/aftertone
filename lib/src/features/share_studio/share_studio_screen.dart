@@ -106,7 +106,9 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
       switch (action) {
         case ShareAction.copy:
           await service.copyLyrics(widget.selection.text);
-          if (mounted) context.showMessage(context.t.lyrics.copiedLyrics);
+          if (mounted) {
+            context.showMessage(context.t.shareStudio.feedback.copiedLyrics);
+          }
         case ShareAction.text:
           await service.shareSelection(widget.selection, origin: origin);
         case ShareAction.image:
@@ -114,15 +116,15 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
           if (!mounted) return;
           await service.shareImage(imageBytes, origin: origin);
         case ShareAction.save:
-          final t = context.t.lyrics;
+          final t = context.t.shareStudio;
           final access = await requestPermissionWithFeedback(
             context,
             request: service.requestGalleryAccess,
             openSettings: service.openSettings,
             copy: PermissionFeedbackCopy(
-              deniedMessage: t.imageSaveError,
-              blockedTitle: t.saveImage,
-              blockedMessage: t.imageSaveError,
+              deniedMessage: t.feedback.imageSaveError,
+              blockedTitle: t.actions.saveImage,
+              blockedMessage: t.feedback.imageSaveError,
             ),
           );
           if (!mounted || !access) return;
@@ -131,14 +133,16 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
             if (!mounted) return;
             await service.saveImage(imageBytes);
           });
-          if (mounted) context.showMessage(context.t.lyrics.imageSaved);
+          if (mounted) {
+            context.showMessage(context.t.shareStudio.feedback.imageSaved);
+          }
       }
     } on Object {
       if (mounted) {
         context.showMessage(
           action == ShareAction.save
-              ? context.t.lyrics.imageSaveError
-              : context.t.lyrics.shareError,
+              ? context.t.shareStudio.feedback.imageSaveError
+              : context.t.shareStudio.feedback.shareError,
         );
       }
     } finally {
@@ -148,7 +152,7 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.lyrics;
+    final t = context.t.shareStudio;
     return Scaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
@@ -158,10 +162,10 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
               pinned: true,
               leading: const AppBackButton(fallbackPath: '/library'),
               titleSpacing: 8,
-              title: Text(t.studio),
+              title: Text(t.title),
               actions: [
                 IconButton(
-                  tooltip: t.expandPreview,
+                  tooltip: t.preview.expand,
                   onPressed: _sharing ? null : _expandPreview,
                   icon: const Icon(Icons.fullscreen_rounded),
                 ),

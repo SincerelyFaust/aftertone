@@ -24,7 +24,7 @@ class HomeRecentSongs extends StatelessWidget {
               const SizedBox(width: 14),
               Expanded(
                 child: Text(
-                  context.t.lyrics.noRecent,
+                  context.t.home.recent.empty,
                   style: theme.textTheme.bodyMedium,
                 ),
               ),

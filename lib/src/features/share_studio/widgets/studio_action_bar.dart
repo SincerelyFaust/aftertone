@@ -30,7 +30,7 @@ class StudioActionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.lyrics;
+    final t = context.t.shareStudio;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -56,13 +56,13 @@ class StudioActionBar extends StatelessWidget {
                         label: Text(
                           _sharingImage
                               ? context.t.common.loading
-                              : t.shareImage,
+                              : t.actions.shareImage,
                         ),
                       ),
                     ),
                     const SizedBox(width: 8),
                     IconButton(
-                      tooltip: t.saveImage,
+                      tooltip: t.actions.saveImage,
                       onPressed: _busy ? null : onSave,
                       icon: _savingImage
                           ? const AppActivityIndicator(size: 18)
@@ -71,7 +71,7 @@ class StudioActionBar extends StatelessWidget {
                     const SizedBox(width: 4),
                     IconButton(
                       key: moreButtonKey,
-                      tooltip: t.shareOptions,
+                      tooltip: t.actions.more,
                       onPressed: _busy ? null : onMore,
                       icon: _sharingText
                           ? const AppActivityIndicator(size: 18)

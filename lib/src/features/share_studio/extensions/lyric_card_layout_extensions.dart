@@ -4,11 +4,11 @@ import 'package:material_ui/material_ui.dart';
 
 extension LyricCardLayoutPresentation on LyricCardLayout {
   String label(BuildContext context) => switch (this) {
-    LyricCardLayout.classic => context.t.lyrics.layoutClassic,
-    LyricCardLayout.editorial => context.t.lyrics.layoutEditorial,
-    LyricCardLayout.minimal => context.t.lyrics.layoutMinimal,
-    LyricCardLayout.framed => context.t.lyrics.layoutFramed,
-    LyricCardLayout.linerNotes => context.t.lyrics.layoutLinerNotes,
+    LyricCardLayout.classic => context.t.shareStudio.card.layout.classic,
+    LyricCardLayout.editorial => context.t.shareStudio.card.layout.editorial,
+    LyricCardLayout.minimal => context.t.shareStudio.card.layout.minimal,
+    LyricCardLayout.framed => context.t.shareStudio.card.layout.framed,
+    LyricCardLayout.linerNotes => context.t.shareStudio.card.layout.linerNotes,
   };
 
   FontWeight get defaultFontWeight => switch (this) {

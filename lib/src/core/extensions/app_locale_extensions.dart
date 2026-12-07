@@ -2,7 +2,7 @@ import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 
 extension AftertoneAppLocaleExtensions on AppLocale {
   /// The locale's name in its own language.
-  String get displayName => translations.settings.languageName;
+  String get displayName => translations.settings.language.name;
 
   /// Builds a flag from the region's two-letter country code.
   String get flagEmoji {

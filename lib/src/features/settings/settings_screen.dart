@@ -14,7 +14,7 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.settings;
+    final t = context.t;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return Scaffold(
@@ -23,7 +23,7 @@ class SettingsScreen extends StatelessWidget {
           primary: false,
           leading: const AppBackButton(fallbackPath: '/'),
           titleSpacing: 8,
-          title: Text(t.title),
+          title: Text(t.settings.title),
         ),
         slivers: [
           SliverPadding(
@@ -48,7 +48,7 @@ class SettingsScreen extends StatelessWidget {
                             const AppLogotype(height: 24),
                             const SizedBox(height: 4),
                             Text(
-                              t.tagline,
+                              t.common.tagline,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: scheme.onSurfaceVariant,
                               ),
@@ -60,15 +60,21 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 32),
-                AppSectionHeading(t.appearance, subtitle: t.themeDescription),
+                AppSectionHeading(
+                  t.settings.appearance,
+                  subtitle: t.settings.theme.description,
+                ),
                 const SizedBox(height: 14),
                 const ThemeModeSelector(),
                 const SizedBox(height: 32),
-                AppSectionHeading(t.language, subtitle: t.languageDescription),
+                AppSectionHeading(
+                  t.settings.language.title,
+                  subtitle: t.settings.language.description,
+                ),
                 const SizedBox(height: 14),
                 const LanguageSelector(),
                 const SizedBox(height: 24),
-                AppSectionHeading(t.information),
+                AppSectionHeading(t.settings.information),
                 const SizedBox(height: 14),
                 Card(
                   color: scheme.surfaceContainerLow,
@@ -81,8 +87,11 @@ class SettingsScreen extends StatelessWidget {
                       Icons.info_outline_rounded,
                       color: scheme.primary,
                     ),
-                    title: Text(t.about, style: theme.textTheme.titleMedium),
-                    subtitle: Text(t.aboutSubtitle),
+                    title: Text(
+                      t.settings.about.title,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    subtitle: Text(t.settings.about.subtitle),
                     trailing: const Icon(Icons.arrow_forward_rounded),
                     onTap: () => context.push('/settings/about'),
                   ),

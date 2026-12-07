@@ -37,7 +37,7 @@ class _LibrarySongTileState extends ConsumerState<LibrarySongTile> {
         ),
       };
     } on Object {
-      if (mounted) context.showMessage(context.t.lyrics.saveError);
+      if (mounted) context.showMessage(context.t.common.saveError);
     } finally {
       if (mounted) setState(() => _removing = false);
     }

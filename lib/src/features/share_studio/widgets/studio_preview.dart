@@ -72,7 +72,7 @@ class StudioFullscreenPreview extends StatelessWidget {
   Widget build(BuildContext context) => Dialog.fullscreen(
     child: Scaffold(
       appBar: AppBar(
-        title: Text(context.t.lyrics.preview),
+        title: Text(context.t.shareStudio.preview.title),
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
           onPressed: () => Navigator.pop(context),

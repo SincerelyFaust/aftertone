@@ -20,10 +20,10 @@ class LyricsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = context.t.lyrics;
+    final t = context.t;
     final songId = id;
     return songId == null
-        ? _empty(context, t.missingSong)
+        ? _empty(context, t.lyrics.missingSong)
         : ref
               .watch(songProvider(songId))
               .when(
@@ -41,12 +41,12 @@ class LyricsScreen extends ConsumerWidget {
                     leading: const AppBackButton(fallbackPath: '/search'),
                   ),
                   body: AppErrorView(
-                    message: t.networkError,
+                    message: t.lyrics.networkError,
                     onRetry: () => ref.invalidate(songProvider(songId)),
                   ),
                 ),
                 data: (value) => value == null
-                    ? _empty(context, t.missingSong)
+                    ? _empty(context, t.lyrics.missingSong)
                     : _LyricsReader(key: ValueKey(value.id), song: value),
               );
   }
@@ -85,7 +85,7 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
     try {
       await ref.read(libraryProvider.notifier).view(widget.song);
     } on Object {
-      if (mounted) context.showMessage(context.t.lyrics.saveError);
+      if (mounted) context.showMessage(context.t.common.saveError);
     }
   }
 
@@ -96,7 +96,7 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
     }
     if (_selected.length >= 8 ||
         _selection.length + _lines[index].length + 1 > 400) {
-      context.showMessage(context.t.lyrics.selectionLimit);
+      context.showMessage(context.t.lyrics.selection.limit);
       return;
     }
     setState(() => _selected.add(index));
@@ -106,15 +106,15 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
     final selection = _savedLines;
     try {
       await ref.read(libraryProvider.notifier).saveLines(selection);
-      if (mounted) context.showMessage(context.t.lyrics.savedMessage);
+      if (mounted) context.showMessage(context.t.library.savedMessage);
     } on Object {
-      if (mounted) context.showMessage(context.t.lyrics.saveError);
+      if (mounted) context.showMessage(context.t.common.saveError);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.lyrics;
+    final t = context.t;
     final song = widget.song;
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
@@ -133,7 +133,9 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
           leading: const AppBackButton(fallbackPath: '/search'),
           actions: [
             IconButton(
-              tooltip: favourite ? t.unfavourite : t.favourite,
+              tooltip: favourite
+                  ? t.lyrics.favourite.remove
+                  : t.lyrics.favourite.save,
               icon: Icon(
                 favourite
                     ? Icons.bookmark_rounded
@@ -145,7 +147,7 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
                       .read(libraryProvider.notifier)
                       .toggleFavourite(song);
                 } on Object {
-                  if (context.mounted) context.showMessage(t.saveError);
+                  if (context.mounted) context.showMessage(t.common.saveError);
                 }
               },
             ),
@@ -181,11 +183,13 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
                 if (song.instrumental || song.lyrics.isEmpty)
                   AppStateView(
                     icon: Icons.music_off,
-                    title: song.instrumental ? t.instrumental : t.noLyrics,
+                    title: song.instrumental
+                        ? t.lyrics.instrumental
+                        : t.lyrics.unavailable,
                   )
                 else ...[
                   Text(
-                    t.selectHint,
+                    t.lyrics.selection.hint,
                     style: text.labelMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -242,12 +246,12 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
                     child: Row(
                       children: [
                         IconButton(
-                          tooltip: t.clearSelection,
+                          tooltip: t.lyrics.selection.clear,
                           onPressed: () => setState(_selected.clear),
                           icon: const Icon(Icons.close),
                         ),
                         IconButton(
-                          tooltip: t.saveLines,
+                          tooltip: t.lyrics.selection.save,
                           onPressed: _save,
                           icon: const Icon(Icons.bookmark_add_outlined),
                         ),
@@ -257,7 +261,10 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
                             onPressed: () =>
                                 context.push('/studio', extra: _savedLines),
                             icon: const Icon(Icons.auto_awesome_outlined),
-                            label: Text('${t.share} (${_selected.length})'),
+                            label: Text(
+                              '${t.shareStudio.actions.createCard} '
+                              '(${_selected.length})',
+                            ),
                           ),
                         ),
                       ],

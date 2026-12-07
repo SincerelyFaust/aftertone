@@ -7,7 +7,7 @@ class HomeDiscoveryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.lyrics;
+    final t = context.t;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final foreground = scheme.onPrimaryContainer;
@@ -41,7 +41,7 @@ class HomeDiscoveryCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  t.headline,
+                  t.common.tagline,
                   style: theme.textTheme.displaySmall?.copyWith(
                     color: foreground,
                     height: 1.08,
@@ -49,7 +49,7 @@ class HomeDiscoveryCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  t.searchPrompt,
+                  t.search.prompt,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: foreground,
                   ),
@@ -76,7 +76,7 @@ class HomeDiscoveryCard extends StatelessWidget {
                             const SizedBox(width: 12),
                             Expanded(
                               child: Text(
-                                t.searchHint,
+                                t.search.hint,
                                 style: theme.textTheme.labelLarge?.copyWith(
                                   color: scheme.onPrimary,
                                 ),
