@@ -6,7 +6,6 @@ import 'package:aftertone/src/features/share_studio/models/lyric_card_design.dar
 import 'package:aftertone/src/features/share_studio/models/lyric_card_format.dart';
 import 'package:aftertone/src/features/share_studio/models/lyric_card_layout.dart';
 import 'package:aftertone/src/features/share_studio/models/lyric_card_palette.dart';
-import 'package:aftertone/src/widgets/app_section_heading.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Presentation-only editor controls. The screen owns the current design.
@@ -42,9 +41,12 @@ class StudioControls extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AppSectionHeading(t.card.title),
+                _StudioGroupHeading(
+                  title: t.card.title,
+                  icon: Icons.dashboard_customize_outlined,
+                ),
                 const SizedBox(height: 14),
-                Text(t.card.format.title, style: text.titleMedium),
+                Text(t.card.format.title, style: text.labelLarge),
                 Wrap(
                   spacing: 8,
                   children: [
@@ -71,7 +73,7 @@ class StudioControls extends StatelessWidget {
                   style: text.bodySmall,
                 ),
                 const SizedBox(height: 18),
-                Text(t.card.layout.title, style: text.titleMedium),
+                Text(t.card.layout.title, style: text.labelLarge),
                 Wrap(
                   spacing: 8,
                   children: [
@@ -93,7 +95,7 @@ class StudioControls extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 18),
-                Text(t.card.palette.title, style: text.titleMedium),
+                Text(t.card.palette.title, style: text.labelLarge),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 10,
@@ -127,10 +129,15 @@ class StudioControls extends StatelessWidget {
                       ),
                   ],
                 ),
-                const SizedBox(height: 32),
-                AppSectionHeading(t.text.title),
+                const SizedBox(height: 24),
+                const Divider(),
+                const SizedBox(height: 20),
+                _StudioGroupHeading(
+                  title: t.text.title,
+                  icon: Icons.text_fields_rounded,
+                ),
                 const SizedBox(height: 14),
-                Text(t.text.size, style: text.titleMedium),
+                Text(t.text.size, style: text.labelLarge),
                 SizedBox(
                   width: double.infinity,
                   child: Slider(
@@ -145,7 +152,7 @@ class StudioControls extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 18),
-                Text(t.text.style.title, style: text.titleMedium),
+                Text(t.text.style.title, style: text.labelLarge),
                 Wrap(
                   spacing: 8,
                   children: [
@@ -207,8 +214,13 @@ class StudioControls extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 32),
-                AppSectionHeading(t.song.title),
+                const SizedBox(height: 24),
+                const Divider(),
+                const SizedBox(height: 20),
+                _StudioGroupHeading(
+                  title: t.song.title,
+                  icon: Icons.music_note_outlined,
+                ),
                 const SizedBox(height: 14),
                 MergeSemantics(
                   child: Row(
@@ -233,6 +245,35 @@ class StudioControls extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Compact, unboxed heading for a group of editor controls.
+class _StudioGroupHeading extends StatelessWidget {
+  const new({required this.title, required this.icon});
+
+  final String title;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.onSurfaceVariant;
+    return Semantics(
+      header: true,
+      child: Row(
+        children: [
+          ExcludeSemantics(child: Icon(icon, size: 18, color: color)),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              title,
+              style: theme.textTheme.labelLarge?.copyWith(color: color),
+            ),
+          ),
+        ],
       ),
     );
   }
