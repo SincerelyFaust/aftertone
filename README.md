@@ -10,7 +10,7 @@
   <p>
     <a href="https://aftertone.marinhedes.com/download/android"><strong>Android (.apk)</strong></a> ·
     <a href="https://aftertone.marinhedes.com/download/ios"><strong>iOS (.ipa)</strong></a> ·
-    <a href="https://aftertone.marinhedes.com/releases">All releases</a> ·
+    <a href="https://aftertone.marinhedes.com/download">All releases</a> ·
     <a href="https://aftertone.marinhedes.com">Website</a>
   </p>
   <p><sub>Android: install the APK directly. iOS: unsigned IPA for sideloading with <a href="https://docs.sidestore.io/docs/installation/install">SideStore</a>.</sub></p>
