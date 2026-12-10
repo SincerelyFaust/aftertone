@@ -1,7 +1,7 @@
 import 'package:aftertone/src/core/storage/preferences_store.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A persistent app-wide preference; defaults to dark mode.
+/// A persistent app-wide preference; defaults to the system theme.
 class ThemePreferences {
   new _(this._storage, this._mode);
 
@@ -19,7 +19,7 @@ class ThemePreferences {
     final mode = ThemeMode.values
         .where((mode) => mode.name == saved)
         .firstOrNull;
-    return ThemePreferences._(storage, mode ?? ThemeMode.dark);
+    return ThemePreferences._(storage, mode ?? ThemeMode.system);
   }
 
   /// Serialize disk writes so quick consecutive selections persist in order.
