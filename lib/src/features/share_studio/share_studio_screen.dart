@@ -9,7 +9,6 @@ import 'package:aftertone/src/features/library/models/library_data.dart';
 import 'package:aftertone/src/features/share_studio/models/lyric_card_design.dart';
 import 'package:aftertone/src/features/share_studio/models/lyric_card_format.dart';
 import 'package:aftertone/src/features/share_studio/models/share_action.dart';
-import 'package:aftertone/src/features/share_studio/providers/share_studio_providers.dart';
 import 'package:aftertone/src/features/share_studio/widgets/lyric_card.dart';
 import 'package:aftertone/src/features/share_studio/widgets/share_options_sheet.dart';
 import 'package:aftertone/src/features/share_studio/widgets/studio_action_bar.dart';
@@ -109,25 +108,34 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
         : box.localToGlobal(Offset.zero) & box.size;
     setState(() => _activeAction = action);
     try {
-      final service = ref.read(shareServiceProvider);
       switch (action) {
         case ShareAction.copy:
-          await service.copyLyrics(widget.selection.text);
+          await ref
+              .read(clipboardServiceProvider)
+              .copyText(widget.selection.text);
           if (mounted) {
             context.showMessage(context.t.shareStudio.feedback.copiedLyrics);
           }
         case ShareAction.text:
-          await service.shareSelection(widget.selection, origin: origin);
+          final selection = widget.selection;
+          final text =
+              '${selection.text}\n\n— ${selection.song.trackName}, '
+              '${selection.song.artistName}\nAftertone';
+          await ref.read(shareServiceProvider).shareText(text, origin: origin);
         case ShareAction.image:
           final imageBytes = await AppLoading.run(_renderCard);
           if (!mounted) return;
-          await service.shareImage(imageBytes, origin: origin);
+          await ref
+              .read(shareServiceProvider)
+              .shareImage(imageBytes, name: 'aftertone.png', origin: origin);
         case ShareAction.save:
+          final gallery = ref.read(galleryServiceProvider);
+          final permissions = ref.read(appPermissionServiceProvider);
           final t = context.t.shareStudio;
           final access = await requestPermissionWithFeedback(
             context,
-            request: service.requestGalleryAccess,
-            openSettings: service.openSettings,
+            request: gallery.requestAccess,
+            openSettings: permissions.openSettings,
             copy: PermissionFeedbackCopy(
               deniedMessage: t.feedback.imageSaveError,
               blockedTitle: t.actions.saveImage,
@@ -138,7 +146,7 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
           await AppLoading.run(() async {
             final imageBytes = await _renderCard();
             if (!mounted) return;
-            await service.saveImage(imageBytes);
+            await gallery.saveImage(imageBytes);
           });
           if (mounted) {
             context.showMessage(context.t.shareStudio.feedback.imageSaved);

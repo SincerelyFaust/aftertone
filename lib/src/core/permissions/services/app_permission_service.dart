@@ -1,19 +1,27 @@
 import 'package:aftertone/src/core/permissions/models/app_permission_access.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-/// Centralizes permission_handler status mapping and device Settings access.
+/// Centralizes permission checks, requests and device Settings access.
 ///
-/// Feature services decide *which* permission is required and whether a
-/// limited grant is sufficient. Other features can reuse this service without
-/// depending on photo-specific types or messages.
+/// Callers decide which permission is required and whether a limited grant
+/// is sufficient, without depending on photo-specific types or messages.
 class AppPermissionService {
   const new();
+
+  Future<AppPermissionAccess> check(
+    Permission permission, {
+    bool allowLimited = false,
+  }) async => _access(await permission.status, allowLimited: allowLimited);
 
   Future<AppPermissionAccess> request(
     Permission permission, {
     bool allowLimited = false,
-  }) async {
-    final status = await permission.request();
+  }) async => _access(await permission.request(), allowLimited: allowLimited);
+
+  AppPermissionAccess _access(
+    PermissionStatus status, {
+    required bool allowLimited,
+  }) {
     if (status.isGranted || (allowLimited && status.isLimited)) {
       return AppPermissionAccess.granted;
     }
