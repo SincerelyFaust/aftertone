@@ -16,13 +16,19 @@ class GalleryService {
     if (kIsWeb) return AppPermissionAccess.denied;
     switch (defaultTargetPlatform) {
       case TargetPlatform.iOS:
-        return _permissions.check(Permission.photosAddOnly, allowLimited: true);
+        return await _permissions.check(
+          Permission.photosAddOnly,
+          allowLimited: true,
+        );
       case TargetPlatform.android:
         // Modern MediaStore writes need no permission to read photos. Gal
         // determines whether legacy storage permission is actually needed.
         if (await Gal.hasPermission()) return AppPermissionAccess.granted;
-        return _permissions.check(Permission.storage);
-      default:
+        return await _permissions.check(Permission.storage);
+      case TargetPlatform.fuchsia:
+      case TargetPlatform.linux:
+      case TargetPlatform.macOS:
+      case TargetPlatform.windows:
         return AppPermissionAccess.denied;
     }
   }
@@ -36,7 +42,10 @@ class GalleryService {
         allowLimited: true,
       ),
       TargetPlatform.android => await _permissions.request(Permission.storage),
-      _ => AppPermissionAccess.denied,
+      TargetPlatform.fuchsia ||
+      TargetPlatform.linux ||
+      TargetPlatform.macOS ||
+      TargetPlatform.windows => AppPermissionAccess.denied,
     };
   }
 
