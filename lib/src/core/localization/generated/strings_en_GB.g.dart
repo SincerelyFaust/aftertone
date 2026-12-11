@@ -230,6 +230,7 @@ class Translations$settings$en_GB {
 
 	late final Translations$settings$theme$en_GB theme = Translations$settings$theme$en_GB._(_root);
 	late final Translations$settings$language$en_GB language = Translations$settings$language$en_GB._(_root);
+	late final Translations$settings$cache$en_GB cache = Translations$settings$cache$en_GB._(_root);
 	late final Translations$settings$about$en_GB about = Translations$settings$about$en_GB._(_root);
 }
 
@@ -562,6 +563,33 @@ class Translations$settings$language$en_GB {
 
 	/// en-GB: 'English (UK)'
 	String get name => 'English (UK)';
+}
+
+// Path: settings.cache
+class Translations$settings$cache$en_GB {
+	Translations$settings$cache$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Clear cache'
+	String get title => 'Clear cache';
+
+	/// en-GB: 'Remove downloaded lyrics and cached search results.'
+	String get description => 'Remove downloaded lyrics and cached search results.';
+
+	/// en-GB: 'Cached lyrics and search results will be removed. Your favourite songs, saved lines, recently viewed songs, search history and preferences will be kept. You will need an internet connection to retrieve uncached content again.'
+	String get confirmation => 'Cached lyrics and search results will be removed. Your favourite songs, saved lines, recently viewed songs, search history and preferences will be kept. You will need an internet connection to retrieve uncached content again.';
+
+	/// en-GB: 'Clear'
+	String get clear => 'Clear';
+
+	/// en-GB: 'Cache cleared.'
+	String get cleared => 'Cache cleared.';
+
+	/// en-GB: 'Could not clear the cache. Try again.'
+	String get error => 'Could not clear the cache. Try again.';
 }
 
 // Path: settings.about
@@ -897,6 +925,12 @@ extension on Translations {
 			'settings.language.select' => 'Select language',
 			'settings.language.saveError' => 'Could not save the app language.',
 			'settings.language.name' => 'English (UK)',
+			'settings.cache.title' => 'Clear cache',
+			'settings.cache.description' => 'Remove downloaded lyrics and cached search results.',
+			'settings.cache.confirmation' => 'Cached lyrics and search results will be removed. Your favourite songs, saved lines, recently viewed songs, search history and preferences will be kept. You will need an internet connection to retrieve uncached content again.',
+			'settings.cache.clear' => 'Clear',
+			'settings.cache.cleared' => 'Cache cleared.',
+			'settings.cache.error' => 'Could not clear the cache. Try again.',
 			'settings.about.title' => 'About',
 			'settings.about.subtitle' => 'Version, information and licenses',
 			'settings.about.description' => 'Discover lyrics, save favourite songs and create cards to share.',

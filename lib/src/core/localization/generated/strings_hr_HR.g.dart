@@ -156,6 +156,7 @@ class _Translations$settings$hr_HR implements Translations$settings$en_GB {
 	@override String get appearance => 'Izgled';
 	@override late final _Translations$settings$theme$hr_HR theme = _Translations$settings$theme$hr_HR._(_root);
 	@override late final _Translations$settings$language$hr_HR language = _Translations$settings$language$hr_HR._(_root);
+	@override late final _Translations$settings$cache$hr_HR cache = _Translations$settings$cache$hr_HR._(_root);
 	@override late final _Translations$settings$about$hr_HR about = _Translations$settings$about$hr_HR._(_root);
 }
 
@@ -367,6 +368,21 @@ class _Translations$settings$language$hr_HR implements Translations$settings$lan
 	@override String get select => 'Odaberi jezik';
 	@override String get saveError => 'Jezik aplikacije nije moguće spremiti.';
 	@override String get name => 'Hrvatski';
+}
+
+// Path: settings.cache
+class _Translations$settings$cache$hr_HR implements Translations$settings$cache$en_GB {
+	_Translations$settings$cache$hr_HR._(this._root);
+
+	final TranslationsHrHr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Očisti predmemoriju';
+	@override String get description => 'Ukloni preuzete stihove i predmemorirane rezultate pretrage.';
+	@override String get confirmation => 'Predmemorirani stihovi i rezultati pretrage bit će uklonjeni. Omiljene pjesme, spremljeni stihovi, nedavno pregledane pjesme, povijest pretrage i postavke ostat će sačuvani. Za ponovno dohvaćanje sadržaja koji nije u predmemoriji potrebna je internetska veza.';
+	@override String get clear => 'Očisti';
+	@override String get cleared => 'Predmemorija je očišćena.';
+	@override String get error => 'Predmemoriju nije moguće očistiti. Pokušaj ponovno.';
 }
 
 // Path: settings.about
@@ -613,6 +629,12 @@ extension on TranslationsHrHr {
 			'settings.language.select' => 'Odaberi jezik',
 			'settings.language.saveError' => 'Jezik aplikacije nije moguće spremiti.',
 			'settings.language.name' => 'Hrvatski',
+			'settings.cache.title' => 'Očisti predmemoriju',
+			'settings.cache.description' => 'Ukloni preuzete stihove i predmemorirane rezultate pretrage.',
+			'settings.cache.confirmation' => 'Predmemorirani stihovi i rezultati pretrage bit će uklonjeni. Omiljene pjesme, spremljeni stihovi, nedavno pregledane pjesme, povijest pretrage i postavke ostat će sačuvani. Za ponovno dohvaćanje sadržaja koji nije u predmemoriji potrebna je internetska veza.',
+			'settings.cache.clear' => 'Očisti',
+			'settings.cache.cleared' => 'Predmemorija je očišćena.',
+			'settings.cache.error' => 'Predmemoriju nije moguće očistiti. Pokušaj ponovno.',
 			'settings.about.title' => 'O aplikaciji',
 			'settings.about.subtitle' => 'Verzija, informacije i licence',
 			'settings.about.description' => 'Otkrij stihove, spremi omiljene pjesme i izradi kartice za dijeljenje.',

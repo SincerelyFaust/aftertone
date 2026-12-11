@@ -166,6 +166,14 @@
       "saveError": "Jezik aplikacije nije moguće spremiti.",
       "name": "Hrvatski"
     },
+    "cache": {
+      "title": "Očisti predmemoriju",
+      "description": "Ukloni preuzete stihove i predmemorirane rezultate pretrage.",
+      "confirmation": "Predmemorirani stihovi i rezultati pretrage bit će uklonjeni. Omiljene pjesme, spremljeni stihovi, nedavno pregledane pjesme, povijest pretrage i postavke ostat će sačuvani. Za ponovno dohvaćanje sadržaja koji nije u predmemoriji potrebna je internetska veza.",
+      "clear": "Očisti",
+      "cleared": "Predmemorija je očišćena.",
+      "error": "Predmemoriju nije moguće očistiti. Pokušaj ponovno."
+    },
     "about": {
       "title": "O aplikaciji",
       "subtitle": "Verzija, informacije i licence",

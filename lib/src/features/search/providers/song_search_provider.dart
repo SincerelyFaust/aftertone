@@ -10,7 +10,7 @@ final FutureProviderFamily<List<SongSummary>, String> songSearchProvider =
         final normalizedQuery = query.trim();
         if (normalizedQuery.isEmpty) return [];
 
-        final repository = ref.watch(lyricsRepositoryProvider);
+        final repositoryFuture = ref.watch(lyricsRepositoryProvider.future);
         final token = CancelToken();
         var completed = false;
 
@@ -28,6 +28,7 @@ final FutureProviderFamily<List<SongSummary>, String> songSearchProvider =
         });
 
         try {
+          final repository = await repositoryFuture;
           return await repository.search(normalizedQuery, cancelToken: token);
         } finally {
           completed = true;

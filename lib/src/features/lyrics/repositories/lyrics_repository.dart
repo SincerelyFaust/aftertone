@@ -1,37 +1,150 @@
 import 'package:aftertone/src/features/lyrics/models/song.dart';
 import 'package:aftertone/src/features/lyrics/models/song_summary.dart';
+import 'package:aftertone/src/features/lyrics/repositories/lyrics_cache_repository.dart';
 import 'package:aftertone/src/features/lyrics/services/lyrics_service.dart';
 import 'package:dio/dio.dart';
 
-/// Coordinates the remote service and the session's least-recently-used cache.
+/// Coordinates the remote service and persistent cache. Expired content is
+/// refreshed on demand and remains available if the network is unavailable.
 class LyricsRepository {
-  new(this._service);
+  new(this._service, this._cache);
 
   final LyricsService _service;
-  static const _cacheLimit = 100;
-  final Map<int, Song> _cache = {};
+  final LyricsCacheRepository _cache;
 
-  void _remember(Song song) {
-    _cache.remove(song.id);
-    _cache[song.id] = song;
-    if (_cache.length > _cacheLimit) _cache.remove(_cache.keys.first);
+  static const _songLifetime = Duration(days: 7);
+  static const _searchLifetime = Duration(minutes: 15);
+  static const _emptyLifetime = Duration(minutes: 5);
+
+  int _cacheGeneration = 0;
+
+  bool _isFresh(DateTime fetchedAt, Duration lifetime) {
+    final age = DateTime.now().difference(fetchedAt);
+    return !age.isNegative && age < lifetime;
   }
 
-  Song? _cached(int id) {
-    final song = _cache.remove(id);
-    if (song != null) _cache[id] = song;
-    return song;
+  void _checkCancellation(CancelToken? token) {
+    final error = token?.cancelError;
+    if (error != null) throw error;
   }
 
-  Future<List<SongSummary>> search(String query, {CancelToken? cancelToken}) =>
-      _service.search(query, cancelToken: cancelToken);
+  bool _canUseStale(DioException error) => switch (error.type) {
+    DioExceptionType.connectionTimeout ||
+    DioExceptionType.sendTimeout ||
+    DioExceptionType.receiveTimeout ||
+    DioExceptionType.transformTimeout ||
+    DioExceptionType.connectionError => true,
+    DioExceptionType.badResponse =>
+      error.response?.statusCode == 408 ||
+          error.response?.statusCode == 429 ||
+          (error.response?.statusCode ?? 0) >= 500,
+    DioExceptionType.badCertificate ||
+    DioExceptionType.cancel ||
+    DioExceptionType.unknown => false,
+  };
+
+  // A disposable cache must not prevent a successful remote request from
+  // being displayed, including when a cached payload cannot be decoded.
+  Future<T?> _readCache<T>(Future<T?> Function() read) async {
+    try {
+      return await read();
+    } on Object {
+      return null;
+    }
+  }
+
+  Future<void> _writeCache(Future<void> Function() write) async {
+    try {
+      await write();
+    } on Object {
+      // Remote content is still usable when the cache cannot be written.
+    }
+  }
+
+  Future<List<SongSummary>> search(
+    String query, {
+    CancelToken? cancelToken,
+  }) async {
+    final trimmed = query.trim();
+    if (trimmed.isEmpty) return [];
+    final key = trimmed.toLowerCase();
+    final generation = _cacheGeneration;
+    final cached = await _readCache(() => _cache.getSearch(key));
+    _checkCancellation(cancelToken);
+    if (generation == _cacheGeneration &&
+        cached != null &&
+        _isFresh(
+          cached.fetchedAt,
+          cached.value.isEmpty ? _emptyLifetime : _searchLifetime,
+        )) {
+      return cached.value;
+    }
+
+    final List<SongSummary> results;
+    try {
+      results = await _service.search(trimmed, cancelToken: cancelToken);
+    } on DioException catch (error) {
+      _checkCancellation(cancelToken);
+      if (generation == _cacheGeneration &&
+          cached != null &&
+          cached.value.isNotEmpty &&
+          _canUseStale(error)) {
+        return cached.value;
+      }
+      rethrow;
+    }
+    _checkCancellation(cancelToken);
+    if (generation == _cacheGeneration) {
+      await _writeCache(() => _cache.putSearch(key, results));
+    }
+    _checkCancellation(cancelToken);
+    return results;
+  }
 
   Future<Song?> get(int id, {CancelToken? cancelToken}) async {
-    final cached = _cached(id);
-    if (cached != null) return cached;
+    final generation = _cacheGeneration;
+    final cached = await _readCache(() => _cache.getSong(id));
+    _checkCancellation(cancelToken);
+    if (generation == _cacheGeneration &&
+        cached != null &&
+        _isFresh(
+          cached.fetchedAt,
+          cached.value.instrumental || cached.value.lyrics.isNotEmpty
+              ? _songLifetime
+              : _emptyLifetime,
+        )) {
+      return cached.value;
+    }
 
-    final song = await _service.get(id, cancelToken: cancelToken);
-    if (song != null && cancelToken?.isCancelled != true) _remember(song);
-    return song;
+    final Song? song;
+    try {
+      song = await _service.get(id, cancelToken: cancelToken);
+    } on DioException catch (error) {
+      _checkCancellation(cancelToken);
+      if (generation == _cacheGeneration &&
+          cached != null &&
+          _canUseStale(error)) {
+        return cached.value;
+      }
+      rethrow;
+    }
+    _checkCancellation(cancelToken);
+    final fetched = song;
+    if (generation == _cacheGeneration) {
+      if (fetched == null) {
+        // A confirmed 404 is not a temporary network failure.
+        await _writeCache(() => _cache.removeSong(id));
+      } else if (fetched.id == id) {
+        await _writeCache(() => _cache.putSong(fetched));
+      }
+    }
+    _checkCancellation(cancelToken);
+    return fetched;
+  }
+
+  Future<void> clearCache() async {
+    // Requests started before clearing must not repopulate the cache later.
+    _cacheGeneration++;
+    await _cache.clear();
   }
 }

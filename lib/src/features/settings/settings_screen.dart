@@ -1,4 +1,5 @@
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
+import 'package:aftertone/src/features/settings/widgets/clear_cache_tile.dart';
 import 'package:aftertone/src/features/settings/widgets/language_selector.dart';
 import 'package:aftertone/src/features/settings/widgets/theme_mode_selector.dart';
 import 'package:aftertone/src/widgets/app_back_button.dart';
@@ -73,6 +74,10 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 const LanguageSelector(),
+                const SizedBox(height: 24),
+                AppSectionHeading(t.settings.data),
+                const SizedBox(height: 14),
+                const ClearCacheTile(),
                 const SizedBox(height: 24),
                 AppSectionHeading(t.settings.information),
                 const SizedBox(height: 14),

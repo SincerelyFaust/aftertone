@@ -1439,6 +1439,952 @@ class StorageMigrationsCompanion extends UpdateCompanion<StorageMigration> {
   }
 }
 
+class $CachedSongsTable extends CachedSongs
+    with TableInfo<$CachedSongsTable, CachedSong> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CachedSongsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _trackNameMeta = const VerificationMeta(
+    'trackName',
+  );
+  @override
+  late final GeneratedColumn<String> trackName = GeneratedColumn<String>(
+    'track_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _artistNameMeta = const VerificationMeta(
+    'artistName',
+  );
+  @override
+  late final GeneratedColumn<String> artistName = GeneratedColumn<String>(
+    'artist_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _albumNameMeta = const VerificationMeta(
+    'albumName',
+  );
+  @override
+  late final GeneratedColumn<String> albumName = GeneratedColumn<String>(
+    'album_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _durationMeta = const VerificationMeta(
+    'duration',
+  );
+  @override
+  late final GeneratedColumn<double> duration = GeneratedColumn<double>(
+    'duration',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _instrumentalMeta = const VerificationMeta(
+    'instrumental',
+  );
+  @override
+  late final GeneratedColumn<bool> instrumental = GeneratedColumn<bool>(
+    'instrumental',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("instrumental" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _plainLyricsMeta = const VerificationMeta(
+    'plainLyrics',
+  );
+  @override
+  late final GeneratedColumn<String> plainLyrics = GeneratedColumn<String>(
+    'plain_lyrics',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncedLyricsMeta = const VerificationMeta(
+    'syncedLyrics',
+  );
+  @override
+  late final GeneratedColumn<String> syncedLyrics = GeneratedColumn<String>(
+    'synced_lyrics',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fetchedAtMeta = const VerificationMeta(
+    'fetchedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> fetchedAt = GeneratedColumn<DateTime>(
+    'fetched_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accessedAtMeta = const VerificationMeta(
+    'accessedAt',
+  );
+  @override
+  late final GeneratedColumn<int> accessedAt = GeneratedColumn<int>(
+    'accessed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    trackName,
+    artistName,
+    albumName,
+    duration,
+    instrumental,
+    plainLyrics,
+    syncedLyrics,
+    fetchedAt,
+    accessedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cached_songs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CachedSong> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('track_name')) {
+      context.handle(
+        _trackNameMeta,
+        trackName.isAcceptableOrUnknown(data['track_name']!, _trackNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_trackNameMeta);
+    }
+    if (data.containsKey('artist_name')) {
+      context.handle(
+        _artistNameMeta,
+        artistName.isAcceptableOrUnknown(data['artist_name']!, _artistNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_artistNameMeta);
+    }
+    if (data.containsKey('album_name')) {
+      context.handle(
+        _albumNameMeta,
+        albumName.isAcceptableOrUnknown(data['album_name']!, _albumNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_albumNameMeta);
+    }
+    if (data.containsKey('duration')) {
+      context.handle(
+        _durationMeta,
+        duration.isAcceptableOrUnknown(data['duration']!, _durationMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_durationMeta);
+    }
+    if (data.containsKey('instrumental')) {
+      context.handle(
+        _instrumentalMeta,
+        instrumental.isAcceptableOrUnknown(
+          data['instrumental']!,
+          _instrumentalMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_instrumentalMeta);
+    }
+    if (data.containsKey('plain_lyrics')) {
+      context.handle(
+        _plainLyricsMeta,
+        plainLyrics.isAcceptableOrUnknown(
+          data['plain_lyrics']!,
+          _plainLyricsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('synced_lyrics')) {
+      context.handle(
+        _syncedLyricsMeta,
+        syncedLyrics.isAcceptableOrUnknown(
+          data['synced_lyrics']!,
+          _syncedLyricsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('fetched_at')) {
+      context.handle(
+        _fetchedAtMeta,
+        fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fetchedAtMeta);
+    }
+    if (data.containsKey('accessed_at')) {
+      context.handle(
+        _accessedAtMeta,
+        accessedAt.isAcceptableOrUnknown(data['accessed_at']!, _accessedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accessedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CachedSong map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CachedSong(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      trackName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}track_name'],
+      )!,
+      artistName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}artist_name'],
+      )!,
+      albumName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}album_name'],
+      )!,
+      duration: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}duration'],
+      )!,
+      instrumental: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}instrumental'],
+      )!,
+      plainLyrics: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plain_lyrics'],
+      ),
+      syncedLyrics: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}synced_lyrics'],
+      ),
+      fetchedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fetched_at'],
+      )!,
+      accessedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}accessed_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CachedSongsTable createAlias(String alias) {
+    return $CachedSongsTable(attachedDatabase, alias);
+  }
+}
+
+class CachedSong extends DataClass implements Insertable<CachedSong> {
+  final int id;
+  final String trackName;
+  final String artistName;
+  final String albumName;
+  final double duration;
+  final bool instrumental;
+  final String? plainLyrics;
+  final String? syncedLyrics;
+  final DateTime fetchedAt;
+  final int accessedAt;
+  const CachedSong({
+    required this.id,
+    required this.trackName,
+    required this.artistName,
+    required this.albumName,
+    required this.duration,
+    required this.instrumental,
+    this.plainLyrics,
+    this.syncedLyrics,
+    required this.fetchedAt,
+    required this.accessedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['track_name'] = Variable<String>(trackName);
+    map['artist_name'] = Variable<String>(artistName);
+    map['album_name'] = Variable<String>(albumName);
+    map['duration'] = Variable<double>(duration);
+    map['instrumental'] = Variable<bool>(instrumental);
+    if (!nullToAbsent || plainLyrics != null) {
+      map['plain_lyrics'] = Variable<String>(plainLyrics);
+    }
+    if (!nullToAbsent || syncedLyrics != null) {
+      map['synced_lyrics'] = Variable<String>(syncedLyrics);
+    }
+    map['fetched_at'] = Variable<DateTime>(fetchedAt);
+    map['accessed_at'] = Variable<int>(accessedAt);
+    return map;
+  }
+
+  CachedSongsCompanion toCompanion(bool nullToAbsent) {
+    return CachedSongsCompanion(
+      id: Value(id),
+      trackName: Value(trackName),
+      artistName: Value(artistName),
+      albumName: Value(albumName),
+      duration: Value(duration),
+      instrumental: Value(instrumental),
+      plainLyrics: plainLyrics == null && nullToAbsent
+          ? const Value.absent()
+          : Value(plainLyrics),
+      syncedLyrics: syncedLyrics == null && nullToAbsent
+          ? const Value.absent()
+          : Value(syncedLyrics),
+      fetchedAt: Value(fetchedAt),
+      accessedAt: Value(accessedAt),
+    );
+  }
+
+  factory CachedSong.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CachedSong(
+      id: serializer.fromJson<int>(json['id']),
+      trackName: serializer.fromJson<String>(json['trackName']),
+      artistName: serializer.fromJson<String>(json['artistName']),
+      albumName: serializer.fromJson<String>(json['albumName']),
+      duration: serializer.fromJson<double>(json['duration']),
+      instrumental: serializer.fromJson<bool>(json['instrumental']),
+      plainLyrics: serializer.fromJson<String?>(json['plainLyrics']),
+      syncedLyrics: serializer.fromJson<String?>(json['syncedLyrics']),
+      fetchedAt: serializer.fromJson<DateTime>(json['fetchedAt']),
+      accessedAt: serializer.fromJson<int>(json['accessedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'trackName': serializer.toJson<String>(trackName),
+      'artistName': serializer.toJson<String>(artistName),
+      'albumName': serializer.toJson<String>(albumName),
+      'duration': serializer.toJson<double>(duration),
+      'instrumental': serializer.toJson<bool>(instrumental),
+      'plainLyrics': serializer.toJson<String?>(plainLyrics),
+      'syncedLyrics': serializer.toJson<String?>(syncedLyrics),
+      'fetchedAt': serializer.toJson<DateTime>(fetchedAt),
+      'accessedAt': serializer.toJson<int>(accessedAt),
+    };
+  }
+
+  CachedSong copyWith({
+    int? id,
+    String? trackName,
+    String? artistName,
+    String? albumName,
+    double? duration,
+    bool? instrumental,
+    Value<String?> plainLyrics = const Value.absent(),
+    Value<String?> syncedLyrics = const Value.absent(),
+    DateTime? fetchedAt,
+    int? accessedAt,
+  }) => CachedSong(
+    id: id ?? this.id,
+    trackName: trackName ?? this.trackName,
+    artistName: artistName ?? this.artistName,
+    albumName: albumName ?? this.albumName,
+    duration: duration ?? this.duration,
+    instrumental: instrumental ?? this.instrumental,
+    plainLyrics: plainLyrics.present ? plainLyrics.value : this.plainLyrics,
+    syncedLyrics: syncedLyrics.present ? syncedLyrics.value : this.syncedLyrics,
+    fetchedAt: fetchedAt ?? this.fetchedAt,
+    accessedAt: accessedAt ?? this.accessedAt,
+  );
+  CachedSong copyWithCompanion(CachedSongsCompanion data) {
+    return CachedSong(
+      id: data.id.present ? data.id.value : this.id,
+      trackName: data.trackName.present ? data.trackName.value : this.trackName,
+      artistName: data.artistName.present
+          ? data.artistName.value
+          : this.artistName,
+      albumName: data.albumName.present ? data.albumName.value : this.albumName,
+      duration: data.duration.present ? data.duration.value : this.duration,
+      instrumental: data.instrumental.present
+          ? data.instrumental.value
+          : this.instrumental,
+      plainLyrics: data.plainLyrics.present
+          ? data.plainLyrics.value
+          : this.plainLyrics,
+      syncedLyrics: data.syncedLyrics.present
+          ? data.syncedLyrics.value
+          : this.syncedLyrics,
+      fetchedAt: data.fetchedAt.present ? data.fetchedAt.value : this.fetchedAt,
+      accessedAt: data.accessedAt.present
+          ? data.accessedAt.value
+          : this.accessedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedSong(')
+          ..write('id: $id, ')
+          ..write('trackName: $trackName, ')
+          ..write('artistName: $artistName, ')
+          ..write('albumName: $albumName, ')
+          ..write('duration: $duration, ')
+          ..write('instrumental: $instrumental, ')
+          ..write('plainLyrics: $plainLyrics, ')
+          ..write('syncedLyrics: $syncedLyrics, ')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('accessedAt: $accessedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    trackName,
+    artistName,
+    albumName,
+    duration,
+    instrumental,
+    plainLyrics,
+    syncedLyrics,
+    fetchedAt,
+    accessedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CachedSong &&
+          other.id == this.id &&
+          other.trackName == this.trackName &&
+          other.artistName == this.artistName &&
+          other.albumName == this.albumName &&
+          other.duration == this.duration &&
+          other.instrumental == this.instrumental &&
+          other.plainLyrics == this.plainLyrics &&
+          other.syncedLyrics == this.syncedLyrics &&
+          other.fetchedAt == this.fetchedAt &&
+          other.accessedAt == this.accessedAt);
+}
+
+class CachedSongsCompanion extends UpdateCompanion<CachedSong> {
+  final Value<int> id;
+  final Value<String> trackName;
+  final Value<String> artistName;
+  final Value<String> albumName;
+  final Value<double> duration;
+  final Value<bool> instrumental;
+  final Value<String?> plainLyrics;
+  final Value<String?> syncedLyrics;
+  final Value<DateTime> fetchedAt;
+  final Value<int> accessedAt;
+  const CachedSongsCompanion({
+    this.id = const Value.absent(),
+    this.trackName = const Value.absent(),
+    this.artistName = const Value.absent(),
+    this.albumName = const Value.absent(),
+    this.duration = const Value.absent(),
+    this.instrumental = const Value.absent(),
+    this.plainLyrics = const Value.absent(),
+    this.syncedLyrics = const Value.absent(),
+    this.fetchedAt = const Value.absent(),
+    this.accessedAt = const Value.absent(),
+  });
+  CachedSongsCompanion.insert({
+    this.id = const Value.absent(),
+    required String trackName,
+    required String artistName,
+    required String albumName,
+    required double duration,
+    required bool instrumental,
+    this.plainLyrics = const Value.absent(),
+    this.syncedLyrics = const Value.absent(),
+    required DateTime fetchedAt,
+    required int accessedAt,
+  }) : trackName = Value(trackName),
+       artistName = Value(artistName),
+       albumName = Value(albumName),
+       duration = Value(duration),
+       instrumental = Value(instrumental),
+       fetchedAt = Value(fetchedAt),
+       accessedAt = Value(accessedAt);
+  static Insertable<CachedSong> custom({
+    Expression<int>? id,
+    Expression<String>? trackName,
+    Expression<String>? artistName,
+    Expression<String>? albumName,
+    Expression<double>? duration,
+    Expression<bool>? instrumental,
+    Expression<String>? plainLyrics,
+    Expression<String>? syncedLyrics,
+    Expression<DateTime>? fetchedAt,
+    Expression<int>? accessedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (trackName != null) 'track_name': trackName,
+      if (artistName != null) 'artist_name': artistName,
+      if (albumName != null) 'album_name': albumName,
+      if (duration != null) 'duration': duration,
+      if (instrumental != null) 'instrumental': instrumental,
+      if (plainLyrics != null) 'plain_lyrics': plainLyrics,
+      if (syncedLyrics != null) 'synced_lyrics': syncedLyrics,
+      if (fetchedAt != null) 'fetched_at': fetchedAt,
+      if (accessedAt != null) 'accessed_at': accessedAt,
+    });
+  }
+
+  CachedSongsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? trackName,
+    Value<String>? artistName,
+    Value<String>? albumName,
+    Value<double>? duration,
+    Value<bool>? instrumental,
+    Value<String?>? plainLyrics,
+    Value<String?>? syncedLyrics,
+    Value<DateTime>? fetchedAt,
+    Value<int>? accessedAt,
+  }) {
+    return CachedSongsCompanion(
+      id: id ?? this.id,
+      trackName: trackName ?? this.trackName,
+      artistName: artistName ?? this.artistName,
+      albumName: albumName ?? this.albumName,
+      duration: duration ?? this.duration,
+      instrumental: instrumental ?? this.instrumental,
+      plainLyrics: plainLyrics ?? this.plainLyrics,
+      syncedLyrics: syncedLyrics ?? this.syncedLyrics,
+      fetchedAt: fetchedAt ?? this.fetchedAt,
+      accessedAt: accessedAt ?? this.accessedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (trackName.present) {
+      map['track_name'] = Variable<String>(trackName.value);
+    }
+    if (artistName.present) {
+      map['artist_name'] = Variable<String>(artistName.value);
+    }
+    if (albumName.present) {
+      map['album_name'] = Variable<String>(albumName.value);
+    }
+    if (duration.present) {
+      map['duration'] = Variable<double>(duration.value);
+    }
+    if (instrumental.present) {
+      map['instrumental'] = Variable<bool>(instrumental.value);
+    }
+    if (plainLyrics.present) {
+      map['plain_lyrics'] = Variable<String>(plainLyrics.value);
+    }
+    if (syncedLyrics.present) {
+      map['synced_lyrics'] = Variable<String>(syncedLyrics.value);
+    }
+    if (fetchedAt.present) {
+      map['fetched_at'] = Variable<DateTime>(fetchedAt.value);
+    }
+    if (accessedAt.present) {
+      map['accessed_at'] = Variable<int>(accessedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedSongsCompanion(')
+          ..write('id: $id, ')
+          ..write('trackName: $trackName, ')
+          ..write('artistName: $artistName, ')
+          ..write('albumName: $albumName, ')
+          ..write('duration: $duration, ')
+          ..write('instrumental: $instrumental, ')
+          ..write('plainLyrics: $plainLyrics, ')
+          ..write('syncedLyrics: $syncedLyrics, ')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('accessedAt: $accessedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CachedSearchesTable extends CachedSearches
+    with TableInfo<$CachedSearchesTable, CachedSearch> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CachedSearchesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _normalizedQueryMeta = const VerificationMeta(
+    'normalizedQuery',
+  );
+  @override
+  late final GeneratedColumn<String> normalizedQuery = GeneratedColumn<String>(
+    'normalized_query',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resultsMeta = const VerificationMeta(
+    'results',
+  );
+  @override
+  late final GeneratedColumn<String> results = GeneratedColumn<String>(
+    'results',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fetchedAtMeta = const VerificationMeta(
+    'fetchedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> fetchedAt = GeneratedColumn<DateTime>(
+    'fetched_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accessedAtMeta = const VerificationMeta(
+    'accessedAt',
+  );
+  @override
+  late final GeneratedColumn<int> accessedAt = GeneratedColumn<int>(
+    'accessed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    normalizedQuery,
+    results,
+    fetchedAt,
+    accessedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cached_searches';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CachedSearch> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('normalized_query')) {
+      context.handle(
+        _normalizedQueryMeta,
+        normalizedQuery.isAcceptableOrUnknown(
+          data['normalized_query']!,
+          _normalizedQueryMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_normalizedQueryMeta);
+    }
+    if (data.containsKey('results')) {
+      context.handle(
+        _resultsMeta,
+        results.isAcceptableOrUnknown(data['results']!, _resultsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_resultsMeta);
+    }
+    if (data.containsKey('fetched_at')) {
+      context.handle(
+        _fetchedAtMeta,
+        fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fetchedAtMeta);
+    }
+    if (data.containsKey('accessed_at')) {
+      context.handle(
+        _accessedAtMeta,
+        accessedAt.isAcceptableOrUnknown(data['accessed_at']!, _accessedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accessedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {normalizedQuery};
+  @override
+  CachedSearch map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CachedSearch(
+      normalizedQuery: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}normalized_query'],
+      )!,
+      results: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}results'],
+      )!,
+      fetchedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fetched_at'],
+      )!,
+      accessedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}accessed_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CachedSearchesTable createAlias(String alias) {
+    return $CachedSearchesTable(attachedDatabase, alias);
+  }
+}
+
+class CachedSearch extends DataClass implements Insertable<CachedSearch> {
+  final String normalizedQuery;
+  final String results;
+  final DateTime fetchedAt;
+  final int accessedAt;
+  const CachedSearch({
+    required this.normalizedQuery,
+    required this.results,
+    required this.fetchedAt,
+    required this.accessedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['normalized_query'] = Variable<String>(normalizedQuery);
+    map['results'] = Variable<String>(results);
+    map['fetched_at'] = Variable<DateTime>(fetchedAt);
+    map['accessed_at'] = Variable<int>(accessedAt);
+    return map;
+  }
+
+  CachedSearchesCompanion toCompanion(bool nullToAbsent) {
+    return CachedSearchesCompanion(
+      normalizedQuery: Value(normalizedQuery),
+      results: Value(results),
+      fetchedAt: Value(fetchedAt),
+      accessedAt: Value(accessedAt),
+    );
+  }
+
+  factory CachedSearch.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CachedSearch(
+      normalizedQuery: serializer.fromJson<String>(json['normalizedQuery']),
+      results: serializer.fromJson<String>(json['results']),
+      fetchedAt: serializer.fromJson<DateTime>(json['fetchedAt']),
+      accessedAt: serializer.fromJson<int>(json['accessedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'normalizedQuery': serializer.toJson<String>(normalizedQuery),
+      'results': serializer.toJson<String>(results),
+      'fetchedAt': serializer.toJson<DateTime>(fetchedAt),
+      'accessedAt': serializer.toJson<int>(accessedAt),
+    };
+  }
+
+  CachedSearch copyWith({
+    String? normalizedQuery,
+    String? results,
+    DateTime? fetchedAt,
+    int? accessedAt,
+  }) => CachedSearch(
+    normalizedQuery: normalizedQuery ?? this.normalizedQuery,
+    results: results ?? this.results,
+    fetchedAt: fetchedAt ?? this.fetchedAt,
+    accessedAt: accessedAt ?? this.accessedAt,
+  );
+  CachedSearch copyWithCompanion(CachedSearchesCompanion data) {
+    return CachedSearch(
+      normalizedQuery: data.normalizedQuery.present
+          ? data.normalizedQuery.value
+          : this.normalizedQuery,
+      results: data.results.present ? data.results.value : this.results,
+      fetchedAt: data.fetchedAt.present ? data.fetchedAt.value : this.fetchedAt,
+      accessedAt: data.accessedAt.present
+          ? data.accessedAt.value
+          : this.accessedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedSearch(')
+          ..write('normalizedQuery: $normalizedQuery, ')
+          ..write('results: $results, ')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('accessedAt: $accessedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(normalizedQuery, results, fetchedAt, accessedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CachedSearch &&
+          other.normalizedQuery == this.normalizedQuery &&
+          other.results == this.results &&
+          other.fetchedAt == this.fetchedAt &&
+          other.accessedAt == this.accessedAt);
+}
+
+class CachedSearchesCompanion extends UpdateCompanion<CachedSearch> {
+  final Value<String> normalizedQuery;
+  final Value<String> results;
+  final Value<DateTime> fetchedAt;
+  final Value<int> accessedAt;
+  final Value<int> rowid;
+  const CachedSearchesCompanion({
+    this.normalizedQuery = const Value.absent(),
+    this.results = const Value.absent(),
+    this.fetchedAt = const Value.absent(),
+    this.accessedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CachedSearchesCompanion.insert({
+    required String normalizedQuery,
+    required String results,
+    required DateTime fetchedAt,
+    required int accessedAt,
+    this.rowid = const Value.absent(),
+  }) : normalizedQuery = Value(normalizedQuery),
+       results = Value(results),
+       fetchedAt = Value(fetchedAt),
+       accessedAt = Value(accessedAt);
+  static Insertable<CachedSearch> custom({
+    Expression<String>? normalizedQuery,
+    Expression<String>? results,
+    Expression<DateTime>? fetchedAt,
+    Expression<int>? accessedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (normalizedQuery != null) 'normalized_query': normalizedQuery,
+      if (results != null) 'results': results,
+      if (fetchedAt != null) 'fetched_at': fetchedAt,
+      if (accessedAt != null) 'accessed_at': accessedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CachedSearchesCompanion copyWith({
+    Value<String>? normalizedQuery,
+    Value<String>? results,
+    Value<DateTime>? fetchedAt,
+    Value<int>? accessedAt,
+    Value<int>? rowid,
+  }) {
+    return CachedSearchesCompanion(
+      normalizedQuery: normalizedQuery ?? this.normalizedQuery,
+      results: results ?? this.results,
+      fetchedAt: fetchedAt ?? this.fetchedAt,
+      accessedAt: accessedAt ?? this.accessedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (normalizedQuery.present) {
+      map['normalized_query'] = Variable<String>(normalizedQuery.value);
+    }
+    if (results.present) {
+      map['results'] = Variable<String>(results.value);
+    }
+    if (fetchedAt.present) {
+      map['fetched_at'] = Variable<DateTime>(fetchedAt.value);
+    }
+    if (accessedAt.present) {
+      map['accessed_at'] = Variable<int>(accessedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedSearchesCompanion(')
+          ..write('normalizedQuery: $normalizedQuery, ')
+          ..write('results: $results, ')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('accessedAt: $accessedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1451,6 +2397,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $SearchHistoryEntriesTable(this);
   late final $StorageMigrationsTable storageMigrations =
       $StorageMigrationsTable(this);
+  late final $CachedSongsTable cachedSongs = $CachedSongsTable(this);
+  late final $CachedSearchesTable cachedSearches = $CachedSearchesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1462,6 +2410,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     savedLyricExcerpts,
     searchHistoryEntries,
     storageMigrations,
+    cachedSongs,
+    cachedSearches,
   ];
 }
 
@@ -3059,6 +4009,510 @@ typedef $$StorageMigrationsTableProcessedTableManager =
       StorageMigration,
       PrefetchHooks Function()
     >;
+typedef $$CachedSongsTableCreateCompanionBuilder =
+    CachedSongsCompanion Function({
+      Value<int> id,
+      required String trackName,
+      required String artistName,
+      required String albumName,
+      required double duration,
+      required bool instrumental,
+      Value<String?> plainLyrics,
+      Value<String?> syncedLyrics,
+      required DateTime fetchedAt,
+      required int accessedAt,
+    });
+typedef $$CachedSongsTableUpdateCompanionBuilder =
+    CachedSongsCompanion Function({
+      Value<int> id,
+      Value<String> trackName,
+      Value<String> artistName,
+      Value<String> albumName,
+      Value<double> duration,
+      Value<bool> instrumental,
+      Value<String?> plainLyrics,
+      Value<String?> syncedLyrics,
+      Value<DateTime> fetchedAt,
+      Value<int> accessedAt,
+    });
+
+class $$CachedSongsTableFilterComposer
+    extends Composer<_$AppDatabase, $CachedSongsTable> {
+  $$CachedSongsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get trackName => $composableBuilder(
+    column: $table.trackName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get artistName => $composableBuilder(
+    column: $table.artistName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get albumName => $composableBuilder(
+    column: $table.albumName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get duration => $composableBuilder(
+    column: $table.duration,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get instrumental => $composableBuilder(
+    column: $table.instrumental,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get plainLyrics => $composableBuilder(
+    column: $table.plainLyrics,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncedLyrics => $composableBuilder(
+    column: $table.syncedLyrics,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get accessedAt => $composableBuilder(
+    column: $table.accessedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CachedSongsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CachedSongsTable> {
+  $$CachedSongsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get trackName => $composableBuilder(
+    column: $table.trackName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get artistName => $composableBuilder(
+    column: $table.artistName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get albumName => $composableBuilder(
+    column: $table.albumName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get duration => $composableBuilder(
+    column: $table.duration,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get instrumental => $composableBuilder(
+    column: $table.instrumental,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get plainLyrics => $composableBuilder(
+    column: $table.plainLyrics,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncedLyrics => $composableBuilder(
+    column: $table.syncedLyrics,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get accessedAt => $composableBuilder(
+    column: $table.accessedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CachedSongsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CachedSongsTable> {
+  $$CachedSongsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get trackName =>
+      $composableBuilder(column: $table.trackName, builder: (column) => column);
+
+  GeneratedColumn<String> get artistName => $composableBuilder(
+    column: $table.artistName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get albumName =>
+      $composableBuilder(column: $table.albumName, builder: (column) => column);
+
+  GeneratedColumn<double> get duration =>
+      $composableBuilder(column: $table.duration, builder: (column) => column);
+
+  GeneratedColumn<bool> get instrumental => $composableBuilder(
+    column: $table.instrumental,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get plainLyrics => $composableBuilder(
+    column: $table.plainLyrics,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncedLyrics => $composableBuilder(
+    column: $table.syncedLyrics,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get fetchedAt =>
+      $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get accessedAt => $composableBuilder(
+    column: $table.accessedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$CachedSongsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CachedSongsTable,
+          CachedSong,
+          $$CachedSongsTableFilterComposer,
+          $$CachedSongsTableOrderingComposer,
+          $$CachedSongsTableAnnotationComposer,
+          $$CachedSongsTableCreateCompanionBuilder,
+          $$CachedSongsTableUpdateCompanionBuilder,
+          (
+            CachedSong,
+            BaseReferences<_$AppDatabase, $CachedSongsTable, CachedSong>,
+          ),
+          CachedSong,
+          PrefetchHooks Function()
+        > {
+  $$CachedSongsTableTableManager(_$AppDatabase db, $CachedSongsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CachedSongsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CachedSongsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CachedSongsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> trackName = const Value.absent(),
+                Value<String> artistName = const Value.absent(),
+                Value<String> albumName = const Value.absent(),
+                Value<double> duration = const Value.absent(),
+                Value<bool> instrumental = const Value.absent(),
+                Value<String?> plainLyrics = const Value.absent(),
+                Value<String?> syncedLyrics = const Value.absent(),
+                Value<DateTime> fetchedAt = const Value.absent(),
+                Value<int> accessedAt = const Value.absent(),
+              }) => CachedSongsCompanion(
+                id: id,
+                trackName: trackName,
+                artistName: artistName,
+                albumName: albumName,
+                duration: duration,
+                instrumental: instrumental,
+                plainLyrics: plainLyrics,
+                syncedLyrics: syncedLyrics,
+                fetchedAt: fetchedAt,
+                accessedAt: accessedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String trackName,
+                required String artistName,
+                required String albumName,
+                required double duration,
+                required bool instrumental,
+                Value<String?> plainLyrics = const Value.absent(),
+                Value<String?> syncedLyrics = const Value.absent(),
+                required DateTime fetchedAt,
+                required int accessedAt,
+              }) => CachedSongsCompanion.insert(
+                id: id,
+                trackName: trackName,
+                artistName: artistName,
+                albumName: albumName,
+                duration: duration,
+                instrumental: instrumental,
+                plainLyrics: plainLyrics,
+                syncedLyrics: syncedLyrics,
+                fetchedAt: fetchedAt,
+                accessedAt: accessedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CachedSongsTable, CachedSong>(table),
+                  BaseReferences<_$AppDatabase, $CachedSongsTable, CachedSong>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CachedSongsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CachedSongsTable,
+      CachedSong,
+      $$CachedSongsTableFilterComposer,
+      $$CachedSongsTableOrderingComposer,
+      $$CachedSongsTableAnnotationComposer,
+      $$CachedSongsTableCreateCompanionBuilder,
+      $$CachedSongsTableUpdateCompanionBuilder,
+      (
+        CachedSong,
+        BaseReferences<_$AppDatabase, $CachedSongsTable, CachedSong>,
+      ),
+      CachedSong,
+      PrefetchHooks Function()
+    >;
+typedef $$CachedSearchesTableCreateCompanionBuilder =
+    CachedSearchesCompanion Function({
+      required String normalizedQuery,
+      required String results,
+      required DateTime fetchedAt,
+      required int accessedAt,
+      Value<int> rowid,
+    });
+typedef $$CachedSearchesTableUpdateCompanionBuilder =
+    CachedSearchesCompanion Function({
+      Value<String> normalizedQuery,
+      Value<String> results,
+      Value<DateTime> fetchedAt,
+      Value<int> accessedAt,
+      Value<int> rowid,
+    });
+
+class $$CachedSearchesTableFilterComposer
+    extends Composer<_$AppDatabase, $CachedSearchesTable> {
+  $$CachedSearchesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get normalizedQuery => $composableBuilder(
+    column: $table.normalizedQuery,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get results => $composableBuilder(
+    column: $table.results,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get accessedAt => $composableBuilder(
+    column: $table.accessedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CachedSearchesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CachedSearchesTable> {
+  $$CachedSearchesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get normalizedQuery => $composableBuilder(
+    column: $table.normalizedQuery,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get results => $composableBuilder(
+    column: $table.results,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get accessedAt => $composableBuilder(
+    column: $table.accessedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CachedSearchesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CachedSearchesTable> {
+  $$CachedSearchesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get normalizedQuery => $composableBuilder(
+    column: $table.normalizedQuery,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get results =>
+      $composableBuilder(column: $table.results, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get fetchedAt =>
+      $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get accessedAt => $composableBuilder(
+    column: $table.accessedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$CachedSearchesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CachedSearchesTable,
+          CachedSearch,
+          $$CachedSearchesTableFilterComposer,
+          $$CachedSearchesTableOrderingComposer,
+          $$CachedSearchesTableAnnotationComposer,
+          $$CachedSearchesTableCreateCompanionBuilder,
+          $$CachedSearchesTableUpdateCompanionBuilder,
+          (
+            CachedSearch,
+            BaseReferences<_$AppDatabase, $CachedSearchesTable, CachedSearch>,
+          ),
+          CachedSearch,
+          PrefetchHooks Function()
+        > {
+  $$CachedSearchesTableTableManager(
+    _$AppDatabase db,
+    $CachedSearchesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CachedSearchesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CachedSearchesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CachedSearchesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> normalizedQuery = const Value.absent(),
+                Value<String> results = const Value.absent(),
+                Value<DateTime> fetchedAt = const Value.absent(),
+                Value<int> accessedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CachedSearchesCompanion(
+                normalizedQuery: normalizedQuery,
+                results: results,
+                fetchedAt: fetchedAt,
+                accessedAt: accessedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String normalizedQuery,
+                required String results,
+                required DateTime fetchedAt,
+                required int accessedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CachedSearchesCompanion.insert(
+                normalizedQuery: normalizedQuery,
+                results: results,
+                fetchedAt: fetchedAt,
+                accessedAt: accessedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CachedSearchesTable, CachedSearch>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CachedSearchesTable,
+                    CachedSearch
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CachedSearchesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CachedSearchesTable,
+      CachedSearch,
+      $$CachedSearchesTableFilterComposer,
+      $$CachedSearchesTableOrderingComposer,
+      $$CachedSearchesTableAnnotationComposer,
+      $$CachedSearchesTableCreateCompanionBuilder,
+      $$CachedSearchesTableUpdateCompanionBuilder,
+      (
+        CachedSearch,
+        BaseReferences<_$AppDatabase, $CachedSearchesTable, CachedSearch>,
+      ),
+      CachedSearch,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3075,4 +4529,8 @@ class $AppDatabaseManager {
       $$SearchHistoryEntriesTableTableManager(_db, _db.searchHistoryEntries);
   $$StorageMigrationsTableTableManager get storageMigrations =>
       $$StorageMigrationsTableTableManager(_db, _db.storageMigrations);
+  $$CachedSongsTableTableManager get cachedSongs =>
+      $$CachedSongsTableTableManager(_db, _db.cachedSongs);
+  $$CachedSearchesTableTableManager get cachedSearches =>
+      $$CachedSearchesTableTableManager(_db, _db.cachedSearches);
 }

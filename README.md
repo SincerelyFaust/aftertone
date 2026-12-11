@@ -22,7 +22,7 @@
 - Build a personal library of favourite songs and saved lyric excerpts.
 - Turn meaningful lyrics into shareable cards in square, portrait and story formats.
 
-Your library and search history are stored locally, without an account. Searching and retrieving uncached lyrics require an internet connection. Aftertone checks GitHub Releases for updates on startup; you can also check manually in Settings → About.
+Your library and search history are stored locally, without an account. New searches and uncached lyrics require an internet connection. Cached content can be cleared in Settings → Data without removing your library or search history. Aftertone checks GitHub Releases for updates on startup; you can also check manually in Settings → About.
 
 ## Screenshots
 

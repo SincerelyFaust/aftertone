@@ -65,6 +65,35 @@ class StorageMigrations extends Table {
   Set<Column> get primaryKey => {key};
 }
 
+// Remote content is disposable and deliberately independent of library rows.
+@DataClassName('CachedSong')
+class CachedSongs extends Table {
+  IntColumn get id => integer()();
+  TextColumn get trackName => text()();
+  TextColumn get artistName => text()();
+  TextColumn get albumName => text()();
+  RealColumn get duration => real()();
+  BoolColumn get instrumental => boolean()();
+  TextColumn get plainLyrics => text().nullable()();
+  TextColumn get syncedLyrics => text().nullable()();
+  DateTimeColumn get fetchedAt => dateTime()();
+  IntColumn get accessedAt => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('CachedSearch')
+class CachedSearches extends Table {
+  TextColumn get normalizedQuery => text()();
+  TextColumn get results => text()();
+  DateTimeColumn get fetchedAt => dateTime()();
+  IntColumn get accessedAt => integer()();
+
+  @override
+  Set<Column> get primaryKey => {normalizedQuery};
+}
+
 @DriftDatabase(
   tables: [
     Songs,
@@ -73,17 +102,27 @@ class StorageMigrations extends Table {
     SavedLyricExcerpts,
     SearchHistoryEntries,
     StorageMigrations,
+    CachedSongs,
+    CachedSearches,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   new() : super(driftDatabase(name: 'aftertone'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (migrator) => migrator.createAll(),
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2) {
+        await transaction(() async {
+          await migrator.createTable(cachedSongs);
+          await migrator.createTable(cachedSearches);
+        });
+      }
+    },
     beforeOpen: (_) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

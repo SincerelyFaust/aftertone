@@ -166,6 +166,14 @@
       "saveError": "Could not save the app language.",
       "name": "English (UK)"
     },
+    "cache": {
+      "title": "Clear cache",
+      "description": "Remove downloaded lyrics and cached search results.",
+      "confirmation": "Cached lyrics and search results will be removed. Your favourite songs, saved lines, recently viewed songs, search history and preferences will be kept. You will need an internet connection to retrieve uncached content again.",
+      "clear": "Clear",
+      "cleared": "Cache cleared.",
+      "error": "Could not clear the cache. Try again."
+    },
     "about": {
       "title": "About",
       "subtitle": "Version, information and licenses",

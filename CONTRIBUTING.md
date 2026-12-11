@@ -37,7 +37,7 @@ Use static analysis and manual verification on a device or emulator rather than 
 - Keep shared infrastructure in `core/`, shared UI in `widgets/`, and routing and theme definitions in their respective directories.
 - Use Riverpod for dependency injection and state, GoRouter for navigation, and the shared Dio API client for networking.
 - Keep API-specific configuration in services or providers, and caching and persistence in repositories.
-- Use Drift for persistent library and history data and SharedPreferences for app preferences. Keep table declarations in `core/storage/app_database.dart`, and let `build_runner` and `source_gen:combining_builder` generate `core/storage/generated/app_database.g.dart`. Commit the generated output; do not edit it by hand. Keep database schema changes versioned and migrate released data before accessing it.
+- Use Drift for persistent library, history and cached remote content, and SharedPreferences for app preferences. Keep disposable cache tables independent of user-owned data. Keep table declarations in `core/storage/app_database.dart`, and let `build_runner` and `source_gen:combining_builder` generate `core/storage/generated/app_database.g.dart`. Commit the generated output; do not edit it by hand. Keep database schema changes versioned and migrate released data before accessing it.
 - Expose feature repository interfaces with `Local...Repository` implementations for Drift. Observe stored data with reactive queries (`watch()`) instead of manually maintaining copies of database state.
 - Use Freezed and JSON serialization for applicable models, with generated files in adjacent `generated/` directories.
 - Follow existing Dart conventions, lint rules and `const new` constructor style.
@@ -52,7 +52,7 @@ Keep translation keys consistent across locales. Use `context.t` in widgets so l
 
 ## API and content
 
-Search uses LRCLIB's lightweight v2 endpoint; full lyrics are retrieved by ID on demand and cached in memory. Respect API limits, preserve cancellation and avoid unnecessary requests. Do not commit credentials, private logs, user data or copyrighted lyric fixtures without permission.
+Search uses LRCLIB's lightweight v2 endpoint; full lyrics are retrieved by ID on demand. Lyrics and search responses are cached in Drift, refreshed on demand and available as a fallback for temporary network failures. Keep favourite lyrics protected from automatic eviction, bound the other cache entries and never clear personal library data when clearing the cache. Respect API limits, preserve cancellation and avoid unnecessary requests. Do not commit credentials, private logs, user data or copyrighted lyric fixtures without permission.
 
 ## Pull requests
 
