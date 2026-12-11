@@ -157,6 +157,7 @@ class _Translations$settings$hr_HR implements Translations$settings$en_GB {
 	@override late final _Translations$settings$theme$hr_HR theme = _Translations$settings$theme$hr_HR._(_root);
 	@override late final _Translations$settings$language$hr_HR language = _Translations$settings$language$hr_HR._(_root);
 	@override late final _Translations$settings$cache$hr_HR cache = _Translations$settings$cache$hr_HR._(_root);
+	@override late final _Translations$settings$backup$hr_HR backup = _Translations$settings$backup$hr_HR._(_root);
 	@override late final _Translations$settings$about$hr_HR about = _Translations$settings$about$hr_HR._(_root);
 }
 
@@ -391,6 +392,58 @@ class _Translations$settings$cache$hr_HR implements Translations$settings$cache$
 	@override String get cleared => 'Predmemorija je očišćena.';
 	@override String get error => 'Predmemoriju nije moguće očistiti. Pokušaj ponovno.';
 	@override String get loadError => 'Nije moguće učitati veličinu predmemorije.';
+}
+
+// Path: settings.backup
+class _Translations$settings$backup$hr_HR implements Translations$settings$backup$en_GB {
+	_Translations$settings$backup$hr_HR._(this._root);
+
+	final TranslationsHrHr _root; // ignore: unused_field
+
+	// Translations
+	@override String get createBackup => 'Izradi sigurnosnu kopiju';
+	@override String get restoreBackup => 'Vrati sigurnosnu kopiju';
+	@override String get importTitle => 'Uvoz podataka';
+	@override String get importDescription => 'Vrati podatke iz sigurnosne kopije Aftertonea.';
+	@override String get exportTitle => 'Izvoz podataka';
+	@override String get exportDescription => 'Izradi prenosivu sigurnosnu kopiju podataka.';
+	@override String get importIntro => 'Vrati biblioteku, povijest i postavke iz sigurnosne kopije Aftertonea.';
+	@override String get importNote => 'Odaberi JSON sigurnosnu kopiju za pregled sadržaja prije uvoza. Ništa se neće promijeniti dok ne potvrdiš uvoz.';
+	@override String get exportIntro => 'Sačuvaj svoje podatke ili ih prenesi na drugi uređaj pomoću prenosive sigurnosne kopije.';
+	@override String get exportNote => 'Predmemorirani stihovi i rezultati pretrage nisu uključeni. Sigurnosne kopije obične su JSON datoteke koje mogu sadržavati osobne podatke. Čuvaj ih na sigurnom mjestu.';
+	@override String get chooseExport => 'Odaberi podatke za izvoz';
+	@override String get chooseImport => 'Odaberi podatke za uvoz';
+	@override String get favourites => 'Omiljene pjesme';
+	@override String get lines => 'Spremljeni stihovi';
+	@override String get recent => 'Nedavno pregledane pjesme';
+	@override String get searchHistory => 'Povijest pretrage';
+	@override String get preferences => 'Postavke aplikacije';
+	@override String get preferencesDescription => 'Tema i jezik';
+	@override String entryCount({required Object count}) => 'Stavke: ${count}';
+	@override String get exportAction => 'Izvezi sigurnosnu kopiju';
+	@override String get importAction => 'Uvezi sigurnosnu kopiju';
+	@override String get chooseFile => 'Odaberi sigurnosnu kopiju';
+	@override String get changeFile => 'Odaberi drugu datoteku';
+	@override String get backupFile => 'Sigurnosna kopija';
+	@override String exportedOn({required Object date}) => 'Izvezeno ${date}';
+	@override String get modeTitle => 'Način vraćanja podataka';
+	@override String get merge => 'Spoji';
+	@override String get replace => 'Zamijeni';
+	@override String get mergeDescription => 'Zadrži postojeće stavke i dodaj one koje nedostaju bez duplikata.';
+	@override String get replaceDescription => 'Zamijeni postojeće stavke u odabranim kategorijama sadržajem sigurnosne kopije.';
+	@override String get historyLimit => 'Nedavno pregledane pjesme i povijest pretrage zadržavaju najviše 20 stavki svaka. Pri spajanju prednost imaju postojeće stavke.';
+	@override String get preferencesNote => 'Odabrane postavke aplikacije zamjenjuju trenutačnu temu i jezik u oba načina uvoza.';
+	@override String get unselectedSafe => 'Kategorije koje ne odabereš ostat će nepromijenjene.';
+	@override String get replaceTitle => 'Zamijeniti odabrane podatke?';
+	@override String get replaceConfirmation => 'Postojeće stavke u odabranim kategorijama koje nisu u sigurnosnoj kopiji bit će uklonjene. Prazna kategorija u kopiji obrisat će sadržaj te kategorije.';
+	@override String get replaceAction => 'Zamijeni i uvezi';
+	@override String get exported => 'Sigurnosna kopija je izvezena.';
+	@override String get imported => 'Sigurnosna kopija je uvezena.';
+	@override String get exportError => 'Sigurnosnu kopiju nije moguće izvesti. Pokušaj ponovno.';
+	@override String get readError => 'Sigurnosnu kopiju nije moguće pročitati. Pokušaj ponovno.';
+	@override String get invalidFile => 'Ovo nije valjana ili podržana sigurnosna kopija Aftertonea (najviše 16 MiB).';
+	@override String get importError => 'Sigurnosnu kopiju nije moguće uvesti. Promjene biblioteke i povijesti nisu spremljene.';
+	@override String get preferencesError => 'Odabrane promjene biblioteke i povijesti su spremljene, ali neke postavke aplikacije nije moguće vratiti. Pokušaj ponovno uvesti postavke.';
 }
 
 // Path: settings.about
@@ -651,6 +704,49 @@ extension on TranslationsHrHr {
 			'settings.cache.cleared' => 'Predmemorija je očišćena.',
 			'settings.cache.error' => 'Predmemoriju nije moguće očistiti. Pokušaj ponovno.',
 			'settings.cache.loadError' => 'Nije moguće učitati veličinu predmemorije.',
+			'settings.backup.createBackup' => 'Izradi sigurnosnu kopiju',
+			'settings.backup.restoreBackup' => 'Vrati sigurnosnu kopiju',
+			'settings.backup.importTitle' => 'Uvoz podataka',
+			'settings.backup.importDescription' => 'Vrati podatke iz sigurnosne kopije Aftertonea.',
+			'settings.backup.exportTitle' => 'Izvoz podataka',
+			'settings.backup.exportDescription' => 'Izradi prenosivu sigurnosnu kopiju podataka.',
+			'settings.backup.importIntro' => 'Vrati biblioteku, povijest i postavke iz sigurnosne kopije Aftertonea.',
+			'settings.backup.importNote' => 'Odaberi JSON sigurnosnu kopiju za pregled sadržaja prije uvoza. Ništa se neće promijeniti dok ne potvrdiš uvoz.',
+			'settings.backup.exportIntro' => 'Sačuvaj svoje podatke ili ih prenesi na drugi uređaj pomoću prenosive sigurnosne kopije.',
+			'settings.backup.exportNote' => 'Predmemorirani stihovi i rezultati pretrage nisu uključeni. Sigurnosne kopije obične su JSON datoteke koje mogu sadržavati osobne podatke. Čuvaj ih na sigurnom mjestu.',
+			'settings.backup.chooseExport' => 'Odaberi podatke za izvoz',
+			'settings.backup.chooseImport' => 'Odaberi podatke za uvoz',
+			'settings.backup.favourites' => 'Omiljene pjesme',
+			'settings.backup.lines' => 'Spremljeni stihovi',
+			'settings.backup.recent' => 'Nedavno pregledane pjesme',
+			'settings.backup.searchHistory' => 'Povijest pretrage',
+			'settings.backup.preferences' => 'Postavke aplikacije',
+			'settings.backup.preferencesDescription' => 'Tema i jezik',
+			'settings.backup.entryCount' => ({required Object count}) => 'Stavke: ${count}',
+			'settings.backup.exportAction' => 'Izvezi sigurnosnu kopiju',
+			'settings.backup.importAction' => 'Uvezi sigurnosnu kopiju',
+			'settings.backup.chooseFile' => 'Odaberi sigurnosnu kopiju',
+			'settings.backup.changeFile' => 'Odaberi drugu datoteku',
+			'settings.backup.backupFile' => 'Sigurnosna kopija',
+			'settings.backup.exportedOn' => ({required Object date}) => 'Izvezeno ${date}',
+			'settings.backup.modeTitle' => 'Način vraćanja podataka',
+			'settings.backup.merge' => 'Spoji',
+			'settings.backup.replace' => 'Zamijeni',
+			'settings.backup.mergeDescription' => 'Zadrži postojeće stavke i dodaj one koje nedostaju bez duplikata.',
+			'settings.backup.replaceDescription' => 'Zamijeni postojeće stavke u odabranim kategorijama sadržajem sigurnosne kopije.',
+			'settings.backup.historyLimit' => 'Nedavno pregledane pjesme i povijest pretrage zadržavaju najviše 20 stavki svaka. Pri spajanju prednost imaju postojeće stavke.',
+			'settings.backup.preferencesNote' => 'Odabrane postavke aplikacije zamjenjuju trenutačnu temu i jezik u oba načina uvoza.',
+			'settings.backup.unselectedSafe' => 'Kategorije koje ne odabereš ostat će nepromijenjene.',
+			'settings.backup.replaceTitle' => 'Zamijeniti odabrane podatke?',
+			'settings.backup.replaceConfirmation' => 'Postojeće stavke u odabranim kategorijama koje nisu u sigurnosnoj kopiji bit će uklonjene. Prazna kategorija u kopiji obrisat će sadržaj te kategorije.',
+			'settings.backup.replaceAction' => 'Zamijeni i uvezi',
+			'settings.backup.exported' => 'Sigurnosna kopija je izvezena.',
+			'settings.backup.imported' => 'Sigurnosna kopija je uvezena.',
+			'settings.backup.exportError' => 'Sigurnosnu kopiju nije moguće izvesti. Pokušaj ponovno.',
+			'settings.backup.readError' => 'Sigurnosnu kopiju nije moguće pročitati. Pokušaj ponovno.',
+			'settings.backup.invalidFile' => 'Ovo nije valjana ili podržana sigurnosna kopija Aftertonea (najviše 16 MiB).',
+			'settings.backup.importError' => 'Sigurnosnu kopiju nije moguće uvesti. Promjene biblioteke i povijesti nisu spremljene.',
+			'settings.backup.preferencesError' => 'Odabrane promjene biblioteke i povijesti su spremljene, ali neke postavke aplikacije nije moguće vratiti. Pokušaj ponovno uvesti postavke.',
 			'settings.about.title' => 'O aplikaciji',
 			'settings.about.subtitle' => 'Verzija, informacije i licence',
 			'settings.about.description' => 'Otkrij stihove, spremi omiljene pjesme i izradi kartice za dijeljenje.',

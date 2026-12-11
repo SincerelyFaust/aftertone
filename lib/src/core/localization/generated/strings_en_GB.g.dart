@@ -231,6 +231,7 @@ class Translations$settings$en_GB {
 	late final Translations$settings$theme$en_GB theme = Translations$settings$theme$en_GB._(_root);
 	late final Translations$settings$language$en_GB language = Translations$settings$language$en_GB._(_root);
 	late final Translations$settings$cache$en_GB cache = Translations$settings$cache$en_GB._(_root);
+	late final Translations$settings$backup$en_GB backup = Translations$settings$backup$en_GB._(_root);
 	late final Translations$settings$about$en_GB about = Translations$settings$about$en_GB._(_root);
 }
 
@@ -616,6 +617,144 @@ class Translations$settings$cache$en_GB {
 	String get loadError => 'Could not load cache usage.';
 }
 
+// Path: settings.backup
+class Translations$settings$backup$en_GB {
+	Translations$settings$backup$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Create a backup'
+	String get createBackup => 'Create a backup';
+
+	/// en-GB: 'Restore a backup'
+	String get restoreBackup => 'Restore a backup';
+
+	/// en-GB: 'Import data'
+	String get importTitle => 'Import data';
+
+	/// en-GB: 'Restore data from an Aftertone backup.'
+	String get importDescription => 'Restore data from an Aftertone backup.';
+
+	/// en-GB: 'Export data'
+	String get exportTitle => 'Export data';
+
+	/// en-GB: 'Create a portable backup of your data.'
+	String get exportDescription => 'Create a portable backup of your data.';
+
+	/// en-GB: 'Restore your library, history and preferences from an Aftertone backup file.'
+	String get importIntro => 'Restore your library, history and preferences from an Aftertone backup file.';
+
+	/// en-GB: 'Choose a JSON backup to preview its contents before importing. Nothing is changed until you confirm.'
+	String get importNote => 'Choose a JSON backup to preview its contents before importing. Nothing is changed until you confirm.';
+
+	/// en-GB: 'Keep your data safe or move it to another device with a portable backup.'
+	String get exportIntro => 'Keep your data safe or move it to another device with a portable backup.';
+
+	/// en-GB: 'Cached lyrics and search results are not included. Backups are plain JSON files that may contain personal information. Store them somewhere safe.'
+	String get exportNote => 'Cached lyrics and search results are not included. Backups are plain JSON files that may contain personal information. Store them somewhere safe.';
+
+	/// en-GB: 'Choose what to export'
+	String get chooseExport => 'Choose what to export';
+
+	/// en-GB: 'Choose what to import'
+	String get chooseImport => 'Choose what to import';
+
+	/// en-GB: 'Favourite songs'
+	String get favourites => 'Favourite songs';
+
+	/// en-GB: 'Saved lyric excerpts'
+	String get lines => 'Saved lyric excerpts';
+
+	/// en-GB: 'Recently viewed songs'
+	String get recent => 'Recently viewed songs';
+
+	/// en-GB: 'Search history'
+	String get searchHistory => 'Search history';
+
+	/// en-GB: 'App preferences'
+	String get preferences => 'App preferences';
+
+	/// en-GB: 'Theme and language'
+	String get preferencesDescription => 'Theme and language';
+
+	/// en-GB: 'Entries: $count'
+	String entryCount({required Object count}) => 'Entries: ${count}';
+
+	/// en-GB: 'Export backup'
+	String get exportAction => 'Export backup';
+
+	/// en-GB: 'Import backup'
+	String get importAction => 'Import backup';
+
+	/// en-GB: 'Choose backup file'
+	String get chooseFile => 'Choose backup file';
+
+	/// en-GB: 'Choose another file'
+	String get changeFile => 'Choose another file';
+
+	/// en-GB: 'Backup file'
+	String get backupFile => 'Backup file';
+
+	/// en-GB: 'Exported $date'
+	String exportedOn({required Object date}) => 'Exported ${date}';
+
+	/// en-GB: 'Restore method'
+	String get modeTitle => 'Restore method';
+
+	/// en-GB: 'Merge'
+	String get merge => 'Merge';
+
+	/// en-GB: 'Replace'
+	String get replace => 'Replace';
+
+	/// en-GB: 'Keep existing entries and add missing ones without duplicates.'
+	String get mergeDescription => 'Keep existing entries and add missing ones without duplicates.';
+
+	/// en-GB: 'Replace existing entries in the selected categories with the backup contents.'
+	String get replaceDescription => 'Replace existing entries in the selected categories with the backup contents.';
+
+	/// en-GB: 'Recently viewed songs and search history each keep up to 20 entries. Merge gives priority to existing entries.'
+	String get historyLimit => 'Recently viewed songs and search history each keep up to 20 entries. Merge gives priority to existing entries.';
+
+	/// en-GB: 'Selected app preferences overwrite the current theme and language in either restore mode.'
+	String get preferencesNote => 'Selected app preferences overwrite the current theme and language in either restore mode.';
+
+	/// en-GB: 'Categories you do not select will stay unchanged.'
+	String get unselectedSafe => 'Categories you do not select will stay unchanged.';
+
+	/// en-GB: 'Replace selected data?'
+	String get replaceTitle => 'Replace selected data?';
+
+	/// en-GB: 'Existing entries in the selected categories that are not in the backup will be removed. An empty category in the backup will clear that category.'
+	String get replaceConfirmation => 'Existing entries in the selected categories that are not in the backup will be removed. An empty category in the backup will clear that category.';
+
+	/// en-GB: 'Replace and import'
+	String get replaceAction => 'Replace and import';
+
+	/// en-GB: 'Backup exported.'
+	String get exported => 'Backup exported.';
+
+	/// en-GB: 'Backup imported.'
+	String get imported => 'Backup imported.';
+
+	/// en-GB: 'Could not export the backup. Try again.'
+	String get exportError => 'Could not export the backup. Try again.';
+
+	/// en-GB: 'Could not read the backup file. Try again.'
+	String get readError => 'Could not read the backup file. Try again.';
+
+	/// en-GB: 'This is not a valid or supported Aftertone backup (maximum 16 MiB).'
+	String get invalidFile => 'This is not a valid or supported Aftertone backup (maximum 16 MiB).';
+
+	/// en-GB: 'Could not import the backup. No library or history changes were saved.'
+	String get importError => 'Could not import the backup. No library or history changes were saved.';
+
+	/// en-GB: 'The selected library and history changes were saved, but some app preferences could not be restored. Try importing the preferences again.'
+	String get preferencesError => 'The selected library and history changes were saved, but some app preferences could not be restored. Try importing the preferences again.';
+}
+
 // Path: settings.about
 class Translations$settings$about$en_GB {
 	Translations$settings$about$en_GB._(this._root);
@@ -963,6 +1102,49 @@ extension on Translations {
 			'settings.cache.cleared' => 'Cache cleared.',
 			'settings.cache.error' => 'Could not clear the cache. Try again.',
 			'settings.cache.loadError' => 'Could not load cache usage.',
+			'settings.backup.createBackup' => 'Create a backup',
+			'settings.backup.restoreBackup' => 'Restore a backup',
+			'settings.backup.importTitle' => 'Import data',
+			'settings.backup.importDescription' => 'Restore data from an Aftertone backup.',
+			'settings.backup.exportTitle' => 'Export data',
+			'settings.backup.exportDescription' => 'Create a portable backup of your data.',
+			'settings.backup.importIntro' => 'Restore your library, history and preferences from an Aftertone backup file.',
+			'settings.backup.importNote' => 'Choose a JSON backup to preview its contents before importing. Nothing is changed until you confirm.',
+			'settings.backup.exportIntro' => 'Keep your data safe or move it to another device with a portable backup.',
+			'settings.backup.exportNote' => 'Cached lyrics and search results are not included. Backups are plain JSON files that may contain personal information. Store them somewhere safe.',
+			'settings.backup.chooseExport' => 'Choose what to export',
+			'settings.backup.chooseImport' => 'Choose what to import',
+			'settings.backup.favourites' => 'Favourite songs',
+			'settings.backup.lines' => 'Saved lyric excerpts',
+			'settings.backup.recent' => 'Recently viewed songs',
+			'settings.backup.searchHistory' => 'Search history',
+			'settings.backup.preferences' => 'App preferences',
+			'settings.backup.preferencesDescription' => 'Theme and language',
+			'settings.backup.entryCount' => ({required Object count}) => 'Entries: ${count}',
+			'settings.backup.exportAction' => 'Export backup',
+			'settings.backup.importAction' => 'Import backup',
+			'settings.backup.chooseFile' => 'Choose backup file',
+			'settings.backup.changeFile' => 'Choose another file',
+			'settings.backup.backupFile' => 'Backup file',
+			'settings.backup.exportedOn' => ({required Object date}) => 'Exported ${date}',
+			'settings.backup.modeTitle' => 'Restore method',
+			'settings.backup.merge' => 'Merge',
+			'settings.backup.replace' => 'Replace',
+			'settings.backup.mergeDescription' => 'Keep existing entries and add missing ones without duplicates.',
+			'settings.backup.replaceDescription' => 'Replace existing entries in the selected categories with the backup contents.',
+			'settings.backup.historyLimit' => 'Recently viewed songs and search history each keep up to 20 entries. Merge gives priority to existing entries.',
+			'settings.backup.preferencesNote' => 'Selected app preferences overwrite the current theme and language in either restore mode.',
+			'settings.backup.unselectedSafe' => 'Categories you do not select will stay unchanged.',
+			'settings.backup.replaceTitle' => 'Replace selected data?',
+			'settings.backup.replaceConfirmation' => 'Existing entries in the selected categories that are not in the backup will be removed. An empty category in the backup will clear that category.',
+			'settings.backup.replaceAction' => 'Replace and import',
+			'settings.backup.exported' => 'Backup exported.',
+			'settings.backup.imported' => 'Backup imported.',
+			'settings.backup.exportError' => 'Could not export the backup. Try again.',
+			'settings.backup.readError' => 'Could not read the backup file. Try again.',
+			'settings.backup.invalidFile' => 'This is not a valid or supported Aftertone backup (maximum 16 MiB).',
+			'settings.backup.importError' => 'Could not import the backup. No library or history changes were saved.',
+			'settings.backup.preferencesError' => 'The selected library and history changes were saved, but some app preferences could not be restored. Try importing the preferences again.',
 			'settings.about.title' => 'About',
 			'settings.about.subtitle' => 'Version, information and licenses',
 			'settings.about.description' => 'Discover lyrics, save favourite songs and create cards to share.',

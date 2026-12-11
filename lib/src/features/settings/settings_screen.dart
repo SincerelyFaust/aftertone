@@ -93,6 +93,45 @@ class SettingsScreen extends StatelessWidget {
                     onTap: () => context.push('/settings/cache'),
                   ),
                 ),
+                const SizedBox(height: 10),
+                Card(
+                  color: scheme.surfaceContainerLow,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    leading: Icon(
+                      Icons.download_rounded,
+                      color: scheme.primary,
+                    ),
+                    title: Text(
+                      t.settings.backup.importTitle,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    subtitle: Text(t.settings.backup.importDescription),
+                    trailing: const Icon(Icons.arrow_forward_rounded),
+                    onTap: () => context.push('/settings/import'),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Card(
+                  color: scheme.surfaceContainerLow,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    leading: Icon(Icons.upload_rounded, color: scheme.primary),
+                    title: Text(
+                      t.settings.backup.exportTitle,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    subtitle: Text(t.settings.backup.exportDescription),
+                    trailing: const Icon(Icons.arrow_forward_rounded),
+                    onTap: () => context.push('/settings/export'),
+                  ),
+                ),
                 const SizedBox(height: 24),
                 AppSectionHeading(t.settings.information),
                 const SizedBox(height: 14),
