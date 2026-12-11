@@ -18,7 +18,7 @@ fvm flutter pub get
 fvm flutter run
 ```
 
-After changing models or translation files, regenerate and commit the affected generated files:
+After changing models, database tables or translation files, regenerate and commit the affected generated files:
 
 ```bash
 fvm dart run build_runner build --delete-conflicting-outputs
@@ -37,6 +37,8 @@ Use static analysis and manual verification on a device or emulator rather than 
 - Keep shared infrastructure in `core/`, shared UI in `widgets/`, and routing and theme definitions in their respective directories.
 - Use Riverpod for dependency injection and state, GoRouter for navigation, and the shared Dio API client for networking.
 - Keep API-specific configuration in services or providers, and caching and persistence in repositories.
+- Use Drift for persistent library and history data and SharedPreferences for app preferences. Keep table declarations in `core/storage/app_database.dart`, and let `build_runner` and `source_gen:combining_builder` generate `core/storage/generated/app_database.g.dart`. Commit the generated output; do not edit it by hand. Keep database schema changes versioned and migrate released data before accessing it.
+- Expose feature repository interfaces with `Local...Repository` implementations for Drift. Observe stored data with reactive queries (`watch()`) instead of manually maintaining copies of database state.
 - Use Freezed and JSON serialization for applicable models, with generated files in adjacent `generated/` directories.
 - Follow existing Dart conventions, lint rules and `const new` constructor style.
 - Use Material `ColorScheme` roles for UI colours. Preserve original branding assets, reusable widgets and existing accessibility behaviour.

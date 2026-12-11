@@ -38,6 +38,8 @@ Install [FVM](https://fvm.app/) and set up your [Flutter development environment
 ```bash
 fvm install
 fvm flutter pub get
+fvm dart run slang
+fvm dart run build_runner build --delete-conflicting-outputs
 fvm flutter run
 ```
 
