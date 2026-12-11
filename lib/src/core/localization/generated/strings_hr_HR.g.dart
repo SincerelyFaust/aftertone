@@ -151,7 +151,7 @@ class _Translations$settings$hr_HR implements Translations$settings$en_GB {
 	@override String get title => 'Postavke';
 	@override String get subtitle => 'Prilagodite aplikaciju i upravljajte podacima.';
 	@override String get customization => 'Prilagodba';
-	@override String get data => 'Podaci';
+	@override String get data => 'Podaci i pohrana';
 	@override String get information => 'Informacije';
 	@override String get appearance => 'Izgled';
 	@override late final _Translations$settings$theme$hr_HR theme = _Translations$settings$theme$hr_HR._(_root);
@@ -377,12 +377,20 @@ class _Translations$settings$cache$hr_HR implements Translations$settings$cache$
 	final TranslationsHrHr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Očisti predmemoriju';
-	@override String get description => 'Ukloni preuzete stihove i predmemorirane rezultate pretrage.';
-	@override String get confirmation => 'Predmemorirani stihovi i rezultati pretrage bit će uklonjeni. Omiljene pjesme, spremljeni stihovi, nedavno pregledane pjesme, povijest pretrage i postavke ostat će sačuvani. Za ponovno dohvaćanje sadržaja koji nije u predmemoriji potrebna je internetska veza.';
-	@override String get clear => 'Očisti';
+	@override String get title => 'Predmemorija';
+	@override String get description => 'Upravljaj preuzetim stihovima i predmemoriranim rezultatima pretrage.';
+	@override String get cachedData => 'Predmemorirani podaci';
+	@override String get lyrics => 'Preuzeti stihovi';
+	@override String get searchResults => 'Rezultati pretrage';
+	@override String get explanation => 'Ovo su privremeni podaci koji omogućuju brže učitavanje i pristup već otvorenom sadržaju bez internetske veze.';
+	@override String get librarySafe => 'Tvoja biblioteka, omiljene pjesme i spremljeni stihovi ostat će sačuvani.';
+	@override String get sizeEstimate => 'Prikazane veličine procjene su predmemoriranog sadržaja.';
+	@override String get confirmationTitle => 'Očistiti predmemoriju?';
+	@override String confirmation({required Object size}) => 'Ukloniti preuzete stihove i predmemorirane rezultate pretrage (${size})?';
+	@override String get clear => 'Očisti predmemoriju';
 	@override String get cleared => 'Predmemorija je očišćena.';
 	@override String get error => 'Predmemoriju nije moguće očistiti. Pokušaj ponovno.';
+	@override String get loadError => 'Nije moguće učitati veličinu predmemorije.';
 }
 
 // Path: settings.about
@@ -610,7 +618,7 @@ extension on TranslationsHrHr {
 			'settings.title' => 'Postavke',
 			'settings.subtitle' => 'Prilagodite aplikaciju i upravljajte podacima.',
 			'settings.customization' => 'Prilagodba',
-			'settings.data' => 'Podaci',
+			'settings.data' => 'Podaci i pohrana',
 			'settings.information' => 'Informacije',
 			'settings.appearance' => 'Izgled',
 			'settings.theme.title' => 'Tema aplikacije',
@@ -629,12 +637,20 @@ extension on TranslationsHrHr {
 			'settings.language.select' => 'Odaberi jezik',
 			'settings.language.saveError' => 'Jezik aplikacije nije moguće spremiti.',
 			'settings.language.name' => 'Hrvatski',
-			'settings.cache.title' => 'Očisti predmemoriju',
-			'settings.cache.description' => 'Ukloni preuzete stihove i predmemorirane rezultate pretrage.',
-			'settings.cache.confirmation' => 'Predmemorirani stihovi i rezultati pretrage bit će uklonjeni. Omiljene pjesme, spremljeni stihovi, nedavno pregledane pjesme, povijest pretrage i postavke ostat će sačuvani. Za ponovno dohvaćanje sadržaja koji nije u predmemoriji potrebna je internetska veza.',
-			'settings.cache.clear' => 'Očisti',
+			'settings.cache.title' => 'Predmemorija',
+			'settings.cache.description' => 'Upravljaj preuzetim stihovima i predmemoriranim rezultatima pretrage.',
+			'settings.cache.cachedData' => 'Predmemorirani podaci',
+			'settings.cache.lyrics' => 'Preuzeti stihovi',
+			'settings.cache.searchResults' => 'Rezultati pretrage',
+			'settings.cache.explanation' => 'Ovo su privremeni podaci koji omogućuju brže učitavanje i pristup već otvorenom sadržaju bez internetske veze.',
+			'settings.cache.librarySafe' => 'Tvoja biblioteka, omiljene pjesme i spremljeni stihovi ostat će sačuvani.',
+			'settings.cache.sizeEstimate' => 'Prikazane veličine procjene su predmemoriranog sadržaja.',
+			'settings.cache.confirmationTitle' => 'Očistiti predmemoriju?',
+			'settings.cache.confirmation' => ({required Object size}) => 'Ukloniti preuzete stihove i predmemorirane rezultate pretrage (${size})?',
+			'settings.cache.clear' => 'Očisti predmemoriju',
 			'settings.cache.cleared' => 'Predmemorija je očišćena.',
 			'settings.cache.error' => 'Predmemoriju nije moguće očistiti. Pokušaj ponovno.',
+			'settings.cache.loadError' => 'Nije moguće učitati veličinu predmemorije.',
 			'settings.about.title' => 'O aplikaciji',
 			'settings.about.subtitle' => 'Verzija, informacije i licence',
 			'settings.about.description' => 'Otkrij stihove, spremi omiljene pjesme i izradi kartice za dijeljenje.',

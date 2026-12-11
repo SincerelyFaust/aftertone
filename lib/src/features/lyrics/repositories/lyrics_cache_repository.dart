@@ -6,6 +6,7 @@ import 'package:aftertone/src/features/lyrics/models/song_summary.dart';
 import 'package:drift/drift.dart';
 
 typedef CachedValue<T> = ({T value, DateTime fetchedAt});
+typedef CacheUsage = ({int lyricsBytes, int searchBytes});
 
 abstract interface class LyricsCacheRepository {
   Future<CachedValue<Song>?> getSong(int id);
@@ -13,6 +14,7 @@ abstract interface class LyricsCacheRepository {
   Future<void> removeSong(int id);
   Future<CachedValue<List<SongSummary>>?> getSearch(String query);
   Future<void> putSearch(String query, List<SongSummary> results);
+  Stream<CacheUsage> watchUsage();
   Future<void> clear();
 }
 
@@ -151,6 +153,35 @@ class LocalLyricsCacheRepository implements LyricsCacheRepository {
           )..where((row) => row.normalizedQuery.isIn(overflow))).go();
         }
       });
+
+  // Estimate UTF-8 payload sizes plus fixed-width numeric fields. SQLite
+  // page, index and journal overhead is not part of this estimate.
+  @override
+  Stream<CacheUsage> watchUsage() => db
+      .customSelect(
+        '''
+    SELECT
+      (SELECT COALESCE(SUM(
+        LENGTH(CAST(track_name AS BLOB)) +
+        LENGTH(CAST(artist_name AS BLOB)) +
+        LENGTH(CAST(album_name AS BLOB)) +
+        COALESCE(LENGTH(CAST(plain_lyrics AS BLOB)), 0) +
+        COALESCE(LENGTH(CAST(synced_lyrics AS BLOB)), 0) + 33
+      ), 0) FROM cached_songs) AS lyrics_bytes,
+      (SELECT COALESCE(SUM(
+        LENGTH(CAST(normalized_query AS BLOB)) +
+        LENGTH(CAST(results AS BLOB)) + 16
+      ), 0) FROM cached_searches) AS search_bytes
+    ''',
+        readsFrom: {db.cachedSongs, db.cachedSearches},
+      )
+      .watchSingle()
+      .map(
+        (row) => (
+          lyricsBytes: row.read<int>('lyrics_bytes'),
+          searchBytes: row.read<int>('search_bytes'),
+        ),
+      );
 
   @override
   Future<void> clear() => db.transaction(() async {

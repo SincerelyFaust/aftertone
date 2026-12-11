@@ -4,6 +4,7 @@ import 'package:aftertone/src/features/library/models/library_data.dart';
 import 'package:aftertone/src/features/lyrics/lyrics_screen.dart';
 import 'package:aftertone/src/features/search/search_screen.dart';
 import 'package:aftertone/src/features/settings/screens/about_app_screen.dart';
+import 'package:aftertone/src/features/settings/screens/cache_screen.dart';
 import 'package:aftertone/src/features/settings/settings_screen.dart';
 import 'package:aftertone/src/features/share_studio/share_studio_screen.dart';
 import 'package:aftertone/src/navigation/main_navigation_shell.dart';
@@ -49,6 +50,7 @@ final appRouter = GoRouter(
       path: '/settings',
       builder: (_, _) => const SettingsScreen(),
       routes: [
+        GoRoute(path: 'cache', builder: (_, _) => const CacheScreen()),
         GoRoute(path: 'about', builder: (_, _) => const AboutAppScreen()),
       ],
     ),

@@ -137,7 +137,7 @@
     "title": "Postavke",
     "subtitle": "Prilagodite aplikaciju i upravljajte podacima.",
     "customization": "Prilagodba",
-    "data": "Podaci",
+    "data": "Podaci i pohrana",
     "information": "Informacije",
     "appearance": "Izgled",
     "theme": {
@@ -167,12 +167,20 @@
       "name": "Hrvatski"
     },
     "cache": {
-      "title": "Očisti predmemoriju",
-      "description": "Ukloni preuzete stihove i predmemorirane rezultate pretrage.",
-      "confirmation": "Predmemorirani stihovi i rezultati pretrage bit će uklonjeni. Omiljene pjesme, spremljeni stihovi, nedavno pregledane pjesme, povijest pretrage i postavke ostat će sačuvani. Za ponovno dohvaćanje sadržaja koji nije u predmemoriji potrebna je internetska veza.",
-      "clear": "Očisti",
+      "title": "Predmemorija",
+      "description": "Upravljaj preuzetim stihovima i predmemoriranim rezultatima pretrage.",
+      "cachedData": "Predmemorirani podaci",
+      "lyrics": "Preuzeti stihovi",
+      "searchResults": "Rezultati pretrage",
+      "explanation": "Ovo su privremeni podaci koji omogućuju brže učitavanje i pristup već otvorenom sadržaju bez internetske veze.",
+      "librarySafe": "Tvoja biblioteka, omiljene pjesme i spremljeni stihovi ostat će sačuvani.",
+      "sizeEstimate": "Prikazane veličine procjene su predmemoriranog sadržaja.",
+      "confirmationTitle": "Očistiti predmemoriju?",
+      "confirmation": "Ukloniti preuzete stihove i predmemorirane rezultate pretrage ($size)?",
+      "clear": "Očisti predmemoriju",
       "cleared": "Predmemorija je očišćena.",
-      "error": "Predmemoriju nije moguće očistiti. Pokušaj ponovno."
+      "error": "Predmemoriju nije moguće očistiti. Pokušaj ponovno.",
+      "loadError": "Nije moguće učitati veličinu predmemorije."
     },
     "about": {
       "title": "O aplikaciji",

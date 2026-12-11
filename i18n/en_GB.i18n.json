@@ -137,7 +137,7 @@
     "title": "Settings",
     "subtitle": "Customize the app and manage your data.",
     "customization": "Customization",
-    "data": "Data",
+    "data": "Data and storage",
     "information": "Information",
     "appearance": "Appearance",
     "theme": {
@@ -167,12 +167,20 @@
       "name": "English (UK)"
     },
     "cache": {
-      "title": "Clear cache",
-      "description": "Remove downloaded lyrics and cached search results.",
-      "confirmation": "Cached lyrics and search results will be removed. Your favourite songs, saved lines, recently viewed songs, search history and preferences will be kept. You will need an internet connection to retrieve uncached content again.",
-      "clear": "Clear",
+      "title": "Cache",
+      "description": "Manage downloaded lyrics and cached search results.",
+      "cachedData": "Cached data",
+      "lyrics": "Downloaded lyrics",
+      "searchResults": "Search results",
+      "explanation": "This is temporary data that helps Aftertone load faster and work offline for content you have already opened.",
+      "librarySafe": "Your library, favourites and saved lyrics are not affected.",
+      "sizeEstimate": "Sizes are estimates of cached content.",
+      "confirmationTitle": "Clear cache?",
+      "confirmation": "Remove downloaded lyrics and cached search results ($size)?",
+      "clear": "Clear cache",
       "cleared": "Cache cleared.",
-      "error": "Could not clear the cache. Try again."
+      "error": "Could not clear the cache. Try again.",
+      "loadError": "Could not load cache usage."
     },
     "about": {
       "title": "About",

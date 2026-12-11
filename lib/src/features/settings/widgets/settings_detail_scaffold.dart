@@ -4,13 +4,20 @@ import 'package:material_ui/material_ui.dart';
 
 /// Consistent padding and navigation chrome for Settings destination pages.
 class SettingsDetailScaffold extends StatelessWidget {
-  const new({super.key, required this.title, required this.children});
+  const new({
+    super.key,
+    required this.title,
+    required this.children,
+    this.bottomNavigationBar,
+  });
 
   final String title;
   final List<Widget> children;
+  final Widget? bottomNavigationBar;
 
   @override
   Widget build(BuildContext context) => Scaffold(
+    bottomNavigationBar: bottomNavigationBar,
     body: AppScrollView(
       appBar: SliverAppBar(
         primary: false,

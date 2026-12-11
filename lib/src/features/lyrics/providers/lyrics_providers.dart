@@ -35,6 +35,12 @@ final lyricsCacheRepositoryProvider = FutureProvider<LyricsCacheRepository>((
   return LocalLyricsCacheRepository(database);
 });
 
+final StreamProvider<CacheUsage> cacheUsageProvider =
+    StreamProvider.autoDispose<CacheUsage>((ref) async* {
+      final repository = await ref.watch(lyricsCacheRepositoryProvider.future);
+      yield* repository.watchUsage();
+    });
+
 final lyricsRepositoryProvider = FutureProvider<LyricsRepository>((ref) async {
   final service = ref.watch(lyricsServiceProvider);
   final cache = await ref.watch(lyricsCacheRepositoryProvider.future);

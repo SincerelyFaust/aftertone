@@ -219,8 +219,8 @@ class Translations$settings$en_GB {
 	/// en-GB: 'Customization'
 	String get customization => 'Customization';
 
-	/// en-GB: 'Data'
-	String get data => 'Data';
+	/// en-GB: 'Data and storage'
+	String get data => 'Data and storage';
 
 	/// en-GB: 'Information'
 	String get information => 'Information';
@@ -573,23 +573,47 @@ class Translations$settings$cache$en_GB {
 
 	// Translations
 
+	/// en-GB: 'Cache'
+	String get title => 'Cache';
+
+	/// en-GB: 'Manage downloaded lyrics and cached search results.'
+	String get description => 'Manage downloaded lyrics and cached search results.';
+
+	/// en-GB: 'Cached data'
+	String get cachedData => 'Cached data';
+
+	/// en-GB: 'Downloaded lyrics'
+	String get lyrics => 'Downloaded lyrics';
+
+	/// en-GB: 'Search results'
+	String get searchResults => 'Search results';
+
+	/// en-GB: 'This is temporary data that helps Aftertone load faster and work offline for content you have already opened.'
+	String get explanation => 'This is temporary data that helps Aftertone load faster and work offline for content you have already opened.';
+
+	/// en-GB: 'Your library, favourites and saved lyrics are not affected.'
+	String get librarySafe => 'Your library, favourites and saved lyrics are not affected.';
+
+	/// en-GB: 'Sizes are estimates of cached content.'
+	String get sizeEstimate => 'Sizes are estimates of cached content.';
+
+	/// en-GB: 'Clear cache?'
+	String get confirmationTitle => 'Clear cache?';
+
+	/// en-GB: 'Remove downloaded lyrics and cached search results ($size)?'
+	String confirmation({required Object size}) => 'Remove downloaded lyrics and cached search results (${size})?';
+
 	/// en-GB: 'Clear cache'
-	String get title => 'Clear cache';
-
-	/// en-GB: 'Remove downloaded lyrics and cached search results.'
-	String get description => 'Remove downloaded lyrics and cached search results.';
-
-	/// en-GB: 'Cached lyrics and search results will be removed. Your favourite songs, saved lines, recently viewed songs, search history and preferences will be kept. You will need an internet connection to retrieve uncached content again.'
-	String get confirmation => 'Cached lyrics and search results will be removed. Your favourite songs, saved lines, recently viewed songs, search history and preferences will be kept. You will need an internet connection to retrieve uncached content again.';
-
-	/// en-GB: 'Clear'
-	String get clear => 'Clear';
+	String get clear => 'Clear cache';
 
 	/// en-GB: 'Cache cleared.'
 	String get cleared => 'Cache cleared.';
 
 	/// en-GB: 'Could not clear the cache. Try again.'
 	String get error => 'Could not clear the cache. Try again.';
+
+	/// en-GB: 'Could not load cache usage.'
+	String get loadError => 'Could not load cache usage.';
 }
 
 // Path: settings.about
@@ -906,7 +930,7 @@ extension on Translations {
 			'settings.title' => 'Settings',
 			'settings.subtitle' => 'Customize the app and manage your data.',
 			'settings.customization' => 'Customization',
-			'settings.data' => 'Data',
+			'settings.data' => 'Data and storage',
 			'settings.information' => 'Information',
 			'settings.appearance' => 'Appearance',
 			'settings.theme.title' => 'App theme',
@@ -925,12 +949,20 @@ extension on Translations {
 			'settings.language.select' => 'Select language',
 			'settings.language.saveError' => 'Could not save the app language.',
 			'settings.language.name' => 'English (UK)',
-			'settings.cache.title' => 'Clear cache',
-			'settings.cache.description' => 'Remove downloaded lyrics and cached search results.',
-			'settings.cache.confirmation' => 'Cached lyrics and search results will be removed. Your favourite songs, saved lines, recently viewed songs, search history and preferences will be kept. You will need an internet connection to retrieve uncached content again.',
-			'settings.cache.clear' => 'Clear',
+			'settings.cache.title' => 'Cache',
+			'settings.cache.description' => 'Manage downloaded lyrics and cached search results.',
+			'settings.cache.cachedData' => 'Cached data',
+			'settings.cache.lyrics' => 'Downloaded lyrics',
+			'settings.cache.searchResults' => 'Search results',
+			'settings.cache.explanation' => 'This is temporary data that helps Aftertone load faster and work offline for content you have already opened.',
+			'settings.cache.librarySafe' => 'Your library, favourites and saved lyrics are not affected.',
+			'settings.cache.sizeEstimate' => 'Sizes are estimates of cached content.',
+			'settings.cache.confirmationTitle' => 'Clear cache?',
+			'settings.cache.confirmation' => ({required Object size}) => 'Remove downloaded lyrics and cached search results (${size})?',
+			'settings.cache.clear' => 'Clear cache',
 			'settings.cache.cleared' => 'Cache cleared.',
 			'settings.cache.error' => 'Could not clear the cache. Try again.',
+			'settings.cache.loadError' => 'Could not load cache usage.',
 			'settings.about.title' => 'About',
 			'settings.about.subtitle' => 'Version, information and licenses',
 			'settings.about.description' => 'Discover lyrics, save favourite songs and create cards to share.',
