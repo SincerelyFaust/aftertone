@@ -8,8 +8,12 @@ import 'package:aftertone/src/features/settings/settings_screen.dart';
 import 'package:aftertone/src/features/share_studio/share_studio_screen.dart';
 import 'package:aftertone/src/navigation/main_navigation_shell.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+final appNavigatorKey = GlobalKey<NavigatorState>();
 
 final appRouter = GoRouter(
+  navigatorKey: appNavigatorKey,
   routes: [
     StatefulShellRoute.indexedStack(
       builder: (_, _, navigationShell) =>

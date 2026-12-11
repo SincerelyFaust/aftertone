@@ -181,5 +181,21 @@
         "subtitle": "View licenses for the libraries used"
       }
     }
+  },
+  "updates": {
+    "check": "Check for updates",
+    "checkDescription": "Look for a newer version of Aftertone.",
+    "checking": "Checking for updates...",
+    "available": "Update available",
+    "upToDate": "You are using the latest version of Aftertone.",
+    "checkError": "Could not check for updates. Check your connection and try again.",
+    "whatsNew": "What's new",
+    "viewRelease": "View release",
+    "notNow": "Not now",
+    "skipVersion": "Skip this version",
+    "download": "Download update",
+    "openError": "Could not open the release link. Try again.",
+    "androidInstructions": "Download the APK and install it over the existing app to keep your library.",
+    "iosInstructions": "Download the unsigned IPA and import it into SideStore without uninstalling Aftertone."
   }
 }

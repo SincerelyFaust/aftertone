@@ -45,6 +45,7 @@ class TranslationsHrHr with BaseTranslations<AppLocale, Translations> implements
 	@override late final _Translations$lyrics$hr_HR lyrics = _Translations$lyrics$hr_HR._(_root);
 	@override late final _Translations$shareStudio$hr_HR shareStudio = _Translations$shareStudio$hr_HR._(_root);
 	@override late final _Translations$settings$hr_HR settings = _Translations$settings$hr_HR._(_root);
+	@override late final _Translations$updates$hr_HR updates = _Translations$updates$hr_HR._(_root);
 }
 
 // Path: common
@@ -156,6 +157,29 @@ class _Translations$settings$hr_HR implements Translations$settings$en_GB {
 	@override late final _Translations$settings$theme$hr_HR theme = _Translations$settings$theme$hr_HR._(_root);
 	@override late final _Translations$settings$language$hr_HR language = _Translations$settings$language$hr_HR._(_root);
 	@override late final _Translations$settings$about$hr_HR about = _Translations$settings$about$hr_HR._(_root);
+}
+
+// Path: updates
+class _Translations$updates$hr_HR implements Translations$updates$en_GB {
+	_Translations$updates$hr_HR._(this._root);
+
+	final TranslationsHrHr _root; // ignore: unused_field
+
+	// Translations
+	@override String get check => 'Provjeri ažuriranja';
+	@override String get checkDescription => 'Provjeri je li dostupna novija verzija Aftertonea.';
+	@override String get checking => 'Provjera ažuriranja...';
+	@override String get available => 'Dostupno je ažuriranje';
+	@override String get upToDate => 'Koristiš najnoviju verziju Aftertonea.';
+	@override String get checkError => 'Provjera ažuriranja nije uspjela. Provjeri vezu i pokušaj ponovno.';
+	@override String get whatsNew => 'Što je novo';
+	@override String get viewRelease => 'Pogledaj izdanje';
+	@override String get notNow => 'Ne sada';
+	@override String get skipVersion => 'Preskoči ovu verziju';
+	@override String get download => 'Preuzmi ažuriranje';
+	@override String get openError => 'Poveznicu na izdanje nije moguće otvoriti. Pokušaj ponovno.';
+	@override String get androidInstructions => 'Preuzmi APK i instaliraj ga preko postojeće aplikacije kako bi zadržao svoju biblioteku.';
+	@override String get iosInstructions => 'Preuzmi nepotpisani IPA i uvezi ga u SideStore bez deinstaliranja Aftertonea.';
 }
 
 // Path: home.recent
@@ -600,6 +624,20 @@ extension on TranslationsHrHr {
 			'settings.about.legal' => 'Pravne informacije',
 			'settings.about.licenses.title' => 'Licence otvorenog koda',
 			'settings.about.licenses.subtitle' => 'Pregled licenci korištenih biblioteka',
+			'updates.check' => 'Provjeri ažuriranja',
+			'updates.checkDescription' => 'Provjeri je li dostupna novija verzija Aftertonea.',
+			'updates.checking' => 'Provjera ažuriranja...',
+			'updates.available' => 'Dostupno je ažuriranje',
+			'updates.upToDate' => 'Koristiš najnoviju verziju Aftertonea.',
+			'updates.checkError' => 'Provjera ažuriranja nije uspjela. Provjeri vezu i pokušaj ponovno.',
+			'updates.whatsNew' => 'Što je novo',
+			'updates.viewRelease' => 'Pogledaj izdanje',
+			'updates.notNow' => 'Ne sada',
+			'updates.skipVersion' => 'Preskoči ovu verziju',
+			'updates.download' => 'Preuzmi ažuriranje',
+			'updates.openError' => 'Poveznicu na izdanje nije moguće otvoriti. Pokušaj ponovno.',
+			'updates.androidInstructions' => 'Preuzmi APK i instaliraj ga preko postojeće aplikacije kako bi zadržao svoju biblioteku.',
+			'updates.iosInstructions' => 'Preuzmi nepotpisani IPA i uvezi ga u SideStore bez deinstaliranja Aftertonea.',
 			_ => null,
 		};
 	}

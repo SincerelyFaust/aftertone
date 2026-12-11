@@ -28,7 +28,7 @@ fvm dart format lib
 fvm flutter analyze
 ```
 
-Run the relevant checks and manually verify affected flows on a device or emulator. For UI changes, check light and dark themes and both supported languages where relevant.
+Use static analysis and manual verification on a device or emulator rather than adding automated tests. For UI changes, check light and dark themes and both supported languages where relevant.
 
 ## Code organisation
 
