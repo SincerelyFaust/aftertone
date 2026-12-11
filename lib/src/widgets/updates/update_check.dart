@@ -5,6 +5,7 @@ import 'package:aftertone/src/core/providers/package_info_provider.dart';
 import 'package:aftertone/src/core/updates/models/app_release.dart';
 import 'package:aftertone/src/core/updates/providers/update_providers.dart';
 import 'package:aftertone/src/core/updates/services/update_service.dart';
+import 'package:aftertone/src/widgets/app_logomark.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -58,9 +59,12 @@ Future<void> checkForUpdates(
         return;
       }
     }
-    final action = await showDialog<_UpdateAction>(
+    final action = await showModalBottomSheet<_UpdateAction>(
       context: context,
-      builder: (context) => _UpdateDialog(release: update),
+      useRootNavigator: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (context) => _UpdateSheet(release: update),
     );
     if (!context.mounted) return;
     switch (action) {
@@ -72,14 +76,13 @@ Future<void> checkForUpdates(
         }
       case _UpdateAction.download:
         await _openLink(context, update.downloadUri);
-      case _UpdateAction.later:
       case null:
         break;
     }
   });
 }
 
-enum _UpdateAction { later, skip, download }
+enum _UpdateAction { skip, download }
 
 Future<void> _openLink(BuildContext context, Uri uri) async {
   try {
@@ -108,7 +111,7 @@ String _notesPreview(String notes) {
   return excerpt.trim().replaceAll(RegExp('^[-*] ', multiLine: true), '• ');
 }
 
-class _UpdateDialog extends StatelessWidget {
+class _UpdateSheet extends StatelessWidget {
   const new({required this.release});
 
   final AppRelease release;
@@ -117,54 +120,118 @@ class _UpdateDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.t;
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final notes = _notesPreview(release.notes);
-    return AlertDialog(
-      icon: const Icon(Icons.system_update_alt_rounded),
-      title: Text(t.updates.available),
-      scrollable: true,
-      content: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            'Aftertone ${release.version}',
-            style: theme.textTheme.titleMedium,
+
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  const AppLogomark(size: 48),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          t.updates.available,
+                          style: theme.textTheme.headlineSmall,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Aftertone ${release.version}',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  if (notes.isNotEmpty)
+                    Expanded(
+                      child: Text(
+                        t.updates.whatsNew,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    )
+                  else
+                    const Spacer(),
+                  const SizedBox(width: 8),
+                  TextButton.icon(
+                    onPressed: () => _openLink(context, release.releaseUri),
+                    icon: const Icon(Icons.arrow_outward_rounded, size: 16),
+                    iconAlignment: IconAlignment.end,
+                    label: Text(t.updates.viewRelease),
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                  ),
+                ],
+              ),
+              if (notes.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      for (final (index, line)
+                          in notes.split('\n').indexed) ...[
+                        if (index > 0) const TextSpan(text: '\n'),
+                        if (line.startsWith('• ')) ...[
+                          TextSpan(
+                            text: '•',
+                            style: TextStyle(color: scheme.primary),
+                          ),
+                          TextSpan(text: line.substring(1)),
+                        ] else
+                          TextSpan(text: line),
+                      ],
+                    ],
+                  ),
+                  style: theme.textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 8),
+              ],
+              const SizedBox(height: 16),
+              const Divider(),
+              const SizedBox(height: 16),
+              Text(
+                defaultTargetPlatform == TargetPlatform.iOS
+                    ? t.updates.iosInstructions
+                    : t.updates.androidInstructions,
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: () => Navigator.pop(context, _UpdateAction.download),
+                icon: const Icon(Icons.download_rounded),
+                label: Text(t.updates.download),
+              ),
+              const SizedBox(height: 4),
+              Center(
+                child: TextButton(
+                  onPressed: () => Navigator.pop(context, _UpdateAction.skip),
+                  style: TextButton.styleFrom(
+                    foregroundColor: scheme.onSurfaceVariant,
+                  ),
+                  child: Text(t.updates.skipVersion),
+                ),
+              ),
+            ],
           ),
-          if (notes.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            Text(t.updates.whatsNew, style: theme.textTheme.titleSmall),
-            const SizedBox(height: 8),
-            Text(notes),
-          ],
-          TextButton(
-            onPressed: () => _openLink(context, release.releaseUri),
-            child: Text(t.updates.viewRelease),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            defaultTargetPlatform == TargetPlatform.iOS
-                ? t.updates.iosInstructions
-                : t.updates.androidInstructions,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
+        ),
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context, _UpdateAction.later),
-          child: Text(t.updates.notNow),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(context, _UpdateAction.skip),
-          child: Text(t.updates.skipVersion),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.pop(context, _UpdateAction.download),
-          child: Text(t.updates.download),
-        ),
-      ],
     );
   }
 }
