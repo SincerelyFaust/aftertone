@@ -181,5 +181,21 @@
         "subtitle": "Pregled licenci korištenih biblioteka"
       }
     }
+  },
+  "updates": {
+    "check": "Provjeri ažuriranja",
+    "checkDescription": "Provjeri je li dostupna novija verzija Aftertonea.",
+    "checking": "Provjera ažuriranja...",
+    "available": "Dostupno je ažuriranje",
+    "upToDate": "Koristiš najnoviju verziju Aftertonea.",
+    "checkError": "Provjera ažuriranja nije uspjela. Provjeri vezu i pokušaj ponovno.",
+    "whatsNew": "Što je novo",
+    "viewRelease": "Pogledaj izdanje",
+    "notNow": "Ne sada",
+    "skipVersion": "Preskoči ovu verziju",
+    "download": "Preuzmi ažuriranje",
+    "openError": "Poveznicu na izdanje nije moguće otvoriti. Pokušaj ponovno.",
+    "androidInstructions": "Preuzmi APK i instaliraj ga preko postojeće aplikacije kako bi zadržao svoju biblioteku.",
+    "iosInstructions": "Preuzmi nepotpisani IPA i uvezi ga u SideStore bez deinstaliranja Aftertonea."
   }
 }

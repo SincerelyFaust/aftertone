@@ -48,6 +48,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$lyrics$en_GB lyrics = Translations$lyrics$en_GB._(_root);
 	late final Translations$shareStudio$en_GB shareStudio = Translations$shareStudio$en_GB._(_root);
 	late final Translations$settings$en_GB settings = Translations$settings$en_GB._(_root);
+	late final Translations$updates$en_GB updates = Translations$updates$en_GB._(_root);
 }
 
 // Path: common
@@ -230,6 +231,57 @@ class Translations$settings$en_GB {
 	late final Translations$settings$theme$en_GB theme = Translations$settings$theme$en_GB._(_root);
 	late final Translations$settings$language$en_GB language = Translations$settings$language$en_GB._(_root);
 	late final Translations$settings$about$en_GB about = Translations$settings$about$en_GB._(_root);
+}
+
+// Path: updates
+class Translations$updates$en_GB {
+	Translations$updates$en_GB._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en-GB: 'Check for updates'
+	String get check => 'Check for updates';
+
+	/// en-GB: 'Look for a newer version of Aftertone.'
+	String get checkDescription => 'Look for a newer version of Aftertone.';
+
+	/// en-GB: 'Checking for updates...'
+	String get checking => 'Checking for updates...';
+
+	/// en-GB: 'Update available'
+	String get available => 'Update available';
+
+	/// en-GB: 'You are using the latest version of Aftertone.'
+	String get upToDate => 'You are using the latest version of Aftertone.';
+
+	/// en-GB: 'Could not check for updates. Check your connection and try again.'
+	String get checkError => 'Could not check for updates. Check your connection and try again.';
+
+	/// en-GB: 'What's new'
+	String get whatsNew => 'What\'s new';
+
+	/// en-GB: 'View release'
+	String get viewRelease => 'View release';
+
+	/// en-GB: 'Not now'
+	String get notNow => 'Not now';
+
+	/// en-GB: 'Skip this version'
+	String get skipVersion => 'Skip this version';
+
+	/// en-GB: 'Download update'
+	String get download => 'Download update';
+
+	/// en-GB: 'Could not open the release link. Try again.'
+	String get openError => 'Could not open the release link. Try again.';
+
+	/// en-GB: 'Download the APK and install it over the existing app to keep your library.'
+	String get androidInstructions => 'Download the APK and install it over the existing app to keep your library.';
+
+	/// en-GB: 'Download the unsigned IPA and import it into SideStore without uninstalling Aftertone.'
+	String get iosInstructions => 'Download the unsigned IPA and import it into SideStore without uninstalling Aftertone.';
 }
 
 // Path: home.recent
@@ -856,6 +908,20 @@ extension on Translations {
 			'settings.about.legal' => 'Legal information',
 			'settings.about.licenses.title' => 'Open source licenses',
 			'settings.about.licenses.subtitle' => 'View licenses for the libraries used',
+			'updates.check' => 'Check for updates',
+			'updates.checkDescription' => 'Look for a newer version of Aftertone.',
+			'updates.checking' => 'Checking for updates...',
+			'updates.available' => 'Update available',
+			'updates.upToDate' => 'You are using the latest version of Aftertone.',
+			'updates.checkError' => 'Could not check for updates. Check your connection and try again.',
+			'updates.whatsNew' => 'What\'s new',
+			'updates.viewRelease' => 'View release',
+			'updates.notNow' => 'Not now',
+			'updates.skipVersion' => 'Skip this version',
+			'updates.download' => 'Download update',
+			'updates.openError' => 'Could not open the release link. Try again.',
+			'updates.androidInstructions' => 'Download the APK and install it over the existing app to keep your library.',
+			'updates.iosInstructions' => 'Download the unsigned IPA and import it into SideStore without uninstalling Aftertone.',
 			_ => null,
 		};
 	}

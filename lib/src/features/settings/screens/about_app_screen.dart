@@ -1,9 +1,13 @@
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/core/providers/package_info_provider.dart';
+import 'package:aftertone/src/core/updates/providers/update_providers.dart';
+import 'package:aftertone/src/core/updates/services/update_service.dart';
 import 'package:aftertone/src/features/settings/widgets/settings_detail_scaffold.dart';
+import 'package:aftertone/src/widgets/app_activity_indicator.dart';
 import 'package:aftertone/src/widgets/app_logomark.dart';
 import 'package:aftertone/src/widgets/app_logotype.dart';
 import 'package:aftertone/src/widgets/app_section_heading.dart';
+import 'package:aftertone/src/widgets/updates/update_check.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,6 +21,7 @@ class AboutAppScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final package = ref.watch(packageInfoProvider);
+    final checking = ref.watch(updateCheckControllerProvider);
     return SettingsDetailScaffold(
       title: t.settings.about.title,
       children: [
@@ -69,6 +74,30 @@ class AboutAppScreen extends ConsumerWidget {
               label: t.settings.about.platforms,
               value: t.settings.about.platformNames,
             ),
+            if (UpdateService.isSupported) ...[
+              const SizedBox(height: 10),
+              Card(
+                color: scheme.surfaceContainerLow,
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  leading: Icon(
+                    Icons.system_update_alt_rounded,
+                    color: scheme.primary,
+                  ),
+                  title: Text(t.updates.check),
+                  subtitle: Text(
+                    checking ? t.updates.checking : t.updates.checkDescription,
+                  ),
+                  trailing: checking
+                      ? const AppActivityIndicator(size: 24)
+                      : const Icon(Icons.arrow_forward_rounded),
+                  onTap: checking ? null : () => checkForUpdates(context, ref),
+                ),
+              ),
+            ],
             const SizedBox(height: 28),
             AppSectionHeading(t.settings.about.legal),
             const SizedBox(height: 12),
