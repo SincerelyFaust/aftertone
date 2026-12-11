@@ -75,26 +75,16 @@ class AboutAppScreen extends ConsumerWidget {
               value: t.settings.about.platformNames,
             ),
             if (UpdateService.isSupported) ...[
-              const SizedBox(height: 10),
-              Card(
-                color: scheme.surfaceContainerLow,
-                child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  leading: Icon(
-                    Icons.system_update_alt_rounded,
-                    color: scheme.primary,
-                  ),
-                  title: Text(t.updates.check),
-                  subtitle: Text(
-                    checking ? t.updates.checking : t.updates.checkDescription,
-                  ),
-                  trailing: checking
-                      ? const AppActivityIndicator(size: 24)
-                      : const Icon(Icons.arrow_forward_rounded),
-                  onTap: checking ? null : () => checkForUpdates(context, ref),
+              const SizedBox(height: 8),
+              Center(
+                child: TextButton.icon(
+                  onPressed: checking
+                      ? null
+                      : () => checkForUpdates(context, ref),
+                  icon: checking
+                      ? const AppActivityIndicator(size: 18)
+                      : const Icon(Icons.system_update_alt_rounded, size: 18),
+                  label: Text(checking ? t.updates.checking : t.updates.check),
                 ),
               ),
             ],
