@@ -108,7 +108,7 @@ class SettingsScreen extends StatelessWidget {
                         minLeadingWidth: 24,
                         horizontalTitleGap: 12,
                         leading: Icon(
-                          Icons.import_export_rounded,
+                          Icons.archive_outlined,
                           color: scheme.primary,
                         ),
                         title: Text(

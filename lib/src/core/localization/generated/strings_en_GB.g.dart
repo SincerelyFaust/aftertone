@@ -625,11 +625,11 @@ class Translations$settings$backup$en_GB {
 
 	// Translations
 
-	/// en-GB: 'Import / export'
-	String get title => 'Import / export';
+	/// en-GB: 'Backup & restore'
+	String get title => 'Backup & restore';
 
-	/// en-GB: 'Back up or restore your library, history and preferences.'
-	String get description => 'Back up or restore your library, history and preferences.';
+	/// en-GB: 'Keep your data safe or transfer it to another device.'
+	String get description => 'Keep your data safe or transfer it to another device.';
 
 	/// en-GB: 'Create a backup'
 	String get createBackup => 'Create a backup';
@@ -637,11 +637,11 @@ class Translations$settings$backup$en_GB {
 	/// en-GB: 'Restore a backup'
 	String get restoreBackup => 'Restore a backup';
 
-	/// en-GB: 'Import data'
-	String get importTitle => 'Import data';
+	/// en-GB: 'Restore'
+	String get importTitle => 'Restore';
 
-	/// en-GB: 'Export data'
-	String get exportTitle => 'Export data';
+	/// en-GB: 'Backup'
+	String get exportTitle => 'Backup';
 
 	/// en-GB: 'Restore your library, history and preferences from an Aftertone backup file.'
 	String get importIntro => 'Restore your library, history and preferences from an Aftertone backup file.';
@@ -685,8 +685,8 @@ class Translations$settings$backup$en_GB {
 	/// en-GB: 'Export backup'
 	String get exportAction => 'Export backup';
 
-	/// en-GB: 'Import backup'
-	String get importAction => 'Import backup';
+	/// en-GB: 'Restore backup'
+	String get importAction => 'Restore backup';
 
 	/// en-GB: 'Choose backup file'
 	String get chooseFile => 'Choose backup file';
@@ -697,8 +697,17 @@ class Translations$settings$backup$en_GB {
 	/// en-GB: 'Backup file'
 	String get backupFile => 'Backup file';
 
-	/// en-GB: 'Exported $date'
-	String exportedOn({required Object date}) => 'Exported ${date}';
+	/// en-GB: 'Selected backup'
+	String get selectedBackup => 'Selected backup';
+
+	/// en-GB: 'JSON backup'
+	String get jsonBackup => 'JSON backup';
+
+	/// en-GB: 'Exported'
+	String get exportedAtLabel => 'Exported';
+
+	/// en-GB: 'App version'
+	String get appVersionLabel => 'App version';
 
 	/// en-GB: 'Restore method'
 	String get modeTitle => 'Restore method';
@@ -714,6 +723,9 @@ class Translations$settings$backup$en_GB {
 
 	/// en-GB: 'Replace existing entries in the selected categories with the backup contents.'
 	String get replaceDescription => 'Replace existing entries in the selected categories with the backup contents.';
+
+	/// en-GB: 'Replacing data removes existing entries that are not in the backup for the selected categories.'
+	String get replaceWarning => 'Replacing data removes existing entries that are not in the backup for the selected categories.';
 
 	/// en-GB: 'Recently viewed songs and search history each keep up to 20 entries. Merge gives priority to existing entries.'
 	String get historyLimit => 'Recently viewed songs and search history each keep up to 20 entries. Merge gives priority to existing entries.';
@@ -1102,12 +1114,12 @@ extension on Translations {
 			'settings.cache.cleared' => 'Cache cleared.',
 			'settings.cache.error' => 'Could not clear the cache. Try again.',
 			'settings.cache.loadError' => 'Could not load cache usage.',
-			'settings.backup.title' => 'Import / export',
-			'settings.backup.description' => 'Back up or restore your library, history and preferences.',
+			'settings.backup.title' => 'Backup & restore',
+			'settings.backup.description' => 'Keep your data safe or transfer it to another device.',
 			'settings.backup.createBackup' => 'Create a backup',
 			'settings.backup.restoreBackup' => 'Restore a backup',
-			'settings.backup.importTitle' => 'Import data',
-			'settings.backup.exportTitle' => 'Export data',
+			'settings.backup.importTitle' => 'Restore',
+			'settings.backup.exportTitle' => 'Backup',
 			'settings.backup.importIntro' => 'Restore your library, history and preferences from an Aftertone backup file.',
 			'settings.backup.importNote' => 'Choose a JSON backup to preview its contents before importing. Nothing is changed until you confirm.',
 			'settings.backup.exportIntro' => 'Keep your data safe or move it to another device with a portable backup.',
@@ -1122,16 +1134,20 @@ extension on Translations {
 			'settings.backup.preferencesDescription' => 'Theme and language',
 			'settings.backup.entryCount' => ({required Object count}) => 'Entries: ${count}',
 			'settings.backup.exportAction' => 'Export backup',
-			'settings.backup.importAction' => 'Import backup',
+			'settings.backup.importAction' => 'Restore backup',
 			'settings.backup.chooseFile' => 'Choose backup file',
 			'settings.backup.changeFile' => 'Choose another file',
 			'settings.backup.backupFile' => 'Backup file',
-			'settings.backup.exportedOn' => ({required Object date}) => 'Exported ${date}',
+			'settings.backup.selectedBackup' => 'Selected backup',
+			'settings.backup.jsonBackup' => 'JSON backup',
+			'settings.backup.exportedAtLabel' => 'Exported',
+			'settings.backup.appVersionLabel' => 'App version',
 			'settings.backup.modeTitle' => 'Restore method',
 			'settings.backup.merge' => 'Merge',
 			'settings.backup.replace' => 'Replace',
 			'settings.backup.mergeDescription' => 'Keep existing entries and add missing ones without duplicates.',
 			'settings.backup.replaceDescription' => 'Replace existing entries in the selected categories with the backup contents.',
+			'settings.backup.replaceWarning' => 'Replacing data removes existing entries that are not in the backup for the selected categories.',
 			'settings.backup.historyLimit' => 'Recently viewed songs and search history each keep up to 20 entries. Merge gives priority to existing entries.',
 			'settings.backup.preferencesNote' => 'Selected app preferences overwrite the current theme and language in either restore mode.',
 			'settings.backup.unselectedSafe' => 'Categories you do not select will stay unchanged.',

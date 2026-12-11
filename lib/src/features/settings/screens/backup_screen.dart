@@ -11,7 +11,9 @@ import 'package:aftertone/src/features/settings/providers/language_provider.dart
 import 'package:aftertone/src/features/settings/providers/theme_mode_provider.dart';
 import 'package:aftertone/src/features/settings/services/backup_service.dart';
 import 'package:aftertone/src/features/settings/widgets/backup_action_bar.dart';
+import 'package:aftertone/src/features/settings/widgets/backup_file_card.dart';
 import 'package:aftertone/src/features/settings/widgets/backup_intro.dart';
+import 'package:aftertone/src/features/settings/widgets/backup_restore_method_selector.dart';
 import 'package:aftertone/src/features/settings/widgets/backup_section_list.dart';
 import 'package:aftertone/src/features/settings/widgets/replace_backup_sheet.dart';
 import 'package:aftertone/src/features/settings/widgets/settings_detail_scaffold.dart';
@@ -174,7 +176,6 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   List<Widget> _importContent(BuildContext context) {
     final t = context.t.settings.backup;
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
     final backup = _backup;
     return [
       if (backup == null) ...[
@@ -186,48 +187,12 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         const SizedBox(height: 12),
         Text(t.importNote, style: theme.textTheme.bodyMedium),
       ] else ...[
-        Card(
-          color: scheme.surfaceContainerLow,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.description_outlined, color: scheme.primary),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _fileName ?? t.backupFile,
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        t.exportedOn(
-                          date: DateFormat.yMMMd(context.currentLocaleName)
-                              .add_jm()
-                              .format(backup.exportedAt.toLocal()),
-                        ),
-                        style: theme.textTheme.bodySmall,
-                      ),
-                      Text(
-                        'Aftertone ${backup.appVersion}',
-                        style: theme.textTheme.bodySmall,
-                      ),
-                      const SizedBox(height: 8),
-                      TextButton.icon(
-                        onPressed: _busy ? null : _pick,
-                        icon: const Icon(Icons.folder_open_rounded, size: 18),
-                        label: Text(t.changeFile),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+        AppSectionHeading(t.selectedBackup),
+        const SizedBox(height: 12),
+        BackupFileCard(
+          backup: backup,
+          fileName: _fileName ?? t.backupFile,
+          onChangeFile: _busy ? null : _pick,
         ),
         const SizedBox(height: 24),
         AppSectionHeading(t.chooseImport),
@@ -245,35 +210,11 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           const SizedBox(height: 24),
           AppSectionHeading(t.modeTitle),
           const SizedBox(height: 12),
-          SegmentedButton<BackupImportMode>(
-            segments: [
-              ButtonSegment(
-                value: BackupImportMode.merge,
-                label: Text(t.merge),
-              ),
-              ButtonSegment(
-                value: BackupImportMode.replace,
-                label: Text(t.replace),
-              ),
-            ],
-            selected: {_mode},
-            onSelectionChanged: _busy
-                ? null
-                : (selection) => setState(() => _mode = selection.first),
+          BackupRestoreMethodSelector(
+            selected: _mode,
+            enabled: !_busy,
+            onChanged: (mode) => setState(() => _mode = mode),
           ),
-          const SizedBox(height: 12),
-          Text(
-            _mode == BackupImportMode.merge
-                ? t.mergeDescription
-                : t.replaceDescription,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: _mode == BackupImportMode.replace
-                  ? scheme.error
-                  : scheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(t.historyLimit, style: theme.textTheme.bodySmall),
         ],
         if (_importSelected.contains(BackupSection.preferences)) ...[
           const SizedBox(height: 12),
@@ -344,12 +285,12 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           SegmentedButton<_BackupOperation>(
             segments: [
               ButtonSegment(
-                value: _BackupOperation.importData,
-                label: Text(t.importTitle),
-              ),
-              ButtonSegment(
                 value: _BackupOperation.exportData,
                 label: Text(t.exportTitle),
+              ),
+              ButtonSegment(
+                value: _BackupOperation.importData,
+                label: Text(t.importTitle),
               ),
             ],
             selected: {_operation},
