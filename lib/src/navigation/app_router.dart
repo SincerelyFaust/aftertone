@@ -4,9 +4,8 @@ import 'package:aftertone/src/features/library/models/library_data.dart';
 import 'package:aftertone/src/features/lyrics/lyrics_screen.dart';
 import 'package:aftertone/src/features/search/search_screen.dart';
 import 'package:aftertone/src/features/settings/screens/about_app_screen.dart';
+import 'package:aftertone/src/features/settings/screens/backup_screen.dart';
 import 'package:aftertone/src/features/settings/screens/cache_screen.dart';
-import 'package:aftertone/src/features/settings/screens/export_screen.dart';
-import 'package:aftertone/src/features/settings/screens/import_screen.dart';
 import 'package:aftertone/src/features/settings/settings_screen.dart';
 import 'package:aftertone/src/features/share_studio/share_studio_screen.dart';
 import 'package:aftertone/src/navigation/main_navigation_shell.dart';
@@ -53,8 +52,7 @@ final appRouter = GoRouter(
       builder: (_, _) => const SettingsScreen(),
       routes: [
         GoRoute(path: 'cache', builder: (_, _) => const CacheScreen()),
-        GoRoute(path: 'import', builder: (_, _) => const ImportScreen()),
-        GoRoute(path: 'export', builder: (_, _) => const ExportScreen()),
+        GoRoute(path: 'backup', builder: (_, _) => const BackupScreen()),
         GoRoute(path: 'about', builder: (_, _) => const AboutAppScreen()),
       ],
     ),

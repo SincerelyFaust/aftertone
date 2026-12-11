@@ -401,12 +401,12 @@ class _Translations$settings$backup$hr_HR implements Translations$settings$backu
 	final TranslationsHrHr _root; // ignore: unused_field
 
 	// Translations
+	@override String get title => 'Uvoz i izvoz';
+	@override String get description => 'Izradi sigurnosnu kopiju ili vrati biblioteku, povijest i postavke.';
 	@override String get createBackup => 'Izradi sigurnosnu kopiju';
 	@override String get restoreBackup => 'Vrati sigurnosnu kopiju';
 	@override String get importTitle => 'Uvoz podataka';
-	@override String get importDescription => 'Vrati podatke iz sigurnosne kopije Aftertonea.';
 	@override String get exportTitle => 'Izvoz podataka';
-	@override String get exportDescription => 'Izradi prenosivu sigurnosnu kopiju podataka.';
 	@override String get importIntro => 'Vrati biblioteku, povijest i postavke iz sigurnosne kopije Aftertonea.';
 	@override String get importNote => 'Odaberi JSON sigurnosnu kopiju za pregled sadržaja prije uvoza. Ništa se neće promijeniti dok ne potvrdiš uvoz.';
 	@override String get exportIntro => 'Sačuvaj svoje podatke ili ih prenesi na drugi uređaj pomoću prenosive sigurnosne kopije.';
@@ -704,12 +704,12 @@ extension on TranslationsHrHr {
 			'settings.cache.cleared' => 'Predmemorija je očišćena.',
 			'settings.cache.error' => 'Predmemoriju nije moguće očistiti. Pokušaj ponovno.',
 			'settings.cache.loadError' => 'Nije moguće učitati veličinu predmemorije.',
+			'settings.backup.title' => 'Uvoz i izvoz',
+			'settings.backup.description' => 'Izradi sigurnosnu kopiju ili vrati biblioteku, povijest i postavke.',
 			'settings.backup.createBackup' => 'Izradi sigurnosnu kopiju',
 			'settings.backup.restoreBackup' => 'Vrati sigurnosnu kopiju',
 			'settings.backup.importTitle' => 'Uvoz podataka',
-			'settings.backup.importDescription' => 'Vrati podatke iz sigurnosne kopije Aftertonea.',
 			'settings.backup.exportTitle' => 'Izvoz podataka',
-			'settings.backup.exportDescription' => 'Izradi prenosivu sigurnosnu kopiju podataka.',
 			'settings.backup.importIntro' => 'Vrati biblioteku, povijest i postavke iz sigurnosne kopije Aftertonea.',
 			'settings.backup.importNote' => 'Odaberi JSON sigurnosnu kopiju za pregled sadržaja prije uvoza. Ništa se neće promijeniti dok ne potvrdiš uvoz.',
 			'settings.backup.exportIntro' => 'Sačuvaj svoje podatke ili ih prenesi na drugi uređaj pomoću prenosive sigurnosne kopije.',

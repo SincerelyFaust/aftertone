@@ -625,6 +625,12 @@ class Translations$settings$backup$en_GB {
 
 	// Translations
 
+	/// en-GB: 'Import / export'
+	String get title => 'Import / export';
+
+	/// en-GB: 'Back up or restore your library, history and preferences.'
+	String get description => 'Back up or restore your library, history and preferences.';
+
 	/// en-GB: 'Create a backup'
 	String get createBackup => 'Create a backup';
 
@@ -634,14 +640,8 @@ class Translations$settings$backup$en_GB {
 	/// en-GB: 'Import data'
 	String get importTitle => 'Import data';
 
-	/// en-GB: 'Restore data from an Aftertone backup.'
-	String get importDescription => 'Restore data from an Aftertone backup.';
-
 	/// en-GB: 'Export data'
 	String get exportTitle => 'Export data';
-
-	/// en-GB: 'Create a portable backup of your data.'
-	String get exportDescription => 'Create a portable backup of your data.';
 
 	/// en-GB: 'Restore your library, history and preferences from an Aftertone backup file.'
 	String get importIntro => 'Restore your library, history and preferences from an Aftertone backup file.';
@@ -1102,12 +1102,12 @@ extension on Translations {
 			'settings.cache.cleared' => 'Cache cleared.',
 			'settings.cache.error' => 'Could not clear the cache. Try again.',
 			'settings.cache.loadError' => 'Could not load cache usage.',
+			'settings.backup.title' => 'Import / export',
+			'settings.backup.description' => 'Back up or restore your library, history and preferences.',
 			'settings.backup.createBackup' => 'Create a backup',
 			'settings.backup.restoreBackup' => 'Restore a backup',
 			'settings.backup.importTitle' => 'Import data',
-			'settings.backup.importDescription' => 'Restore data from an Aftertone backup.',
 			'settings.backup.exportTitle' => 'Export data',
-			'settings.backup.exportDescription' => 'Create a portable backup of your data.',
 			'settings.backup.importIntro' => 'Restore your library, history and preferences from an Aftertone backup file.',
 			'settings.backup.importNote' => 'Choose a JSON backup to preview its contents before importing. Nothing is changed until you confirm.',
 			'settings.backup.exportIntro' => 'Keep your data safe or move it to another device with a portable backup.',

@@ -27,20 +27,19 @@ class LanguageSelector extends ConsumerWidget {
     final current = ref.watch(languageProvider);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    return Column(
-      children: [
-        for (final locale in AppLocale.values)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Semantics(
+    return Card(
+      color: scheme.surfaceContainerLow,
+      child: Column(
+        children: [
+          for (final (index, locale) in AppLocale.values.indexed) ...[
+            if (index > 0) const Divider(indent: 52, endIndent: 16),
+            Semantics(
               selected: current == locale,
               button: true,
               child: Material(
                 color: current == locale
                     ? scheme.primaryContainer
                     : scheme.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(16),
-                clipBehavior: Clip.antiAlias,
                 child: InkWell(
                   onTap: () => _choose(context, ref, locale),
                   child: Padding(
@@ -82,8 +81,9 @@ class LanguageSelector extends ConsumerWidget {
                 ),
               ),
             ),
-          ),
-      ],
+          ],
+        ],
+      ),
     );
   }
 }

@@ -183,12 +183,12 @@
       "loadError": "Could not load cache usage."
     },
     "backup": {
+      "title": "Import / export",
+      "description": "Back up or restore your library, history and preferences.",
       "createBackup": "Create a backup",
       "restoreBackup": "Restore a backup",
       "importTitle": "Import data",
-      "importDescription": "Restore data from an Aftertone backup.",
       "exportTitle": "Export data",
-      "exportDescription": "Create a portable backup of your data.",
       "importIntro": "Restore your library, history and preferences from an Aftertone backup file.",
       "importNote": "Choose a JSON backup to preview its contents before importing. Nothing is changed until you confirm.",
       "exportIntro": "Keep your data safe or move it to another device with a portable backup.",

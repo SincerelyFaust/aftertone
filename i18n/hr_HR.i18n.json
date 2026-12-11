@@ -183,12 +183,12 @@
       "loadError": "Nije moguće učitati veličinu predmemorije."
     },
     "backup": {
+      "title": "Uvoz i izvoz",
+      "description": "Izradi sigurnosnu kopiju ili vrati biblioteku, povijest i postavke.",
       "createBackup": "Izradi sigurnosnu kopiju",
       "restoreBackup": "Vrati sigurnosnu kopiju",
       "importTitle": "Uvoz podataka",
-      "importDescription": "Vrati podatke iz sigurnosne kopije Aftertonea.",
       "exportTitle": "Izvoz podataka",
-      "exportDescription": "Izradi prenosivu sigurnosnu kopiju podataka.",
       "importIntro": "Vrati biblioteku, povijest i postavke iz sigurnosne kopije Aftertonea.",
       "importNote": "Odaberi JSON sigurnosnu kopiju za pregled sadržaja prije uvoza. Ništa se neće promijeniti dok ne potvrdiš uvoz.",
       "exportIntro": "Sačuvaj svoje podatke ili ih prenesi na drugi uređaj pomoću prenosive sigurnosne kopije.",
