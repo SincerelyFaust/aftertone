@@ -13,6 +13,12 @@ abstract interface class LibraryRepository {
   Future<void> removeFavourite(int id);
   Future<void> saveLines(SavedLines lines);
   Future<void> removeLines(SavedLines lines);
+  Future<void> restore({
+    required bool replace,
+    List<SongMetadata>? favourites,
+    List<SavedLines>? lines,
+    List<SongMetadata>? recent,
+  });
 }
 
 class LocalLibraryRepository implements LibraryRepository {
@@ -218,4 +224,128 @@ class LocalLibraryRepository implements LibraryRepository {
         .go();
     await _removeUnusedSongs();
   });
+
+  /// Existing entries keep their order on merge; new entries follow in backup
+  /// order. Only explicitly supplied categories are replaced or merged.
+  @override
+  Future<void> restore({
+    required bool replace,
+    List<SongMetadata>? favourites,
+    List<SavedLines>? lines,
+    List<SongMetadata>? recent,
+  }) => db.transaction(() async {
+    final current = await getAll();
+    final restoredFavourites = favourites == null
+        ? null
+        : _restoreOrder(
+            replace ? <SongMetadata>[] : current.favourites,
+            favourites,
+            (song) => song.id,
+          );
+    final restoredRecent = recent == null
+        ? null
+        : _restoreOrder(
+            replace ? <SongMetadata>[] : current.recent,
+            recent,
+            (song) => song.id,
+          ).take(maxRecent).toList();
+    final restoredLines = lines == null
+        ? null
+        : _restoreOrder(
+            replace ? <SavedLines>[] : current.lines,
+            lines,
+            (line) => (line.song.id, line.text),
+          );
+
+    // Shared song metadata can be referenced by categories not being restored.
+    // Keep existing non-empty fields, using backup metadata to fill gaps.
+    final metadata = <int, SongMetadata>{};
+    for (final song in [
+      ...current.recent,
+      ...current.favourites,
+      ...current.lines.map((line) => line.song),
+      ...?recent,
+      ...?favourites,
+      ...?lines?.map((line) => line.song),
+    ]) {
+      final existing = metadata[song.id];
+      metadata[song.id] = existing == null
+          ? song
+          : existing.copyWith(
+              trackName: existing.trackName.isEmpty
+                  ? song.trackName
+                  : existing.trackName,
+              artistName: existing.artistName.isEmpty
+                  ? song.artistName
+                  : existing.artistName,
+              albumName: existing.albumName.isEmpty
+                  ? song.albumName
+                  : existing.albumName,
+            );
+    }
+    await db.batch((batch) {
+      batch.insertAllOnConflictUpdate(
+        db.songs,
+        metadata.values.map((song) => song.stored),
+      );
+    });
+
+    if (restoredFavourites != null) {
+      await db.delete(db.favouriteSongs).go();
+      await db.batch((batch) {
+        batch.insertAll(db.favouriteSongs, [
+          for (final (index, song) in restoredFavourites.indexed)
+            FavouriteSong(
+              songId: song.id,
+              position: restoredFavourites.length - index,
+            ),
+        ]);
+      });
+    }
+    if (restoredRecent != null) {
+      await db.delete(db.recentSongs).go();
+      await db.batch((batch) {
+        batch.insertAll(db.recentSongs, [
+          for (final (index, song) in restoredRecent.indexed)
+            RecentSong(
+              songId: song.id,
+              position: restoredRecent.length - index,
+            ),
+        ]);
+      });
+    }
+    if (restoredLines != null) {
+      final existing = {
+        for (final row in await _lines().get())
+          (row.songId, row.lyrics): row.id,
+      };
+      await db.delete(db.savedLyricExcerpts).go();
+      await db.batch((batch) {
+        batch.insertAll(db.savedLyricExcerpts, [
+          for (final (index, line) in restoredLines.indexed)
+            SavedLyricExcerptsCompanion.insert(
+              id: existing.containsKey((line.song.id, line.text))
+                  ? Value(existing[(line.song.id, line.text)]!)
+                  : const Value.absent(),
+              songId: line.song.id,
+              lyrics: line.text,
+              position: restoredLines.length - index,
+            ),
+        ]);
+      });
+    }
+    await _removeUnusedSongs();
+  });
+
+  List<T> _restoreOrder<T, K>(
+    List<T> existing,
+    List<T> incoming,
+    K Function(T) keyOf,
+  ) {
+    final entries = <K, T>{};
+    for (final entry in [...existing, ...incoming]) {
+      entries.putIfAbsent(keyOf(entry), () => entry);
+    }
+    return entries.values.toList();
+  }
 }

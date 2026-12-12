@@ -78,19 +78,48 @@ class SettingsScreen extends StatelessWidget {
                 const SizedBox(height: 14),
                 Card(
                   color: scheme.surfaceContainerLow,
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    leading: Icon(Icons.storage_rounded, color: scheme.primary),
-                    title: Text(
-                      t.settings.cache.title,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    subtitle: Text(t.settings.cache.description),
-                    trailing: const Icon(Icons.arrow_forward_rounded),
-                    onTap: () => context.push('/settings/cache'),
+                  child: Column(
+                    children: [
+                      ListTile(
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
+                        minLeadingWidth: 24,
+                        horizontalTitleGap: 12,
+                        leading: Icon(
+                          Icons.storage_rounded,
+                          color: scheme.primary,
+                        ),
+                        title: Text(
+                          t.settings.cache.title,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        subtitle: Text(t.settings.cache.description),
+                        trailing: const Icon(Icons.arrow_forward_rounded),
+                        onTap: () => context.push('/settings/cache'),
+                      ),
+                      const Divider(indent: 52, endIndent: 16),
+                      ListTile(
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
+                        minLeadingWidth: 24,
+                        horizontalTitleGap: 12,
+                        leading: Icon(
+                          Icons.archive_outlined,
+                          color: scheme.primary,
+                        ),
+                        title: Text(
+                          t.settings.backup.title,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        subtitle: Text(t.settings.backup.description),
+                        trailing: const Icon(Icons.arrow_forward_rounded),
+                        onTap: () => context.push('/settings/backup'),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -103,6 +132,8 @@ class SettingsScreen extends StatelessWidget {
                       horizontal: 16,
                       vertical: 8,
                     ),
+                    minLeadingWidth: 24,
+                    horizontalTitleGap: 12,
                     leading: Icon(
                       Icons.info_outline_rounded,
                       color: scheme.primary,

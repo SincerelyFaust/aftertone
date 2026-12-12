@@ -1,4 +1,5 @@
 import 'package:aftertone/src/core/clipboard/services/clipboard_service.dart';
+import 'package:aftertone/src/core/files/services/file_service.dart';
 import 'package:aftertone/src/core/gallery/services/gallery_service.dart';
 import 'package:aftertone/src/core/permissions/services/app_permission_service.dart';
 import 'package:aftertone/src/core/rendering/widget_image_renderer.dart';
@@ -48,3 +49,5 @@ final shareServiceProvider = Provider<ShareService>(
 final clipboardServiceProvider = Provider<ClipboardService>(
   (ref) => const ClipboardService(),
 );
+
+final fileServiceProvider = Provider<FileService>((ref) => const FileService());

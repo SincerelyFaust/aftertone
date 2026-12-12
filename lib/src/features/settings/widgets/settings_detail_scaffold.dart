@@ -9,11 +9,13 @@ class SettingsDetailScaffold extends StatelessWidget {
     required this.title,
     required this.children,
     this.bottomNavigationBar,
+    this.backEnabled = true,
   });
 
   final String title;
   final List<Widget> children;
   final Widget? bottomNavigationBar;
+  final bool backEnabled;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -21,7 +23,7 @@ class SettingsDetailScaffold extends StatelessWidget {
     body: AppScrollView(
       appBar: SliverAppBar(
         primary: false,
-        leading: const AppBackButton(fallbackPath: '/settings'),
+        leading: AppBackButton(fallbackPath: '/settings', enabled: backEnabled),
         titleSpacing: 8,
         title: Text(title),
       ),

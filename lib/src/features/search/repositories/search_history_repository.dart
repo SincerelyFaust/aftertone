@@ -9,6 +9,7 @@ abstract interface class SearchHistoryRepository {
   Future<void> record(String query);
   Future<void> remove(String query);
   Future<void> clear();
+  Future<void> restore(List<String> queries, {required bool replace});
 }
 
 class LocalSearchHistoryRepository implements SearchHistoryRepository {
@@ -69,4 +70,27 @@ class LocalSearchHistoryRepository implements SearchHistoryRepository {
   Future<void> clear() async {
     await db.delete(db.searchHistoryEntries).go();
   }
+
+  @override
+  Future<void> restore(List<String> queries, {required bool replace}) =>
+      db.transaction(() async {
+        final existing = replace ? <String>[] : await getAll();
+        final seen = <String>{};
+        final restored = [...existing, ...queries]
+            .map((query) => query.trim())
+            .where((query) => query.isNotEmpty && seen.add(query.toLowerCase()))
+            .take(SearchHistoryRepository.maxEntries)
+            .toList();
+        await db.delete(db.searchHistoryEntries).go();
+        await db.batch((batch) {
+          batch.insertAll(db.searchHistoryEntries, [
+            for (final (index, query) in restored.indexed)
+              SearchHistoryEntry(
+                normalizedQuery: query.toLowerCase(),
+                query: query,
+                position: restored.length - index,
+              ),
+          ]);
+        });
+      });
 }

@@ -40,6 +40,7 @@ Use static analysis and manual verification on a device or emulator rather than 
 - Use Drift for persistent library, history and cached remote content, and SharedPreferences for app preferences. Keep disposable cache tables independent of user-owned data. Keep table declarations in `core/storage/app_database.dart`, and let `build_runner` and `source_gen:combining_builder` generate `core/storage/generated/app_database.g.dart`. Commit the generated output; do not edit it by hand. Keep database schema changes versioned and migrate released data before accessing it.
 - Expose feature repository interfaces with `Local...Repository` implementations for Drift. Observe stored data with reactive queries (`watch()`) instead of manually maintaining copies of database state.
 - Use Freezed and JSON serialization for applicable models, with generated files in adjacent `generated/` directories.
+- Keep portable backups versioned and independent of the database schema. Validate the entire backup before modifying data, restore selected library and history categories in a transaction, and exclude disposable cache data and migration markers.
 - Follow existing Dart conventions, lint rules and `const new` constructor style.
 - Use Material `ColorScheme` roles for UI colours. Preserve original branding assets, reusable widgets and existing accessibility behaviour.
 - Avoid unnecessary dependencies, backend services, account requirements or compatibility code for unreleased versions.
