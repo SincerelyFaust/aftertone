@@ -75,39 +75,49 @@ appId: com.sincerelyfaust.aftertone
     direction: DOWN
     timeout: 20000
 - tapOn: '(?s)(^(Cache|Predmemorija).*|.*(Manage downloaded lyrics and cached search results|Upravljaj preuzetim stihovima i predmemoriranim rezultatima pretrage).*)'
+- waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: '^(Cached data|Predmemorirani podaci)$'
-    timeout: 10000
+    visible: '(?is).*(Clear cache|Očisti predmemoriju|Obriši predmemoriju).*'
+    timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: cache
 - tapOn: '^(Back|Natrag)$'
+- waitForAnimationToEnd
 - scrollUntilVisible:
     element:
-      text: '(?s)^(Backup & restore|Sigurnosna kopija i vraćanje).*'
+      text: '(?s).*(Backup & restore|Sigurnosna kopija i vraćanje).*'
     direction: DOWN
     timeout: 20000
-- tapOn: '(?s)^(Backup & restore|Sigurnosna kopija i vraćanje).*'
+- tapOn: '(?s).*(Backup & restore|Sigurnosna kopija i vraćanje).*'
+- waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: '^(Choose what to export|Odaberi podatke za izvoz)$'
-    timeout: 10000
+    visible: '(?is).*(Export backup|Izvezi sigurnosnu kopiju).*'
+    timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: backup-restore
 - tapOn: '^(Restore|Vraćanje)$'
-- tapOn: '^(Choose backup file|Odaberi sigurnosnu kopiju)$'
+- waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: '^(Selected backup|Odabrana sigurnosna kopija)$'
-    timeout: 10000
+    visible: '(?is).*(Choose backup file|Odaberi sigurnosnu kopiju).*'
+    timeout: 15000
+- tapOn: '(?is).*(Choose backup file|Odaberi sigurnosnu kopiju).*'
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: '(?is).*(Selected backup|Odabrana sigurnosna kopija).*'
+    timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: backup-file
 - tapOn: '^(Back|Natrag)$'
+- waitForAnimationToEnd
 - scrollUntilVisible:
     element:
       text: '(?s)^(About|O aplikaciji).*'
     direction: DOWN
     timeout: 20000
 - tapOn: '(?s)^(About|O aplikaciji).*'
+- waitForAnimationToEnd
 - extendedWaitUntil:
-    visible: '^(Check for updates|Provjeri ažuriranja)$'
-    timeout: 10000
+    visible: '(?is).*(Check for updates|Provjeri ažuriranja).*'
+    timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: about
