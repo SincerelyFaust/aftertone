@@ -104,6 +104,7 @@ class _MetadataRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
+          flex: 2,
           child: Text(
             label,
             style: theme.textTheme.bodyMedium?.copyWith(
@@ -112,7 +113,8 @@ class _MetadataRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        Flexible(
+        Expanded(
+          flex: 3,
           child: Text(
             value,
             textAlign: TextAlign.end,
