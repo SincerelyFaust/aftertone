@@ -95,9 +95,7 @@ Future<void> main() async {
         databaseReadyProvider.overrideWith(
           (ref) => ref.watch(databaseProvider),
         ),
-        lyricsServiceProvider.overrideWithValue(
-          ScreenshotLyricsService(data),
-        ),
+        lyricsServiceProvider.overrideWithValue(ScreenshotLyricsService(data)),
         updateServiceProvider.overrideWithValue(
           const ScreenshotUpdateService(),
         ),

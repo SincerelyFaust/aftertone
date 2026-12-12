@@ -69,7 +69,7 @@ final _firstLine = RegExp(r'^\s*No matter what\b', caseSensitive: false);
 final _secondLine = RegExp(r'^\s*We must face\b', caseSensitive: false);
 
 String _normalize(String value) =>
-    value.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
+    value.toLowerCase().replaceAll(RegExp('[^a-z0-9]'), '');
 
 List<String> _lyricLines(Song song) => song.lyrics
     .split('\n')
@@ -189,19 +189,19 @@ class ScreenshotData {
           'artist_name': artist,
         });
         final normalizedTitle = _normalize(title);
-        final matches = candidates
-            .where((song) {
-              final name = _normalize(song.trackName);
-              final sameTitle = name == normalizedTitle ||
-                  (track.id == _tracks[3].id &&
-                      name.startsWith(normalizedTitle));
-              return sameTitle &&
-                  _normalize(song.artistName).contains(_normalize(artist)) &&
-                  !song.instrumental &&
-                  (!featured || _featuredExcerpt(song) != null);
-            })
-            .toList()
-          ..sort((a, b) => _score(b, track).compareTo(_score(a, track)));
+        final matches =
+            candidates.where((song) {
+                final name = _normalize(song.trackName);
+                final sameTitle =
+                    name == normalizedTitle ||
+                    (track.id == _tracks[3].id &&
+                        name.startsWith(normalizedTitle));
+                return sameTitle &&
+                    _normalize(song.artistName).contains(_normalize(artist)) &&
+                    !song.instrumental &&
+                    (!featured || _featuredExcerpt(song) != null);
+              }).toList()
+              ..sort((a, b) => _score(b, track).compareTo(_score(a, track)));
         if (matches.isNotEmpty) {
           final match = matches.first;
           final resolved = match.copyWith(
@@ -219,7 +219,9 @@ class ScreenshotData {
         'Screenshot lookup failed for ${track.trackName}: ${error.type}',
       );
     }
-    debugPrint('No matching lyrics for ${track.trackName}; using metadata only.');
+    debugPrint(
+      'No matching lyrics for ${track.trackName}; using metadata only.',
+    );
     return metadataOnly ?? track;
   }
 
