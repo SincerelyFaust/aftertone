@@ -123,7 +123,7 @@ brew install mobile-dev-inc/tap/maestro
 maestro --help
 ```
 
-Boot a **dedicated** Android emulator in Android Studio and/or an iOS simulator in Xcode. Use the same device model, display settings and time zone for consistent screenshots across releases. The existing README screenshots use a 1284 × 2778 iPhone display; an iPhone 13 Pro Max simulator is a suitable choice if its runtime is installed. Physical devices are not supported.
+Boot a **dedicated** Android emulator in Android Studio and/or an iOS simulator in Xcode. Use the same device model, display settings and time zone for consistent screenshots across releases. The README screenshots use a 1206 × 2622 iPhone display; use a simulator with matching dimensions for consistent promotional assets. Physical devices are not supported.
 
 The script installs a debug-only build using the normal Aftertone application ID. It does not erase the existing app or uninstall it, but it does replace the installed binary on the selected virtual device. Use devices reserved for screenshots; if installation fails due to a conflicting signing certificate, use a fresh dedicated virtual device. Restore the ordinary development build with `fvm flutter run` when finished if needed.
 
@@ -155,7 +155,7 @@ Replace `<simulator-uuid>` with the booted simulator's actual UUID. If `adb` is 
 
 The capture entry point (`tool/screenshots/main.dart`) uses the production app, real Drift repositories and a curated selection of real songs retrieved from LRCLIB at startup. It seeds an isolated in-memory SQLite database and preferences store with history, favourite songs, saved excerpts and cache entries on each launch. An internet connection is required to retrieve the initial song data and lyrics; subsequent fixture requests are served from memory. The update service and example backup file are supplied locally. No demo data is bundled by the normal release entry point.
 
-The script captures the seven existing screenshot subjects plus recent searches, cache, backup and the selected-file restore preview. iOS status-bar overrides are applied automatically; Android status-bar demo mode is best-effort, depending on the emulator's system image. The script clears its status-bar overrides on exit. Each successful combination produces eleven full-resolution PNGs in the ignored directory:
+The script captures eleven screenshot subjects, covering the main app flows and data management screens. iOS status-bar overrides are applied automatically; Android status-bar demo mode is best-effort, depending on the emulator's system image. The script clears its status-bar overrides on exit. Each successful combination produces eleven full-resolution PNGs in the ignored directory:
 
 ```text
 build/screenshots/ios/dark/en_GB/
@@ -174,7 +174,7 @@ build/screenshots/ios/dark/en_GB/
 
 A complete capture does not overwrite existing documentation assets. If a flow fails, its Maestro diagnostics are retained in the output directory. UI changes can require updating selectors in `tool/screenshots/capture.yaml`; use `maestro studio` or `maestro hierarchy` to inspect the running demo app. The capture waits for screen-specific content before taking a screenshot, and the script rejects byte-identical captures of different screen subjects before replacing the output set. Visually inspect the resulting images before publishing them; these checks do not guarantee that every capture is correct.
 
-Generated screenshots can be copied into the documentation or website manually as needed. Screenshot builds do not need release signing and do not call `deploy.sh`.
+Generated screenshots can be copied into the documentation or website manually as needed. Optimise the PNGs losslessly for `docs/screenshots/` and use lossless WebP for the website’s `public/images/screenshots/` directory. Preserve the original dimensions, verify the exported images and update website image dimensions if the capture resolution changes. Screenshot builds do not need release signing and do not call `deploy.sh`.
 
 **Preserve any screenshots you want to keep before running `build.sh` or `deploy.sh`.** The release build runs `fvm flutter clean`, which removes `build/screenshots/`. Copy the screenshots outside the build directory first, for example:
 

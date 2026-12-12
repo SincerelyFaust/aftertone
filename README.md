@@ -18,18 +18,19 @@
 
 ## Features
 
-- Discover songs by title, artist or album and read their lyrics.
-- Build a personal library of favourite songs and saved lyric excerpts.
-- Turn meaningful lyrics into shareable cards in square, portrait and story formats.
+- **Discover music** — find songs by title, artist or album and explore their lyrics, powered by LRCLIB.
+- **Make it personal** — keep your favourite songs and save the lines that resonate with you in your own library.
+- **Create and share** — turn meaningful lyrics into personalised cards with custom layouts, colour palettes and typography. Share them with others or save them to your photo library.
+- **Keep what matters** — back up and restore your library, listening history and preferences whenever you need to.
 
-Your library and search history are stored locally, without an account. New searches and uncached lyrics require an internet connection. In Settings → Data and storage, you can clear cached content without removing your library or search history, and export or import a portable JSON backup of your library, history and preferences. Aftertone checks GitHub Releases for updates on startup; you can also check manually in Settings → About.
+Aftertone is free, open-source and requires no account. Your personal data stays on your device, and your library is yours to keep.
 
 ## Screenshots
 
-| Home | Search | Lyrics | Library | Share Studio | Settings | About |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/home.png" alt="Home screen" width="150" /> | <img src="docs/screenshots/search.png" alt="Search screen" width="150" /> | <img src="docs/screenshots/lyrics.png" alt="Lyrics screen" width="150" /> | <img src="docs/screenshots/library.png" alt="Library screen" width="150" /> | <img src="docs/screenshots/share-studio.png" alt="Share Studio screen" width="150" /> | <img src="docs/screenshots/settings.png" alt="Settings screen" width="150" /> | <img src="docs/screenshots/about.png" alt="About screen" width="150" /> |
-| Rediscover recently viewed songs. | Find songs and their lyrics. | Read lyrics and select meaningful lines. | Keep favourite songs and saved lines. | Create and share lyric cards. | Make Aftertone your own. | App information and open-source licences. |
+| Home | Recent searches | Search | Lyrics | Library | Share Studio | Settings | Backup | About |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" alt="Home screen" width="150" /> | <img src="docs/screenshots/recent-searches.png" alt="Recent searches screen" width="150" /> | <img src="docs/screenshots/search.png" alt="Search screen" width="150" /> | <img src="docs/screenshots/lyrics.png" alt="Lyrics screen" width="150" /> | <img src="docs/screenshots/library.png" alt="Library screen" width="150" /> | <img src="docs/screenshots/share-studio.png" alt="Share Studio screen" width="150" /> | <img src="docs/screenshots/settings.png" alt="Settings screen" width="150" /> | <img src="docs/screenshots/backup-restore.png" alt="Backup screen" width="150" /> | <img src="docs/screenshots/about.png" alt="About screen" width="150" /> |
+| Rediscover recently viewed songs. | Revisit previous searches. | Find songs by title, artist or album. | Read lyrics and select meaningful lines. | Keep favourite songs and saved lines. | Create and share lyric cards. | Choose your theme and language. | Back up and restore your personal library. | View app information and open-source licences. |
 
 ## Getting started
 
