@@ -49,3 +49,7 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+
+# Slang translation analysis reports
+/i18n/_missing_translations.json
+/i18n/_unused_translations.json
