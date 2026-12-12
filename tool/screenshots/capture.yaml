@@ -64,10 +64,10 @@ appId: com.sincerelyfaust.aftertone
     visible: '(?is).*Moment of Truth.*'
     timeout: 90000
 - tapOn: '^(Settings|Postavke)$'
-- extendedWaitUntil:
-    visible: '^(Appearance|Izgled)$'
-    timeout: 10000
 - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: '(?s).*(Appearance|Izgled).*'
+    timeout: 15000
 - takeScreenshot: settings
 - scrollUntilVisible:
     element:
