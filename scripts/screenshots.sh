@@ -2,11 +2,19 @@
 
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/_common.sh"
 
+set -o pipefail
+
 APP_ID="com.sincerelyfaust.aftertone"
 TARGET="tool/screenshots/main.dart"
 FLOW="$ROOT/tool/screenshots/capture.yaml"
 OUTPUT="$ROOT/build/screenshots"
 CAPTURE_SHOTS=(home search lyrics library share-studio settings about recent-searches cache backup-restore backup-file)
+
+# Use non-interactive output to prevent terminal progress redraws.
+# Preserve command failures through the output pipeline.
+run_plain() {
+  "$@" 2>&1 | cat
+}
 
 usage() {
   cat <<'HELP'
@@ -140,49 +148,83 @@ prepare_status_bar() {
 capture() {
   local platform="$1" theme="$2" language="$3" device output stage raw name image matches
   local defines=("--dart-define=AFTERTONE_SCREENSHOT_THEME=$theme" "--dart-define=AFTERTONE_SCREENSHOT_LANGUAGE=$language")
-  printf '\nCapturing %s / %s / %s\n' "$platform" "$theme" "$language"
+
+  printf '\n============================================================\n'
+  printf 'Capturing %s / %s / %s\n' "$platform" "$theme" "$language"
+  printf '============================================================\n'
+
   case "$platform" in
     android)
       device="$android_device"
-      fvm flutter build apk --debug --target "$TARGET" "${defines[@]}"
-      adb -s "$device" install -r "$ROOT/build/app/outputs/flutter-apk/app-debug.apk"
+
+      printf '\nBuilding Android application...\n'
+      run_plain fvm flutter build apk --debug --target "$TARGET" "${defines[@]}"
+
+      printf '\nInstalling application on %s...\n' "$device"
+      run_plain adb -s "$device" install -r "$ROOT/build/app/outputs/flutter-apk/app-debug.apk"
       ;;
     ios)
       device="$ios_device"
-      fvm flutter build ios --simulator --debug --target "$TARGET" "${defines[@]}"
-      xcrun simctl install "$device" "$ROOT/build/ios/iphonesimulator/Runner.app"
+
+      printf '\nBuilding iOS application...\n'
+      run_plain fvm flutter build ios --simulator --debug --target "$TARGET" "${defines[@]}"
+
+      printf '\nInstalling application on %s...\n' "$device"
+      run_plain xcrun simctl install "$device" "$ROOT/build/ios/iphonesimulator/Runner.app"
       ;;
   esac
+
+  printf '\nPreparing status bar...\n'
   prepare_status_bar "$platform" "$device"
+
   raw="$work/$platform-$theme-$language-raw"
   stage="$work/$platform-$theme-$language"
   output="$OUTPUT/$platform/$theme/$language"
   mkdir -p "$raw" "$stage" "$output"
+
   # Remove only the completion marker, not prior screenshots, until a fresh
   # set is available. Preserve Maestro diagnostics even on a failed flow.
   rm -f "$output/.capture-complete"
-  if ! maestro --device="$device" test --test-output-dir="$raw" --debug-output="$raw" "$FLOW"; then
+
+  printf '\nRunning screenshot capture flow...\n\n'
+
+  if ! run_plain maestro --no-ansi --device="$device" test \
+    --test-output-dir="$raw" \
+    --debug-output="$raw" \
+    "$FLOW"; then
     mkdir -p "$output/diagnostics"
     cp -R "$raw/." "$output/diagnostics/"
     die "Capture failed. See $output/diagnostics."
   fi
+
+  printf '\nRestoring status bar...\n'
   restore_status_bar
+
+  printf '\nValidating captured screenshots...\n'
   for name in "${CAPTURE_SHOTS[@]}"; do
     matches="$(find "$raw" -type f -name "$name.png")"
     [[ -n "$matches" && "$matches" != *$'\n'* ]] || die "Expected exactly one $name.png in $raw."
     image="$matches"
     file -b "$image" | grep -q '^PNG image data' || die "Invalid PNG: $name.png."
     cp "$image" "$stage/$name.png"
+    printf '  Validated %s.png\n' "$name"
   done
+
+  printf '\nSaving screenshots...\n'
   for name in "${CAPTURE_SHOTS[@]}"; do
     cp "$stage/$name.png" "$output/$name.png"
   done
+
   touch "$output/.capture-complete"
-  printf 'Saved %s screenshots to %s\n' "${#CAPTURE_SHOTS[@]}" "$output"
+  printf '\nSaved %s screenshots to %s\n' "${#CAPTURE_SHOTS[@]}" "$output"
 }
 
-fvm install
-fvm flutter pub get
+printf '\nPreparing Flutter SDK...\n'
+run_plain fvm install
+
+printf '\nResolving Flutter dependencies...\n'
+run_plain fvm flutter pub get
+
 for platform in "${platforms[@]}"; do
   for theme in "${themes[@]}"; do
     for language in "${languages[@]}"; do
@@ -190,4 +232,8 @@ for platform in "${platforms[@]}"; do
     done
   done
 done
-printf '\nCapture complete. Screenshots saved under %s\n' "$OUTPUT"
+
+printf '\n============================================================\n'
+printf 'Capture complete.\n'
+printf 'Screenshots saved under %s\n' "$OUTPUT"
+printf '============================================================\n'
