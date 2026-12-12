@@ -8,6 +8,19 @@ import 'package:material_ui/material_ui.dart';
 class SongTile extends StatelessWidget {
   const new({super.key, required this.song, this.onOpen});
 
+  static const horizontalPadding = 12.0;
+  static const thumbnailSize = 52.0;
+  static const titleGap = 12.0;
+  static const minTileHeight = 68.0;
+  static const contentPadding = EdgeInsets.symmetric(
+    horizontal: horizontalPadding,
+    vertical: 4,
+  );
+  static const separator = Divider(
+    indent: horizontalPadding + thumbnailSize + titleGap,
+    endIndent: horizontalPadding,
+  );
+
   final SongMetadata song;
   final VoidCallback? onOpen;
 
@@ -22,12 +35,14 @@ class SongTile extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: ListTile(
         shape: shape,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-        minLeadingWidth: 52,
-        horizontalTitleGap: 12,
+        contentPadding: contentPadding,
+        minVerticalPadding: 6,
+        minTileHeight: minTileHeight,
+        minLeadingWidth: thumbnailSize,
+        horizontalTitleGap: titleGap,
         leading: Container(
-          width: 52,
-          height: 52,
+          width: thumbnailSize,
+          height: thumbnailSize,
           decoration: BoxDecoration(
             color: scheme.primaryContainer,
             borderRadius: AppShapes.songTile,

@@ -1,3 +1,4 @@
+import 'package:aftertone/src/features/lyrics/widgets/song_tile.dart';
 import 'package:aftertone/src/widgets/app_skeleton.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,25 +7,36 @@ class SongTileSkeleton extends StatelessWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-    child: Row(
-      children: [
-        AppSkeletonBlock(width: 52, height: 52, radius: 14),
-        SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppSkeletonLine(fraction: 0.72, height: 16),
-              SizedBox(height: 8),
-              AppSkeletonLine(fraction: 0.48, height: 12),
-            ],
+  Widget build(BuildContext context) => Padding(
+    padding: SongTile.contentPadding,
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: SongTile.minTileHeight),
+      child: const Row(
+        children: [
+          AppSkeletonBlock(
+            width: SongTile.thumbnailSize,
+            height: SongTile.thumbnailSize,
+            radius: 14,
           ),
-        ),
-        SizedBox(width: 20),
-        AppSkeletonBlock(width: 16, height: 16),
-      ],
+          SizedBox(width: SongTile.titleGap),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppSkeletonLine(fraction: 0.72, height: 16),
+                SizedBox(height: 8),
+                AppSkeletonLine(fraction: 0.48, height: 12),
+              ],
+            ),
+          ),
+          SizedBox(width: SongTile.titleGap),
+          SizedBox(
+            width: 24,
+            child: Center(child: AppSkeletonBlock(width: 16, height: 16)),
+          ),
+        ],
+      ),
     ),
   );
 }
@@ -40,7 +52,7 @@ class SongListSkeleton extends StatelessWidget {
     child: Column(
       children: [
         for (var index = 0; index < count; index++) ...[
-          if (index > 0) const Divider(indent: 80, endIndent: 16),
+          if (index > 0) SongTile.separator,
           const SongTileSkeleton(),
         ],
       ],

@@ -1,5 +1,6 @@
 import 'package:aftertone/src/features/library/widgets/library_song_tile.dart';
 import 'package:aftertone/src/features/lyrics/models/song_metadata.dart';
+import 'package:aftertone/src/features/lyrics/widgets/song_tile.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,7 +18,7 @@ class LibrarySongList extends StatelessWidget {
       child: Column(
         children: [
           for (final (index, song) in songs.indexed) ...[
-            if (index > 0) const Divider(indent: 80, endIndent: 16),
+            if (index > 0) SongTile.separator,
             LibrarySongTile(
               key: ValueKey(song.id),
               song: song,

@@ -253,7 +253,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       padding: _listPadding(context),
       sliver: SliverList.separated(
         itemCount: songs.length,
-        separatorBuilder: (_, _) => const Divider(indent: 80, endIndent: 16),
+        separatorBuilder: (_, _) => SongTile.separator,
         itemBuilder: (_, index) => SongTile(
           song: songs[index].metadata,
           onOpen: () => _recordQuery(query),

@@ -4,6 +4,19 @@ import 'package:aftertone/src/widgets/app_section_heading.dart';
 import 'package:aftertone/src/widgets/app_skeleton.dart';
 import 'package:material_ui/material_ui.dart';
 
+const _horizontalPadding = 8.0;
+const _leadingSize = 44.0;
+const _titleGap = 12.0;
+const _minTileHeight = 54.0;
+const _contentPadding = EdgeInsets.symmetric(
+  horizontal: _horizontalPadding,
+  vertical: 2,
+);
+const _separator = Divider(
+  indent: _horizontalPadding + _leadingSize + _titleGap,
+  endIndent: _horizontalPadding,
+);
+
 class RecentSearches extends StatelessWidget {
   const new({
     super.key,
@@ -34,7 +47,7 @@ class RecentSearches extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         for (final (index, query) in queries.indexed) ...[
-          if (index > 0) const Divider(indent: 72, endIndent: 16),
+          if (index > 0) _separator,
           Material(
             key: ValueKey(query),
             color: scheme.surface,
@@ -43,15 +56,14 @@ class RecentSearches extends StatelessWidget {
             ),
             clipBehavior: Clip.antiAlias,
             child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 4,
-              ),
-              minLeadingWidth: 44,
-              horizontalTitleGap: 12,
+              contentPadding: _contentPadding,
+              minVerticalPadding: 6,
+              minTileHeight: _minTileHeight,
+              minLeadingWidth: _leadingSize,
+              horizontalTitleGap: _titleGap,
               leading: Container(
-                width: 44,
-                height: 44,
+                width: _leadingSize,
+                height: _leadingSize,
                 decoration: BoxDecoration(
                   color: scheme.surfaceContainerHigh,
                   borderRadius: AppShapes.songTile,
@@ -89,17 +101,29 @@ class RecentSearchesSkeleton extends StatelessWidget {
         child: Column(
           children: [
             for (var index = 0; index < 4; index++) ...[
-              if (index > 0) const Divider(indent: 72, endIndent: 16),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                child: Row(
-                  children: [
-                    AppSkeletonBlock(width: 44, height: 44, radius: 14),
-                    SizedBox(width: 12),
-                    Expanded(child: AppSkeletonLine(fraction: 0.72)),
-                    SizedBox(width: 12),
-                    AppSkeletonBlock(width: 24, height: 24),
-                  ],
+              if (index > 0) _separator,
+              Padding(
+                padding: _contentPadding,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: _minTileHeight),
+                  child: const Row(
+                    children: [
+                      AppSkeletonBlock(
+                        width: _leadingSize,
+                        height: _leadingSize,
+                        radius: 14,
+                      ),
+                      SizedBox(width: _titleGap),
+                      Expanded(child: AppSkeletonLine(fraction: 0.72)),
+                      SizedBox(width: _titleGap),
+                      SizedBox(
+                        width: 48,
+                        child: Center(
+                          child: AppSkeletonBlock(width: 24, height: 24),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
