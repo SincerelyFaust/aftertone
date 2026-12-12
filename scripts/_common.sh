@@ -51,13 +51,16 @@ require_release_checkout() {
   require_clean_tree
   [[ "$(git symbolic-ref --quiet --short HEAD)" == main ]] ||
     die "Publish releases from the main branch."
-  remote="$(git remote get-url origin)"
+
+  # GitHub repository names are case-insensitive.
+  remote="$(git remote get-url origin | tr '[:upper:]' '[:lower:]')"
   case "$remote" in
     https://github.com/"$REPO"|https://github.com/"$REPO".git|\
     git@github.com:"$REPO"|git@github.com:"$REPO".git|\
     ssh://git@github.com/"$REPO"|ssh://git@github.com/"$REPO".git) ;;
     *) die "origin must point to github.com/$REPO." ;;
   esac
+
   gh auth status --hostname github.com
 }
 
