@@ -22,7 +22,9 @@ class SongTile extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: ListTile(
         shape: shape,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        minLeadingWidth: 52,
+        horizontalTitleGap: 12,
         leading: Container(
           width: 52,
           height: 52,

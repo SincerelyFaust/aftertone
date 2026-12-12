@@ -186,7 +186,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     return ref
         .watch(searchHistoryProvider)
         .when(
-          loading: () => _scrollContent(context, const SongListSkeleton()),
+          loading: () =>
+              _scrollContent(context, const RecentSearchesSkeleton()),
           error: (_, _) => _emptyContent(
             AppErrorView(
               message: t.common.saveError,
@@ -223,10 +224,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         .when(
           skipLoadingOnRefresh: false,
           skipLoadingOnReload: false,
-          loading: () => _scrollContent(
-            context,
-            const SongListSkeleton(count: 7, separated: true),
-          ),
+          loading: () =>
+              _scrollContent(context, const SongListSkeleton(count: 7)),
           error: (_, _) => _emptyContent(
             AppErrorView(
               message: t.lyrics.networkError,
@@ -241,17 +240,25 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     description: t.search.results.tryDifferent,
                   ),
                 )
-              : SliverPadding(
-                  padding: _listPadding(context),
-                  sliver: SliverList.separated(
-                    itemCount: songs.length,
-                    separatorBuilder: (_, _) => const Divider(),
-                    itemBuilder: (_, index) => SongTile(
-                      song: songs[index].metadata,
-                      onOpen: () => _recordQuery(query),
-                    ),
-                  ),
-                ),
+              : _buildSongList(context, songs, query),
         );
+  }
+
+  Widget _buildSongList(
+    BuildContext context,
+    List<SongSummary> songs,
+    String query,
+  ) {
+    return SliverPadding(
+      padding: _listPadding(context),
+      sliver: SliverList.separated(
+        itemCount: songs.length,
+        separatorBuilder: (_, _) => const Divider(indent: 80, endIndent: 16),
+        itemBuilder: (_, index) => SongTile(
+          song: songs[index].metadata,
+          onOpen: () => _recordQuery(query),
+        ),
+      ),
+    );
   }
 }

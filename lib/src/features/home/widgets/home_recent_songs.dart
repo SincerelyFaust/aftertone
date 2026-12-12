@@ -1,7 +1,7 @@
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
+import 'package:aftertone/src/features/library/widgets/library_song_list.dart';
 import 'package:aftertone/src/features/library/widgets/library_song_tile.dart';
 import 'package:aftertone/src/features/lyrics/models/song_metadata.dart';
-import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeRecentSongs extends StatelessWidget {
@@ -34,17 +34,9 @@ class HomeRecentSongs extends StatelessWidget {
       );
     }
 
-    return SlidableAutoCloseBehavior(
-      child: Column(
-        children: [
-          for (final song in songs)
-            LibrarySongTile(
-              key: ValueKey(song.id),
-              song: song,
-              collection: LibrarySongCollection.recent,
-            ),
-        ],
-      ),
+    return LibrarySongList(
+      songs: songs,
+      collection: LibrarySongCollection.recent,
     );
   }
 }

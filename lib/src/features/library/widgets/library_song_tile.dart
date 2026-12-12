@@ -47,32 +47,29 @@ class _LibrarySongTileState extends ConsumerState<LibrarySongTile> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final label = context.t.common.delete;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 4),
-      child: ClipRRect(
-        borderRadius: AppShapes.songTile,
-        child: Slidable(
-          groupTag: widget.collection,
-          enabled: !_removing,
-          endActionPane: ActionPane(
-            motion: const BehindMotion(),
-            extentRatio: 0.28,
-            children: [
-              SlidableAction(
-                onPressed: (_) => _remove(),
-                backgroundColor: scheme.errorContainer,
-                foregroundColor: scheme.onErrorContainer,
-                icon: Icons.delete_outline_rounded,
-                label: label,
-              ),
-            ],
-          ),
-          child: Semantics(
-            customSemanticsActions: {
-              if (!_removing) CustomSemanticsAction(label: label): _remove,
-            },
-            child: SongTile(song: widget.song),
-          ),
+    return ClipRRect(
+      borderRadius: AppShapes.songTile,
+      child: Slidable(
+        groupTag: widget.collection,
+        enabled: !_removing,
+        endActionPane: ActionPane(
+          motion: const BehindMotion(),
+          extentRatio: 0.28,
+          children: [
+            SlidableAction(
+              onPressed: (_) => _remove(),
+              backgroundColor: scheme.errorContainer,
+              foregroundColor: scheme.onErrorContainer,
+              icon: Icons.delete_outline_rounded,
+              label: label,
+            ),
+          ],
+        ),
+        child: Semantics(
+          customSemanticsActions: {
+            if (!_removing) CustomSemanticsAction(label: label): _remove,
+          },
+          child: SongTile(song: widget.song),
         ),
       ),
     );

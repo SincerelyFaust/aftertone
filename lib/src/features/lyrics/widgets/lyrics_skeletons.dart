@@ -7,11 +7,11 @@ class SongTileSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
     child: Row(
       children: [
         AppSkeletonBlock(width: 52, height: 52, radius: 14),
-        SizedBox(width: 16),
+        SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -31,17 +31,16 @@ class SongTileSkeleton extends StatelessWidget {
 
 /// Inline song placeholders for an already scrollable parent (e.g. Home).
 class SongListSkeleton extends StatelessWidget {
-  const new({super.key, this.count = 4, this.separated = false});
+  const new({super.key, this.count = 4});
 
   final int count;
-  final bool separated;
 
   @override
   Widget build(BuildContext context) => AppSkeleton(
     child: Column(
       children: [
         for (var index = 0; index < count; index++) ...[
-          if (separated && index != 0) const Divider(),
+          if (index > 0) const Divider(indent: 80, endIndent: 16),
           const SongTileSkeleton(),
         ],
       ],

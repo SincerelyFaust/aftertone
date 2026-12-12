@@ -1,6 +1,7 @@
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/features/library/providers/library_provider.dart';
 import 'package:aftertone/src/features/library/widgets/library_skeleton.dart';
+import 'package:aftertone/src/features/library/widgets/library_song_list.dart';
 import 'package:aftertone/src/features/library/widgets/library_song_tile.dart';
 import 'package:aftertone/src/features/library/widgets/saved_lines_card.dart';
 import 'package:aftertone/src/navigation/main_navigation_shell.dart';
@@ -8,7 +9,6 @@ import 'package:aftertone/src/widgets/app_scroll_view.dart';
 import 'package:aftertone/src/widgets/app_section_heading.dart';
 import 'package:aftertone/src/widgets/app_state_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LibraryScreen extends ConsumerWidget {
@@ -43,19 +43,12 @@ class LibraryScreen extends ConsumerWidget {
                       AppSectionHeading(t.library.savedSongs.title),
                       const SizedBox(height: 10),
                       if (data.favourites.isEmpty)
-                        Text(t.library.savedSongs.empty),
-                      SlidableAutoCloseBehavior(
-                        child: Column(
-                          children: [
-                            for (final song in data.favourites)
-                              LibrarySongTile(
-                                key: ValueKey(song.id),
-                                song: song,
-                                collection: LibrarySongCollection.favourites,
-                              ),
-                          ],
+                        Text(t.library.savedSongs.empty)
+                      else
+                        LibrarySongList(
+                          songs: data.favourites,
+                          collection: LibrarySongCollection.favourites,
                         ),
-                      ),
                       const SizedBox(height: 28),
                       AppSectionHeading(t.library.savedLines.title),
                       const SizedBox(height: 12),
