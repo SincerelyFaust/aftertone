@@ -18,12 +18,13 @@
 
 ## Features
 
-- **Discover music** — find songs by title, artist or album and explore their lyrics, powered by LRCLIB.
-- **Make it personal** — keep your favourite songs and save the lines that resonate with you in your own library.
-- **Create and share** — turn meaningful lyrics into personalised cards with custom layouts, colour palettes and typography. Share them with others or save them to your photo library.
-- **Keep what matters** — back up and restore your library, listening history and preferences whenever you need to.
+- Discover songs by title, artist or album.
+- Read synchronised and plain lyrics.
+- Save favourite songs and meaningful lyric excerpts to your personal library.
+- Create personalised lyric cards with custom layouts, colour palettes, typography and image formats.
+- Share lyrics as text or images, or save lyric cards to your photo library.
 
-Aftertone is free, open-source and requires no account. Your personal data stays on your device, and your library is yours to keep.
+Aftertone is free and open-source, requires no account and stores your personal library locally on your device.
 
 ## Screenshots
 
