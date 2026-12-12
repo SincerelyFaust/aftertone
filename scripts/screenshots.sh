@@ -132,7 +132,7 @@ prepare_status_bar() {
       active_ios="$2"
       xcrun simctl status_bar "$2" override --time '9:41' --dataNetwork wifi \
         --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 \
-        --batteryState unplugged --batteryLevel 100
+        --batteryState discharging --batteryLevel 100
       ;;
   esac
 }
