@@ -81,6 +81,37 @@ The IPA is not an App Store distribution build and cannot be installed by tappin
 
 The scripts derive the version, tag (`v<version>`) and source commit automatically. They do not bump versions or commit source changes for you.
 
+## Extract release context
+
+To prepare release notes or review changes since the previous release, commit all intended changes and run:
+
+```bash
+./scripts/release-context.sh
+```
+
+The script uses the nearest reachable version tag by default and requires a stable release tag. To select a specific previous release or change the output directory:
+
+```bash
+./scripts/release-context.sh v1.0.0
+./scripts/release-context.sh v1.0.0 "$HOME/Desktop"
+```
+
+It requires Git, `zip` and a clean working tree. The base tag must be an ancestor of `HEAD` and point to an earlier commit. If `HEAD` is already tagged, specify an earlier release tag explicitly.
+
+The default output is `$HOME/Downloads/aftertone-release-context-<base-tag>-<commit>.zip`, containing:
+
+```text
+aftertone-commits.txt
+aftertone-changes.txt
+aftertone-diff.patch
+aftertone-<base-tag>.zip
+aftertone-next.zip
+```
+
+The archive contains the commit history, diff statistics, full diff (including binary changes), and source snapshots of the previous release and current commit. It uses committed Git content only, so untracked signing credentials and local files are excluded. Review the archive before sharing it, since any sensitive content already committed to Git can still be included.
+
+This is an optional, local-only step. It does not build the app, change versions, create tags, push commits or publish a release. Existing context archives are not overwritten.
+
 ## Build
 
 From the repository root:
