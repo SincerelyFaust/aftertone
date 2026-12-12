@@ -5,7 +5,8 @@ import 'package:aftertone/src/widgets/app_skeleton.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _horizontalPadding = 8.0;
-const _leadingSize = 44.0;
+const _iconSize = 24.0;
+const _actionSize = 48.0;
 const _titleGap = 12.0;
 const _minTileHeight = 54.0;
 const _contentPadding = EdgeInsets.symmetric(
@@ -13,8 +14,8 @@ const _contentPadding = EdgeInsets.symmetric(
   vertical: 2,
 );
 const _separator = Divider(
-  indent: _horizontalPadding + _leadingSize + _titleGap,
-  endIndent: _horizontalPadding,
+  indent: _horizontalPadding + _iconSize + _titleGap,
+  endIndent: _horizontalPadding + (_actionSize - _iconSize) / 2,
 );
 
 class RecentSearches extends StatelessWidget {
@@ -59,19 +60,12 @@ class RecentSearches extends StatelessWidget {
               contentPadding: _contentPadding,
               minVerticalPadding: 6,
               minTileHeight: _minTileHeight,
-              minLeadingWidth: _leadingSize,
+              minLeadingWidth: _iconSize,
               horizontalTitleGap: _titleGap,
-              leading: Container(
-                width: _leadingSize,
-                height: _leadingSize,
-                decoration: BoxDecoration(
-                  color: scheme.surfaceContainerHigh,
-                  borderRadius: AppShapes.songTile,
-                ),
-                child: Icon(
-                  Icons.history_rounded,
-                  color: scheme.onSurfaceVariant,
-                ),
+              leading: Icon(
+                Icons.history_rounded,
+                color: scheme.onSurfaceVariant,
+                size: _iconSize,
               ),
               title: Text(query, maxLines: 2, overflow: TextOverflow.ellipsis),
               trailing: IconButton(
@@ -109,17 +103,20 @@ class RecentSearchesSkeleton extends StatelessWidget {
                   child: const Row(
                     children: [
                       AppSkeletonBlock(
-                        width: _leadingSize,
-                        height: _leadingSize,
-                        radius: 14,
+                        width: _iconSize,
+                        height: _iconSize,
+                        radius: 12,
                       ),
                       SizedBox(width: _titleGap),
                       Expanded(child: AppSkeletonLine(fraction: 0.72)),
                       SizedBox(width: _titleGap),
                       SizedBox(
-                        width: 48,
+                        width: _actionSize,
                         child: Center(
-                          child: AppSkeletonBlock(width: 24, height: 24),
+                          child: AppSkeletonBlock(
+                            width: _iconSize,
+                            height: _iconSize,
+                          ),
                         ),
                       ),
                     ],
