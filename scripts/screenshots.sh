@@ -53,6 +53,7 @@ require_command fvm
 require_command maestro
 require_command find
 require_command file
+require_command cmp
 [[ -f "$TARGET" && -f "$FLOW" ]] || die "Screenshot tooling is missing."
 
 # Choose only explicitly identified, booted virtual devices. Do not select or
@@ -146,7 +147,7 @@ prepare_status_bar() {
 }
 
 capture() {
-  local platform="$1" theme="$2" language="$3" device output stage raw name image matches
+  local platform="$1" theme="$2" language="$3" device output stage raw name image matches previous
   local defines=("--dart-define=AFTERTONE_SCREENSHOT_THEME=$theme" "--dart-define=AFTERTONE_SCREENSHOT_LANGUAGE=$language")
 
   printf '\n============================================================\n'
@@ -206,6 +207,17 @@ capture() {
     [[ -n "$matches" && "$matches" != *$'\n'* ]] || die "Expected exactly one $name.png in $raw."
     image="$matches"
     file -b "$image" | grep -q '^PNG image data' || die "Invalid PNG: $name.png."
+    # Different screen subjects must not produce byte-identical captures.
+    # Compare against the already validated screenshots before replacing any
+    # previous output, and retain the raw images if the flow captured duplicates.
+    for previous in "${CAPTURE_SHOTS[@]}"; do
+      [[ "$previous" != "$name" ]] || break
+      if cmp -s "$image" "$stage/$previous.png"; then
+        mkdir -p "$output/diagnostics"
+        cp -R "$raw/." "$output/diagnostics/"
+        die "Duplicate screenshots: $previous.png and $name.png. See $output/diagnostics."
+      fi
+    done
     cp "$image" "$stage/$name.png"
     printf '  Validated %s.png\n' "$name"
   done

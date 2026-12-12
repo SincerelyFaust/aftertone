@@ -172,7 +172,7 @@ build/screenshots/ios/dark/en_GB/
 └── about.png
 ```
 
-A complete capture does not overwrite existing documentation assets. If a flow fails, its Maestro diagnostics are retained in the output directory. UI changes can require updating selectors in `tool/screenshots/capture.yaml`; use `maestro studio` or `maestro hierarchy` to inspect the running demo app. The capture intentionally waits for content to be visible before taking a screenshot.
+A complete capture does not overwrite existing documentation assets. If a flow fails, its Maestro diagnostics are retained in the output directory. UI changes can require updating selectors in `tool/screenshots/capture.yaml`; use `maestro studio` or `maestro hierarchy` to inspect the running demo app. The capture waits for screen-specific content before taking a screenshot, and the script rejects byte-identical captures of different screen subjects before replacing the output set. Visually inspect the resulting images before publishing them; these checks do not guarantee that every capture is correct.
 
 Generated screenshots can be copied into the documentation or website manually as needed. Screenshot builds do not need release signing and do not call `deploy.sh`.
 

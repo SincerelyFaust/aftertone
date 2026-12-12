@@ -9,20 +9,44 @@ appId: com.sincerelyfaust.aftertone
     visible: '(?is).*Moment of Truth.*'
     timeout: 90000
 - waitForAnimationToEnd
+- assertVisible: '(?is).*(Find your words in music|Pronađi svoje riječi u glazbi).*'
 - takeScreenshot: home
-- tapOn: '(?s).*(Song, artist or album|Pjesma, izvođač ili album).*'
+
+# Open the Search branch directly. The discovery card and recent song tiles
+# can expose overlapping labels, so an artist name alone is not a screen check.
+- tapOn:
+    text: '^(Search|Pretraga)$'
+    retryTapIfNoChange: true
 - extendedWaitUntil:
-    visible: '(?s).*Gang Starr.*'
+    visible: '(?is).*(Recently searched|Nedavne pretrage).*'
+    timeout: 15000
+- extendedWaitUntil:
+    visible: '(?is).*(Clear all|Obriši sve).*'
+    timeout: 15000
+- extendedWaitUntil:
+    visible: '(?is).*Gang Starr.*'
     timeout: 10000
 - waitForAnimationToEnd
+- assertVisible: '(?is).*Palm Trees.*'
+- assertNotVisible: '(?is).*(Find your words in music|Pronađi svoje riječi u glazbi).*'
 - takeScreenshot: recent-searches
-- tapOn: '(?s).*Gang Starr.*'
+
+# Repeat the history entry, then require populated search results, not just
+# the featured title (which is also present in Home and the lyrics reader).
+- tapOn: '(?is)^\s*Gang Starr\b.*'
 - extendedWaitUntil:
-    visible: '(?is).*Moment of Truth.*'
+    visible: '(?is).*(Clear search|Očisti pretragu).*'
+    timeout: 15000
+- extendedWaitUntil:
+    visible: '(?is)^\s*Moment of Truth\b.*'
     timeout: 15000
 - waitForAnimationToEnd
+- assertVisible: '^(Search|Pretraga)$'
+- assertNotVisible: '(?is).*(Recently searched|Nedavne pretrage).*'
+- assertNotVisible: '^(Back|Natrag)$'
+- assertNotVisible: '(?is).*(Tap lines to select them|Dodirni stihove za odabir).*'
 - takeScreenshot: search
-- tapOn: '(?is).*Moment of Truth.*'
+- tapOn: '(?is)^\s*Moment of Truth\b.*'
 - extendedWaitUntil:
     visible: '(?is)^\s*No matter what\b.*'
     timeout: 15000
@@ -33,6 +57,7 @@ appId: com.sincerelyfaust.aftertone
     text: '(?is)^\s*We must face\b.*'
     index: 0
 - waitForAnimationToEnd
+- assertVisible: '(?s).*(Create card|Izradi karticu).*'
 - takeScreenshot: lyrics
 - tapOn: '(?s).*(Create card|Izradi karticu).*'
 - extendedWaitUntil:
