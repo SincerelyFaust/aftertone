@@ -1,0 +1,113 @@
+appId: com.sincerelyfaust.aftertone
+---
+# Capture-only flow. Visibility waits prevent screenshots of loading states.
+# Selectors support both of the app's localizations and merged Flutter labels.
+- launchApp:
+    clearState: false
+- setOrientation: PORTRAIT
+- extendedWaitUntil:
+    visible: '(?is).*Moment of Truth.*'
+    timeout: 90000
+- waitForAnimationToEnd
+- takeScreenshot: home
+- tapOn: '(?s).*(Song, artist or album|Pjesma, izvođač ili album).*'
+- extendedWaitUntil:
+    visible: '(?s).*Gang Starr.*'
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: recent-searches
+- tapOn: '(?s).*Gang Starr.*'
+- extendedWaitUntil:
+    visible: '(?is).*Moment of Truth.*'
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: search
+- tapOn: '(?is).*Moment of Truth.*'
+- extendedWaitUntil:
+    visible: '(?is)^\s*No matter what\b.*'
+    timeout: 15000
+- tapOn:
+    text: '(?is)^\s*No matter what\b.*'
+    index: 0
+- tapOn:
+    text: '(?is)^\s*We must face\b.*'
+    index: 0
+- waitForAnimationToEnd
+- takeScreenshot: lyrics
+- tapOn: '(?s).*(Create card|Izradi karticu).*'
+- extendedWaitUntil:
+    visible: '^(Share studio|Studio za dijeljenje)$'
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: share-studio
+
+# Fresh launch resets the isolated fixture database and navigation.
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: '(?is).*Moment of Truth.*'
+    timeout: 90000
+- tapOn: '^(Library|Biblioteka)$'
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: '(?is).*Moment of Truth.*'
+    timeout: 10000
+- extendedWaitUntil:
+    visible: '^(Saved songs|Spremljene pjesme)$'
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: library
+
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: '(?is).*Moment of Truth.*'
+    timeout: 90000
+- tapOn: '^(Settings|Postavke)$'
+- extendedWaitUntil:
+    visible: '^(Appearance|Izgled)$'
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: settings
+- scrollUntilVisible:
+    element:
+      text: '(?s)(^(Cache|Predmemorija).*|.*(Manage downloaded lyrics and cached search results|Upravljaj preuzetim stihovima i predmemoriranim rezultatima pretrage).*)'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '(?s)(^(Cache|Predmemorija).*|.*(Manage downloaded lyrics and cached search results|Upravljaj preuzetim stihovima i predmemoriranim rezultatima pretrage).*)'
+- extendedWaitUntil:
+    visible: '^(Cached data|Predmemorirani podaci)$'
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: cache
+- tapOn: '^(Back|Natrag)$'
+- scrollUntilVisible:
+    element:
+      text: '(?s)^(Backup & restore|Sigurnosna kopija i vraćanje).*'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '(?s)^(Backup & restore|Sigurnosna kopija i vraćanje).*'
+- extendedWaitUntil:
+    visible: '^(Choose what to export|Odaberi podatke za izvoz)$'
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: backup-restore
+- tapOn: '^(Restore|Vraćanje)$'
+- tapOn: '^(Choose backup file|Odaberi sigurnosnu kopiju)$'
+- extendedWaitUntil:
+    visible: '^(Selected backup|Odabrana sigurnosna kopija)$'
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: backup-file
+- tapOn: '^(Back|Natrag)$'
+- scrollUntilVisible:
+    element:
+      text: '(?s)^(About|O aplikaciji).*'
+    direction: DOWN
+    timeout: 20000
+- tapOn: '(?s)^(About|O aplikaciji).*'
+- extendedWaitUntil:
+    visible: '^(Check for updates|Provjeri ažuriranja)$'
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: about

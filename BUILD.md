@@ -112,6 +112,70 @@ The archive contains the commit history, diff statistics, full diff (including b
 
 This is an optional, local-only step. It does not build the app, change versions, create tags, push commits or publish a release. Existing context archives are not overwritten.
 
+## Capture screenshots
+
+Screenshot generation is optional and independent of release deployment. It uses [Maestro](https://docs.maestro.dev/) locally to navigate the actual Flutter screens and save PNGs. The capture flow is for promotional assets, not an automated test suite.
+
+Install the Maestro CLI (Java 17+ and a configured `JAVA_HOME` are required):
+
+```bash
+brew install mobile-dev-inc/tap/maestro
+maestro --help
+```
+
+Boot a **dedicated** Android emulator in Android Studio and/or an iOS simulator in Xcode. Use the same device model, display settings and time zone for consistent screenshots across releases. The existing README screenshots use a 1284 × 2778 iPhone display; an iPhone 13 Pro Max simulator is a suitable choice if its runtime is installed. Physical devices are not supported.
+
+The script installs a debug-only build using the normal Aftertone application ID. It does not erase the existing app or uninstall it, but it does replace the installed binary on the selected virtual device. Use devices reserved for screenshots; if installation fails due to a conflicting signing certificate, use a fresh dedicated virtual device. Restore the ordinary development build with `fvm flutter run` when finished if needed.
+
+With the intended source and generated files up to date, capture both platforms, both themes and English (UK):
+
+```bash
+./scripts/screenshots.sh
+```
+
+To capture only the existing README's dark iOS style, or other combinations:
+
+```bash
+./scripts/screenshots.sh ios dark
+./scripts/screenshots.sh android light
+./scripts/screenshots.sh ios all all
+./scripts/screenshots.sh ios dark hr_HR
+```
+
+The positional arguments are platform (`all`, `android`, `ios`), theme (`all`, `light`, `dark`) and language (`en_GB`, `hr_HR`, `all`). The defaults are `all all en_GB`. Boot only one device of each requested platform, or specify the target explicitly:
+
+```bash
+adb devices
+xcrun simctl list devices booted
+ANDROID_DEVICE=emulator-5554 ./scripts/screenshots.sh android dark
+IOS_DEVICE="<simulator-uuid>" ./scripts/screenshots.sh ios dark
+```
+
+Replace `<simulator-uuid>` with the booted simulator's actual UUID. If `adb` is not on `PATH`, the script searches the configured Android SDK or default macOS SDK directory.
+
+The capture entry point (`tool/screenshots/main.dart`) uses the production app, real Drift repositories and fictional songs, original lyrics, seeded history, saved excerpts and cache entries. It uses a fresh in-memory SQLite database and preferences store on each launch. Search responses, the update service and the selected example backup file are supplied locally, so the flow does not depend on LRCLIB or the release API. The normal `lib/main.dart` and release build remain unchanged; no demo data is bundled by the release entry point.
+
+The script captures the seven existing screenshot subjects plus recent searches, cache, backup and the selected-file restore preview. iOS status-bar overrides are applied automatically; Android status-bar demo mode is best-effort, depending on the emulator's system image. The script clears its status-bar overrides on exit. Each successful combination produces eleven full-resolution PNGs in the ignored directory:
+
+```text
+build/screenshots/ios/dark/en_GB/
+├── home.png
+├── recent-searches.png
+├── search.png
+├── lyrics.png
+├── library.png
+├── share-studio.png
+├── settings.png
+├── cache.png
+├── backup-restore.png
+├── backup-file.png
+└── about.png
+```
+
+A complete capture does not overwrite existing documentation assets. If a flow fails, its Maestro diagnostics are retained in the output directory. UI changes can require updating selectors in `tool/screenshots/capture.yaml`; use `maestro studio` or `maestro hierarchy` to inspect the running demo app. The capture intentionally waits for content to be visible before taking a screenshot.
+
+Generated screenshots can be copied into the documentation or website manually as needed. Screenshot builds do not need release signing and do not call `deploy.sh`.
+
 ## Build
 
 From the repository root:

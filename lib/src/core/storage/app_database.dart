@@ -109,6 +109,9 @@ class CachedSearches extends Table {
 class AppDatabase extends _$AppDatabase {
   new() : super(driftDatabase(name: 'aftertone'));
 
+  /// Allows development tooling to use an isolated database.
+  new withExecutor(super.e);
+
   @override
   int get schemaVersion => 2;
 
