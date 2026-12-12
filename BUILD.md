@@ -153,7 +153,7 @@ IOS_DEVICE="<simulator-uuid>" ./scripts/screenshots.sh ios dark
 
 Replace `<simulator-uuid>` with the booted simulator's actual UUID. If `adb` is not on `PATH`, the script searches the configured Android SDK or default macOS SDK directory.
 
-The capture entry point (`tool/screenshots/main.dart`) uses the production app, real Drift repositories and fictional songs, original lyrics, seeded history, saved excerpts and cache entries. It uses a fresh in-memory SQLite database and preferences store on each launch. Search responses, the update service and the selected example backup file are supplied locally, so the flow does not depend on LRCLIB or the release API. The normal `lib/main.dart` and release build remain unchanged; no demo data is bundled by the release entry point.
+The capture entry point (`tool/screenshots/main.dart`) uses the production app, real Drift repositories and a curated selection of real songs retrieved from LRCLIB at startup. It seeds an isolated in-memory SQLite database and preferences store with history, favourite songs, saved excerpts and cache entries on each launch. An internet connection is required to retrieve the initial song data and lyrics; subsequent fixture requests are served from memory. The update service and example backup file are supplied locally. No demo data is bundled by the normal release entry point.
 
 The script captures the seven existing screenshot subjects plus recent searches, cache, backup and the selected-file restore preview. iOS status-bar overrides are applied automatically; Android status-bar demo mode is best-effort, depending on the emulator's system image. The script clears its status-bar overrides on exit. Each successful combination produces eleven full-resolution PNGs in the ignored directory:
 
@@ -175,6 +175,12 @@ build/screenshots/ios/dark/en_GB/
 A complete capture does not overwrite existing documentation assets. If a flow fails, its Maestro diagnostics are retained in the output directory. UI changes can require updating selectors in `tool/screenshots/capture.yaml`; use `maestro studio` or `maestro hierarchy` to inspect the running demo app. The capture intentionally waits for content to be visible before taking a screenshot.
 
 Generated screenshots can be copied into the documentation or website manually as needed. Screenshot builds do not need release signing and do not call `deploy.sh`.
+
+**Preserve any screenshots you want to keep before running `build.sh` or `deploy.sh`.** The release build runs `fvm flutter clean`, which removes `build/screenshots/`. Copy the screenshots outside the build directory first, for example:
+
+```bash
+cp -R build/screenshots "$HOME/Downloads/aftertone-screenshots"
+```
 
 ## Build
 
