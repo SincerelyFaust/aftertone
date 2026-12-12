@@ -3,6 +3,7 @@ import 'package:aftertone/src/core/loading/app_loading.dart';
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/core/providers/package_info_provider.dart';
 import 'package:aftertone/src/core/updates/models/app_release.dart';
+import 'package:aftertone/src/core/updates/providers/update_preferences_provider.dart';
 import 'package:aftertone/src/core/updates/providers/update_providers.dart';
 import 'package:aftertone/src/core/updates/services/update_service.dart';
 import 'package:aftertone/src/widgets/app_logomark.dart';
@@ -12,7 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Shared presentation for startup and explicit checks. Background failures
-/// are silent; a manual check always reports its result.
+/// are silent; an attempted manual check reports its result.
 Future<void> checkForUpdates(
   BuildContext context,
   WidgetRef ref, {
@@ -24,62 +25,65 @@ Future<void> checkForUpdates(
   final preferences = ref.read(updatePreferencesProvider);
   final package = ref.read(packageInfoProvider);
 
-  await controller.run(() async {
-    final AppRelease? release;
-    try {
-      release = await service.check(
-        installedVersion: package.version,
-        platform: defaultTargetPlatform,
-      );
-    } on Object {
+  await controller.run(
+    automatic: automatic,
+    check: () => service.check(
+      installedVersion: package.version,
+      platform: defaultTargetPlatform,
+    ),
+    onError: () {
       if (!automatic && context.mounted) {
         context.showMessage(context.t.updates.checkError);
       }
-      return;
-    }
-    if (!context.mounted) return;
+    },
+    onResult: (release) async {
+      if (!context.mounted) return false;
 
-    final update = release;
-    if (update == null) {
-      if (!automatic) context.showMessage(context.t.updates.upToDate);
-      return;
-    }
-    if (automatic) {
-      try {
-        if (await preferences.getSkippedVersion() ==
-            update.version.toString()) {
-          return;
-        }
-      } on Object {
-        // Unavailable preferences should not prevent an update notification.
+      if (release == null) {
+        if (!automatic) context.showMessage(context.t.updates.upToDate);
+        return true;
       }
-      if (!context.mounted) return;
-      if (AppLoading.isBusy ||
-          WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
-        return;
-      }
-    }
-    final action = await showModalBottomSheet<_UpdateAction>(
-      context: context,
-      useRootNavigator: true,
-      useSafeArea: true,
-      isScrollControlled: true,
-      builder: (context) => _UpdateSheet(release: update),
-    );
-    if (!context.mounted) return;
-    switch (action) {
-      case _UpdateAction.skip:
+      if (automatic) {
         try {
-          await preferences.skip(update.version.toString());
+          if (await preferences.getSkippedVersion() ==
+              release.version.toString()) {
+            return true;
+          }
         } on Object {
-          if (context.mounted) context.showMessage(context.t.common.saveError);
+          // Unavailable preferences should not prevent an update notification.
         }
-      case _UpdateAction.download:
-        await _openLink(context, update.downloadUri);
-      case null:
-        break;
-    }
-  });
+        if (!context.mounted) return false;
+        if (AppLoading.isBusy ||
+            WidgetsBinding.instance.lifecycleState !=
+                AppLifecycleState.resumed) {
+          return false;
+        }
+      }
+      final action = await showModalBottomSheet<_UpdateAction>(
+        context: context,
+        useRootNavigator: true,
+        useSafeArea: true,
+        isScrollControlled: true,
+        builder: (context) => _UpdateSheet(release: release),
+      );
+      if (!context.mounted) return false;
+      switch (action) {
+        case _UpdateAction.skip:
+          try {
+            await preferences.skip(release.version.toString());
+          } on Object {
+            if (context.mounted) {
+              context.showMessage(context.t.common.saveError);
+            }
+          }
+        case _UpdateAction.download:
+          await _openLink(context, release.downloadUri);
+        case null:
+          break;
+      }
+      return true;
+    },
+  );
 }
 
 enum _UpdateAction { skip, download }

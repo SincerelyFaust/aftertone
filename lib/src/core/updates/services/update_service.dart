@@ -1,11 +1,19 @@
 import 'package:aftertone/src/core/network/api_client.dart';
 import 'package:aftertone/src/core/updates/models/app_release.dart';
-import 'package:aftertone/src/core/updates/models/release_history.dart';
+import 'package:aftertone/src/core/updates/models/latest_release.dart';
+import 'package:aftertone/src/core/updates/models/release.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pub_semver/pub_semver.dart';
 
-/// Reads the official Aftertone release history without installing or
+/// A temporarily unavailable or stale response, with the server's retry delay.
+class UpdateCheckUnavailable implements Exception {
+  const new(this.retryAfter);
+
+  final Duration? retryAfter;
+}
+
+/// Reads the latest official Aftertone release without installing or
 /// downloading anything.
 class UpdateService {
   const new(this._client);
@@ -35,36 +43,48 @@ class UpdateService {
     final assetName = assetNameFor(platform);
     if (assetName == null) return null;
     final installed = Version.parse(installedVersion.split('+').first);
-    final history = await _client
-        .getDecoded<Map<String, dynamic>, ReleaseHistory>(
-          '/api/releases',
-          cancelToken: cancelToken,
-          decoder: ReleaseHistory.fromJson,
-        );
-    return _findUpdate(history, installed, assetName);
+    final Response<Map<String, dynamic>> response;
+    try {
+      response = await _client.get<Map<String, dynamic>>(
+        '/api/releases/latest',
+        cancelToken: cancelToken,
+      );
+    } on DioException catch (error) {
+      final status = error.response?.statusCode;
+      if (status == 503 || status == 429) {
+        throw UpdateCheckUnavailable(_retryAfter(error.response?.headers));
+      }
+      rethrow;
+    }
+    final data = response.data;
+    if (data == null) {
+      throw const FormatException('Missing Aftertone latest release response');
+    }
+    final latest = LatestRelease.fromJson(data);
+    if (latest.stale) {
+      throw UpdateCheckUnavailable(_retryAfter(response.headers));
+    }
+    return _findUpdate(latest.release, installed, assetName);
+  }
+
+  // The Aftertone API sends Retry-After as integer delay-seconds.
+  static Duration? _retryAfter(Headers? headers) {
+    final value = headers?['retry-after']?.firstOrNull;
+    final seconds = int.tryParse(value?.trim() ?? '');
+    if (seconds == null || seconds < 0) return null;
+    return Duration(seconds: seconds);
   }
 
   AppRelease? _findUpdate(
-    ReleaseHistory history,
+    Release? release,
     Version installed,
     String assetName,
   ) {
-    // Stale data must not report that the installed version is up to date.
-    if (history.stale) {
-      throw const FormatException('Unavailable Aftertone release history');
-    }
-    final latestId = history.latestReleaseId;
-    if (latestId == null) return null;
-    if (latestId < 0) {
+    if (release == null) return null;
+    if (release.id < 0) {
       throw const FormatException('Invalid Aftertone release ID');
     }
 
-    final release = history.releases
-        .where((release) => release.id == latestId)
-        .firstOrNull;
-    if (release == null) {
-      throw const FormatException('Missing latest Aftertone release');
-    }
     if (release.prerelease) {
       throw const FormatException('Invalid latest Aftertone release');
     }
@@ -85,7 +105,7 @@ class UpdateService {
     return AppRelease(
       version: version,
       notes: release.body.trim(),
-      releaseUri: Uri.parse('$baseUrl/download#release-$latestId'),
+      releaseUri: Uri.parse('$baseUrl/download#release-${release.id}'),
       downloadUri: Uri.parse('$baseUrl/download/releases/$tag/$assetName'),
     );
   }

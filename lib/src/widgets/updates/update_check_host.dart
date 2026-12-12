@@ -4,7 +4,7 @@ import 'package:aftertone/src/widgets/updates/update_check.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Runs one non-blocking check after the first frame of each app session.
+/// Attempts a non-blocking startup check; the controller enforces its interval.
 class UpdateCheckHost extends ConsumerStatefulWidget {
   const new({super.key, required this.navigatorKey, required this.child});
 

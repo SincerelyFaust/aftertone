@@ -246,6 +246,9 @@ class Translations$updates$en_GB {
 	/// en-GB: 'Check for updates'
 	String get check => 'Check for updates';
 
+	/// en-GB: 'Check for updates ($seconds s)'
+	String checkCooldown({required Object seconds}) => 'Check for updates (${seconds} s)';
+
 	/// en-GB: 'Look for a newer version of Aftertone.'
 	String get checkDescription => 'Look for a newer version of Aftertone.';
 
@@ -1173,6 +1176,7 @@ extension on Translations {
 			'settings.about.licenses.title' => 'Open source licenses',
 			'settings.about.licenses.subtitle' => 'View licenses for the libraries used',
 			'updates.check' => 'Check for updates',
+			'updates.checkCooldown' => ({required Object seconds}) => 'Check for updates (${seconds} s)',
 			'updates.checkDescription' => 'Look for a newer version of Aftertone.',
 			'updates.checking' => 'Checking for updates...',
 			'updates.available' => 'Update available',

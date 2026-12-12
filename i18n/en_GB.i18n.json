@@ -249,6 +249,7 @@
   },
   "updates": {
     "check": "Check for updates",
+    "checkCooldown": "Check for updates ($seconds s)",
     "checkDescription": "Look for a newer version of Aftertone.",
     "checking": "Checking for updates...",
     "available": "Update available",

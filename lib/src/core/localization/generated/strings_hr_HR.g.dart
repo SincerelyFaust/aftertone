@@ -169,6 +169,7 @@ class _Translations$updates$hr_HR implements Translations$updates$en_GB {
 
 	// Translations
 	@override String get check => 'Provjeri ažuriranja';
+	@override String checkCooldown({required Object seconds}) => 'Provjeri ažuriranja (${seconds} s)';
 	@override String get checkDescription => 'Provjeri je li dostupna novija verzija Aftertonea.';
 	@override String get checking => 'Provjera ažuriranja...';
 	@override String get available => 'Dostupno je ažuriranje';
@@ -767,6 +768,7 @@ extension on TranslationsHrHr {
 			'settings.about.licenses.title' => 'Licence otvorenog koda',
 			'settings.about.licenses.subtitle' => 'Pregled licenci korištenih biblioteka',
 			'updates.check' => 'Provjeri ažuriranja',
+			'updates.checkCooldown' => ({required Object seconds}) => 'Provjeri ažuriranja (${seconds} s)',
 			'updates.checkDescription' => 'Provjeri je li dostupna novija verzija Aftertonea.',
 			'updates.checking' => 'Provjera ažuriranja...',
 			'updates.available' => 'Dostupno je ažuriranje',

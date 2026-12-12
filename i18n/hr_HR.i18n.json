@@ -249,6 +249,7 @@
   },
   "updates": {
     "check": "Provjeri ažuriranja",
+    "checkCooldown": "Provjeri ažuriranja ($seconds s)",
     "checkDescription": "Provjeri je li dostupna novija verzija Aftertonea.",
     "checking": "Provjera ažuriranja...",
     "available": "Dostupno je ažuriranje",

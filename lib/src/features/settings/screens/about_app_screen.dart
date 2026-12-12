@@ -21,7 +21,9 @@ class AboutAppScreen extends ConsumerWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final package = ref.watch(packageInfoProvider);
-    final checking = ref.watch(updateCheckControllerProvider);
+    final updateCheck = ref.watch(updateCheckControllerProvider);
+    final checking = updateCheck.checking;
+    final cooldown = updateCheck.cooldownSeconds;
     return SettingsDetailScaffold(
       title: t.settings.about.title,
       children: [
@@ -78,13 +80,19 @@ class AboutAppScreen extends ConsumerWidget {
               const SizedBox(height: 8),
               Center(
                 child: TextButton.icon(
-                  onPressed: checking
+                  onPressed: checking || cooldown > 0
                       ? null
                       : () => checkForUpdates(context, ref),
                   icon: checking
                       ? const AppActivityIndicator(size: 18)
                       : const Icon(Icons.system_update_alt_rounded, size: 18),
-                  label: Text(checking ? t.updates.checking : t.updates.check),
+                  label: Text(
+                    checking
+                        ? t.updates.checking
+                        : cooldown > 0
+                        ? t.updates.checkCooldown(seconds: cooldown)
+                        : t.updates.check,
+                  ),
                 ),
               ),
             ],
