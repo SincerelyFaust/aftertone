@@ -6,7 +6,7 @@
   </picture>
   <br /><br />
   <p><em>Find your words in music.</em></p>
-  <p>An open-source lyrics app for discovering songs, saving meaningful lyrics, and creating shareable lyric cards. Built with Flutter.</p>
+  <p>An open-source lyrics app for discovering songs, saving meaningful lyrics, and creating shareable lyric cards.</p>
   <p>
     <a href="https://aftertone.marinhedes.com/download/android"><strong>Android (.apk)</strong></a> ·
     <a href="https://aftertone.marinhedes.com/download/ios"><strong>iOS (.ipa)</strong></a> ·
