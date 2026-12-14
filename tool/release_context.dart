@@ -1,12 +1,57 @@
 import 'dart:io';
 
+import 'src/cli.dart';
 import 'src/files.dart';
 import 'src/git.dart';
 import 'src/process.dart';
 import 'src/validation.dart';
 
-Future<void> main(List<String> arguments) =>
-    runTool((process) => collectReleaseContext(process, arguments));
+const _usage = r'''
+Usage:
+  fvm dart run tool/release_context.dart [options] [base-tag] [output-directory]
+
+Export the committed changes and source snapshots for release notes.
+Requires a clean working tree. Does not build, push or publish.
+Existing archives are never overwritten.
+
+Arguments:
+  base-tag          Positional alternative to --base-tag.
+  output-directory  Positional alternative to --output-directory.
+
+Examples:
+  fvm dart run tool/release_context.dart --base-tag v1.1.1
+  fvm dart run tool/release_context.dart v1.1.1 "$HOME/Desktop"''';
+
+Future<void> main(List<String> arguments) => runCli(
+  arguments,
+  usage: _usage,
+  parser: cliParser()
+    ..addOption(
+      'base-tag',
+      abbr: 'b',
+      valueHelp: 'tag',
+      help:
+          'Previous stable release tag.\n'
+          'Defaults to the nearest reachable version tag.',
+    )
+    ..addOption(
+      'output-directory',
+      abbr: 'o',
+      valueHelp: 'path',
+      help: r'Output directory. Defaults to $HOME/Downloads.',
+    ),
+  positionalOptions: const ['base-tag', 'output-directory'],
+  action: (positional) async {
+    if (positional.isNotEmpty &&
+        positional.first.isNotEmpty &&
+        !isStableTag(positional.first)) {
+      throw const ToolException(
+        'Expected a stable release tag such as v1.0.0.',
+      );
+    }
+    await runTool((process) => collectReleaseContext(process, positional));
+  },
+);
 
 Future<void> collectReleaseContext(
   ToolProcess process,

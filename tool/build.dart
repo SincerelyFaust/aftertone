@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'src/android.dart';
+import 'src/cli.dart';
 import 'src/files.dart';
 import 'src/git.dart';
 import 'src/ios.dart';
@@ -8,12 +9,27 @@ import 'src/process.dart';
 import 'src/release_info.dart';
 import 'src/validation.dart';
 
-Future<void> main(List<String> arguments) => runTool((process) async {
-  if (arguments.isNotEmpty) {
-    throw const ToolException('Usage: fvm dart run tool/build.dart');
-  }
-  await buildRelease(process);
-});
+const _usage = '''
+Usage: fvm dart run tool/build.dart [options]
+
+Build signed Android and unsigned iOS release assets locally.
+Requires macOS, signing configuration and a clean Git working tree.
+Runs code generation, translation checks and static analysis.
+Writes APK, IPA, checksums and build metadata to build/release/.
+Does not publish or push anything. Flutter clean removes build/screenshots/.
+
+Environment:
+  APKSIGNER  Optional path to the Android SDK apksigner executable.
+
+Example:
+  fvm dart run tool/build.dart''';
+
+Future<void> main(List<String> arguments) => runCli(
+  arguments,
+  usage: _usage,
+  parser: cliParser(),
+  action: (_) => runTool(buildRelease),
+);
 
 /// Shared with deploy.dart so both phases use the same validated revision.
 Future<void> buildRelease(ToolProcess process, {ReleaseInfo? expected}) async {

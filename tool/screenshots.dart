@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'src/android.dart';
+import 'src/cli.dart';
 import 'src/files.dart';
 import 'src/ios.dart';
 import 'src/process.dart';
@@ -11,24 +12,40 @@ const _target = 'tool/screenshots/main.dart';
 const _separator =
     '============================================================';
 
-Future<void> main(List<String> arguments) async {
-  if (arguments.isNotEmpty && ['-h', '--help'].contains(arguments.first)) {
-    stdout.writeln(screenshotUsage);
-    return;
-  }
-  final ScreenshotOptions options;
-  try {
-    options = ScreenshotOptions.parse(arguments);
-  } on ToolException {
-    stdout.writeln(screenshotUsage);
-    exitCode = 1;
-    return;
-  }
-  await runTool(
-    (process) => captureScreenshots(process, options),
-    environment: screenshotEnvironment(Platform.environment),
-  );
-}
+Future<void> main(List<String> arguments) => runCli(
+  arguments,
+  usage: screenshotUsage,
+  parser: cliParser()
+    ..addOption(
+      'platform',
+      abbr: 'p',
+      allowed: ['all', 'android', 'ios'],
+      defaultsTo: 'all',
+      help: 'Target platform.',
+    )
+    ..addOption(
+      'theme',
+      abbr: 't',
+      allowed: ['all', 'light', 'dark'],
+      defaultsTo: 'all',
+      help: 'Application theme.',
+    )
+    ..addOption(
+      'language',
+      abbr: 'l',
+      allowed: ['en_GB', 'hr_HR', 'all'],
+      defaultsTo: 'en_GB',
+      help: 'Application language.',
+    ),
+  positionalOptions: const ['platform', 'theme', 'language'],
+  action: (positional) async {
+    final options = ScreenshotOptions.parse(positional);
+    await runTool(
+      (process) => captureScreenshots(process, options),
+      environment: screenshotEnvironment(Platform.environment),
+    );
+  },
+);
 
 Future<void> captureScreenshots(
   ToolProcess process,
