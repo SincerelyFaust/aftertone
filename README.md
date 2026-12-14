@@ -47,7 +47,7 @@ fvm flutter run
 
 The Flutter version is pinned in [`.fvmrc`](.fvmrc). For iOS development, a Mac with Xcode is required; configure signing if prompted.
 
-See [BUILD.md](BUILD.md) for release signing, building and publishing.
+See [BUILD.md](BUILD.md) for the Dart-based build, release and screenshot tools, including signing and publishing instructions.
 
 ## Contributing
 

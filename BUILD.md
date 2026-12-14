@@ -18,7 +18,20 @@ fvm install
 fvm flutter doctor -v
 ```
 
-Resolve relevant Android and iOS tooling issues before building. The scripts use the existing FVM configuration and do not install system tools or change your signing settings.
+Resolve relevant Android and iOS tooling issues before building. Project tooling lives in `tool/` and uses the Dart SDK bundled with the Flutter version in `.fvmrc`. Run commands through `fvm dart run` from the repository root. The tools do not install system tools or change your signing settings.
+
+The original six shell scripts are temporarily retained under `scripts/` as a fallback until the Dart replacements have been validated on macOS, including interrupted captures and the release build. Do not mix the two implementations during the same operation. Remove the legacy directory in a separate commit after verification.
+
+### Validate project tooling
+
+Format and analyze the Dart tooling before committing changes.
+
+```bash
+fvm dart format tool
+fvm flutter analyze
+```
+
+CI runs Flutter static analysis and translation checks using its pinned Flutter SDK. Verify tooling changes locally without publishing a release. The screenshot tool streams non-interactive output; if FVM needs interactive setup, run `fvm install` first. The tool handles SIGINT and SIGTERM, stops the active child command and runs cleanup, including status-bar restoration. Forced termination (`SIGKILL`), power loss or a disconnected simulator cannot guarantee cleanup; clear iOS overrides with `xcrun simctl status_bar <uuid> clear` if necessary.
 
 ## Android signing (one-time setup)
 
@@ -86,14 +99,14 @@ The scripts derive the version, tag (`v<version>`) and source commit automatical
 To prepare release notes or review changes since the previous release, commit all intended changes and run:
 
 ```bash
-./scripts/release-context.sh
+fvm dart run tool/release_context.dart
 ```
 
 The script uses the nearest reachable version tag by default and requires a stable release tag. To select a specific previous release or change the output directory:
 
 ```bash
-./scripts/release-context.sh v1.0.0
-./scripts/release-context.sh v1.0.0 "$HOME/Desktop"
+fvm dart run tool/release_context.dart v1.0.0
+fvm dart run tool/release_context.dart v1.0.0 "$HOME/Desktop"
 ```
 
 It requires Git, `zip` and a clean working tree. The base tag must be an ancestor of `HEAD` and point to an earlier commit. If `HEAD` is already tagged, specify an earlier release tag explicitly.
@@ -130,16 +143,16 @@ The script installs a debug-only build using the normal Aftertone application ID
 With the intended source and generated files up to date, capture both platforms, both themes and English (UK):
 
 ```bash
-./scripts/screenshots.sh
+fvm dart run tool/screenshots.dart
 ```
 
 To capture only the existing README's dark iOS style, or other combinations:
 
 ```bash
-./scripts/screenshots.sh ios dark
-./scripts/screenshots.sh android light
-./scripts/screenshots.sh ios all all
-./scripts/screenshots.sh ios dark hr_HR
+fvm dart run tool/screenshots.dart ios dark
+fvm dart run tool/screenshots.dart android light
+fvm dart run tool/screenshots.dart ios all all
+fvm dart run tool/screenshots.dart ios dark hr_HR
 ```
 
 The positional arguments are platform (`all`, `android`, `ios`), theme (`all`, `light`, `dark`) and language (`en_GB`, `hr_HR`, `all`). The defaults are `all all en_GB`. Boot only one device of each requested platform, or specify the target explicitly:
@@ -147,15 +160,15 @@ The positional arguments are platform (`all`, `android`, `ios`), theme (`all`, `
 ```bash
 adb devices
 xcrun simctl list devices booted
-ANDROID_DEVICE=emulator-5554 ./scripts/screenshots.sh android dark
-IOS_DEVICE="<simulator-uuid>" ./scripts/screenshots.sh ios dark
+ANDROID_DEVICE=emulator-5554 fvm dart run tool/screenshots.dart android dark
+IOS_DEVICE="<simulator-uuid>" fvm dart run tool/screenshots.dart ios dark
 ```
 
 Replace `<simulator-uuid>` with the booted simulator's actual UUID. If `adb` is not on `PATH`, the script searches the configured Android SDK or default macOS SDK directory.
 
 The capture entry point (`tool/screenshots/main.dart`) uses the production app, real Drift repositories and a curated selection of real songs retrieved from LRCLIB at startup. It seeds an isolated in-memory SQLite database and preferences store with history, favourite songs, saved excerpts and cache entries on each launch. An internet connection is required to retrieve the initial song data and lyrics; subsequent fixture requests are served from memory. The update service and example backup file are supplied locally. No demo data is bundled by the normal release entry point.
 
-The script captures eleven screenshot subjects, covering the main app flows and data management screens. iOS status-bar overrides are applied automatically; Android status-bar demo mode is best-effort, depending on the emulator's system image. The script clears its status-bar overrides on exit. Each successful combination produces eleven full-resolution PNGs in the ignored directory:
+The script captures eleven screenshot subjects, covering the main app flows and data management screens. iOS status-bar overrides are applied automatically; Android status-bar demo mode is best-effort, depending on the emulator's system image. The tool attempts to clear its status-bar overrides on normal exit, failure, SIGINT and SIGTERM. It restores the prior Android demo-mode permission and reports failed restoration. Each successful combination produces eleven full-resolution PNGs in the ignored directory:
 
 ```text
 build/screenshots/ios/dark/en_GB/
@@ -172,11 +185,11 @@ build/screenshots/ios/dark/en_GB/
 └── about.png
 ```
 
-A complete capture does not overwrite existing documentation assets. If a flow fails, its Maestro diagnostics are retained in the output directory. UI changes can require updating selectors in `tool/screenshots/capture.yaml`; use `maestro studio` or `maestro hierarchy` to inspect the running demo app. The capture waits for screen-specific content before taking a screenshot, and the script rejects byte-identical captures of different screen subjects before replacing the output set. Visually inspect the resulting images before publishing them; these checks do not guarantee that every capture is correct.
+A complete capture does not overwrite existing documentation assets. If a flow fails or a capture is invalid, its Maestro diagnostics are retained in the output directory. Earlier captures are retained without a completion marker until a complete replacement set is available. UI changes can require updating selectors in `tool/screenshots/capture.yaml`; use `maestro studio` or `maestro hierarchy` to inspect the running demo app. The capture waits for screen-specific content before taking a screenshot, and the script rejects byte-identical captures of different screen subjects before replacing the output set. Visually inspect the resulting images before publishing them; these checks do not guarantee that every capture is correct.
 
-Generated screenshots can be copied into the documentation or website manually as needed. Optimise the PNGs losslessly for `docs/screenshots/` and use lossless WebP for the website’s `public/images/screenshots/` directory. Preserve the original dimensions, verify the exported images and update website image dimensions if the capture resolution changes. Screenshot builds do not need release signing and do not call `deploy.sh`.
+Generated screenshots can be copied into the documentation or website manually as needed. Optimise the PNGs losslessly for `docs/screenshots/` and use lossless WebP for the website’s `public/images/screenshots/` directory. Preserve the original dimensions, verify the exported images and update website image dimensions if the capture resolution changes. Screenshot builds do not need release signing and do not call `tool/deploy.dart`.
 
-**Preserve any screenshots you want to keep before running `build.sh` or `deploy.sh`.** The release build runs `fvm flutter clean`, which removes `build/screenshots/`. Copy the screenshots outside the build directory first, for example:
+**Preserve any screenshots you want to keep before running `tool/build.dart` or `tool/deploy.dart`.** The release build runs `fvm flutter clean`, which removes `build/screenshots/`. Copy the screenshots outside the build directory first, for example:
 
 ```bash
 cp -R build/screenshots "$HOME/Downloads/aftertone-screenshots"
@@ -187,7 +200,7 @@ cp -R build/screenshots "$HOME/Downloads/aftertone-screenshots"
 From the repository root:
 
 ```bash
-./scripts/build.sh
+fvm dart run tool/build.dart
 ```
 
 The script performs dependency installation, code generation, translation checks and Flutter analysis, then builds both platforms. If any tracked or unignored files change during generation or building, it stops so you can review and commit them before rebuilding.
@@ -226,36 +239,36 @@ To verify the checksums manually:
 After building and testing:
 
 ```bash
-./scripts/release.sh
+fvm dart run tool/release.dart
 ```
 
 Or supply your own Markdown release notes:
 
 ```bash
-./scripts/release.sh "$HOME/Downloads/aftertone-release-notes.md"
+fvm dart run tool/release.dart "$HOME/Downloads/aftertone-release-notes.md"
 ```
 
 Without a notes file, GitHub generates release notes automatically. Keep custom notes outside the checkout (or in an already ignored location outside `build/`) so they do not dirty the working tree or disappear when Flutter cleans.
 
-The script verifies the local assets and their recorded source commit, pushes `main` and the annotated version tag without force, then publishes a GitHub release marked as latest with the APK, IPA and checksum file. It refuses to overwrite an existing release. The title is `Aftertone v<version>`.
+The script verifies the local assets and their recorded source commit, pushes `main` and the annotated version tag without force, then publishes a GitHub release marked as latest with the APK, IPA and checksum file. It refuses to overwrite an existing release or proceed when GitHub release availability cannot be confirmed. Both fetch and push remotes must point to the official repository. The title is `Aftertone v<version>`.
 
 ## Build and publish in one command
 
 For a version that is ready to distribute:
 
 ```bash
-./scripts/deploy.sh
+fvm dart run tool/deploy.dart
 ```
 
 With custom notes:
 
 ```bash
-./scripts/deploy.sh "$HOME/Downloads/aftertone-release-notes.md"
+fvm dart run tool/deploy.dart "$HOME/Downloads/aftertone-release-notes.md"
 ```
 
 This runs both scripts in order and publishes immediately on success. Use the separate build and release steps when you need to test the exact binaries before publication. No device tests, signing-key creation, source commits or version bumps are automated.
 
-If publishing fails after pushing the tag, resolve the error and rerun `release.sh` using the same build and source commit. A tag pointing to that commit can be reused. If GitHub has already created a draft release, inspect it and complete it manually (or remove only the failed draft before retrying). Do not delete or overwrite a published release to retry.
+If publishing fails after pushing the tag, resolve the error and rerun `tool/release.dart` using the same build and source commit. A tag pointing to that commit can be reused. If GitHub has already created a draft release, inspect it and complete it manually (or remove only the failed draft before retrying). Do not delete or overwrite a published release to retry.
 
 The stable asset filenames keep the README's latest-release links working for future versions.
 
