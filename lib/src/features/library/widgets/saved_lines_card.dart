@@ -63,8 +63,6 @@ class _SavedLinesCardState extends ConsumerState<SavedLinesCard> {
                   const SizedBox(height: 10),
                   Text(
                     selection.text,
-                    maxLines: 8,
-                    overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w600,
                       height: 1.4,
