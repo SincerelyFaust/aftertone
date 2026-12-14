@@ -20,8 +20,6 @@ fvm flutter doctor -v
 
 Resolve relevant Android and iOS tooling issues before building. Project tooling lives in `tool/` and uses the Dart SDK bundled with the Flutter version in `.fvmrc`. Run commands through `fvm dart run` from the repository root. The tools do not install system tools or change your signing settings.
 
-The original six shell scripts are temporarily retained under `scripts/` as a fallback until the Dart replacements have been validated on macOS, including interrupted captures and the release build. Do not mix the two implementations during the same operation. Remove the legacy directory in a separate commit after verification.
-
 ### Validate project tooling
 
 Format and analyze the Dart tooling before committing changes.
