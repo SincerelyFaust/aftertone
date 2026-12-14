@@ -1,4 +1,5 @@
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
+import 'package:aftertone/src/features/settings/models/backup_action.dart';
 import 'package:aftertone/src/features/settings/widgets/backup_export_view.dart';
 import 'package:aftertone/src/features/settings/widgets/backup_restore_view.dart';
 import 'package:aftertone/src/features/settings/widgets/settings_detail_scaffold.dart';
@@ -15,26 +16,26 @@ class BackupScreen extends StatefulWidget {
 
 class _BackupScreenState extends State<BackupScreen> {
   _BackupOperation _operation = _BackupOperation.exportData;
-  final ValueNotifier<bool> _busy = ValueNotifier<bool>(false);
+  final _activeAction = ValueNotifier<BackupAction?>(null);
 
   @override
   void dispose() {
-    _busy.dispose();
+    _activeAction.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
-    valueListenable: _busy,
-    builder: (context, busy, _) => BackupExportView(
-      busy: _busy,
+  Widget build(BuildContext context) => ValueListenableBuilder<BackupAction?>(
+    valueListenable: _activeAction,
+    builder: (context, action, _) => BackupExportView(
+      activeAction: _activeAction,
       // Both workflows stay mounted; only the active one supplies the
       // scaffold's content and bottom action bar.
       builder: (exportContent, exportActionBar) => BackupRestoreView(
-        busy: _busy,
+        activeAction: _activeAction,
         builder: (restoreContent, restoreActionBar) => _buildScaffold(
           context,
-          busy: busy,
+          busy: action != null,
           content: _operation == _BackupOperation.importData
               ? restoreContent
               : exportContent,
@@ -75,7 +76,7 @@ class _BackupScreenState extends State<BackupScreen> {
             onSelectionChanged: busy
                 ? null
                 : (selection) {
-                    if (_busy.value) return;
+                    if (_activeAction.value != null) return;
                     setState(() => _operation = selection.first);
                   },
           ),

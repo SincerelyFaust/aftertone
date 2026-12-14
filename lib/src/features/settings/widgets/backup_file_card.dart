@@ -2,6 +2,7 @@ import 'package:aftertone/src/core/extensions/context_extensions.dart';
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/features/settings/models/backup_data.dart';
 import 'package:aftertone/src/theme/app_shapes.dart';
+import 'package:aftertone/src/widgets/app_activity_indicator.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,11 +12,13 @@ class BackupFileCard extends StatelessWidget {
     required this.backup,
     required this.fileName,
     required this.onChangeFile,
+    required this.loading,
   });
 
   final BackupData backup;
   final String fileName;
   final VoidCallback? onChangeFile;
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
@@ -79,9 +82,11 @@ class BackupFileCard extends StatelessWidget {
             const Divider(),
             Center(
               child: TextButton.icon(
-                onPressed: onChangeFile,
-                icon: const Icon(Icons.folder_open_rounded, size: 18),
-                label: Text(t.changeFile),
+                onPressed: loading ? null : onChangeFile,
+                icon: loading
+                    ? const AppActivityIndicator(size: 18)
+                    : const Icon(Icons.folder_open_rounded, size: 18),
+                label: Text(loading ? context.t.common.loading : t.changeFile),
               ),
             ),
           ],

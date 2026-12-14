@@ -5,6 +5,7 @@ import 'package:aftertone/src/core/providers/core_providers.dart';
 import 'package:aftertone/src/core/providers/package_info_provider.dart';
 import 'package:aftertone/src/features/library/providers/library_provider.dart';
 import 'package:aftertone/src/features/search/providers/search_history_provider.dart';
+import 'package:aftertone/src/features/settings/models/backup_action.dart';
 import 'package:aftertone/src/features/settings/models/backup_data.dart';
 import 'package:aftertone/src/features/settings/providers/backup_provider.dart';
 import 'package:aftertone/src/features/settings/providers/language_provider.dart';
@@ -18,9 +19,9 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BackupExportView extends ConsumerStatefulWidget {
-  const new({super.key, required this.busy, required this.builder});
+  const new({super.key, required this.activeAction, required this.builder});
 
-  final ValueNotifier<bool> busy;
+  final ValueNotifier<BackupAction?> activeAction;
   final Widget Function(List<Widget> children, Widget actionBar) builder;
 
   @override
@@ -30,9 +31,11 @@ class BackupExportView extends ConsumerStatefulWidget {
 class _BackupExportViewState extends ConsumerState<BackupExportView> {
   Set<BackupSection> _selected = BackupSection.values.toSet();
 
+  bool get _busy => widget.activeAction.value != null;
+
   Future<void> _export() async {
-    if (widget.busy.value || _selected.isEmpty) return;
-    widget.busy.value = true;
+    if (_busy || _selected.isEmpty) return;
+    widget.activeAction.value = BackupAction.exportData;
     try {
       final serviceFuture = ref.read(backupServiceProvider.future);
       final files = ref.read(fileServiceProvider);
@@ -64,7 +67,7 @@ class _BackupExportViewState extends ConsumerState<BackupExportView> {
     } on Object {
       if (mounted) context.showMessage(context.t.settings.backup.exportError);
     } finally {
-      if (mounted) widget.busy.value = false;
+      if (mounted) widget.activeAction.value = null;
     }
   }
 
@@ -85,7 +88,7 @@ class _BackupExportViewState extends ConsumerState<BackupExportView> {
       BackupSectionList(
         available: BackupSection.values.toSet(),
         selected: _selected,
-        enabled: !widget.busy.value,
+        enabled: !_busy,
         onChanged: (selected) => setState(() => _selected = selected),
         count: (section) => switch (section) {
           BackupSection.favourites => library?.favourites.length,
@@ -103,7 +106,8 @@ class _BackupExportViewState extends ConsumerState<BackupExportView> {
       BackupActionBar(
         icon: Icons.upload_file_rounded,
         label: t.exportAction,
-        onPressed: widget.busy.value || _selected.isEmpty ? null : _export,
+        loading: widget.activeAction.value == BackupAction.exportData,
+        onPressed: _busy || _selected.isEmpty ? null : _export,
       ),
     );
   }

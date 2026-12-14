@@ -7,6 +7,7 @@ import 'package:aftertone/src/features/library/providers/library_provider.dart';
 import 'package:aftertone/src/features/lyrics/models/song.dart';
 import 'package:aftertone/src/features/lyrics/providers/lyrics_providers.dart';
 import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
+import 'package:aftertone/src/widgets/app_activity_indicator.dart';
 import 'package:aftertone/src/widgets/app_back_button.dart';
 import 'package:aftertone/src/widgets/app_scroll_view.dart';
 import 'package:aftertone/src/widgets/app_state_view.dart';
@@ -66,6 +67,8 @@ class _LyricsReader extends ConsumerStatefulWidget {
 
 class _LyricsReaderState extends ConsumerState<_LyricsReader> {
   final Set<int> _selected = {};
+  bool _saving = false;
+  bool _togglingFavourite = false;
   late final List<String> _lines = widget.song.lyrics.split('\n');
   String get _selection => (_selected.toList()..sort())
       .map((index) => _lines[index].trim())
@@ -90,6 +93,7 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
   }
 
   void _toggle(int index) {
+    if (_saving) return;
     if (_selected.contains(index)) {
       setState(() => _selected.remove(index));
       return;
@@ -103,12 +107,28 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
   }
 
   Future<void> _save() async {
+    if (_saving || _selected.isEmpty) return;
     final selection = _savedLines;
+    setState(() => _saving = true);
     try {
       await ref.read(libraryProvider.notifier).saveLines(selection);
       if (mounted) context.showMessage(context.t.library.savedMessage);
     } on Object {
       if (mounted) context.showMessage(context.t.common.saveError);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _toggleFavourite() async {
+    if (_togglingFavourite) return;
+    setState(() => _togglingFavourite = true);
+    try {
+      await ref.read(libraryProvider.notifier).toggleFavourite(widget.song);
+    } on Object {
+      if (mounted) context.showMessage(context.t.common.saveError);
+    } finally {
+      if (mounted) setState(() => _togglingFavourite = false);
     }
   }
 
@@ -136,20 +156,14 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
               tooltip: favourite
                   ? t.lyrics.favourite.remove
                   : t.lyrics.favourite.save,
-              icon: Icon(
-                favourite
-                    ? Icons.bookmark_rounded
-                    : Icons.bookmark_border_rounded,
-              ),
-              onPressed: () async {
-                try {
-                  await ref
-                      .read(libraryProvider.notifier)
-                      .toggleFavourite(song);
-                } on Object {
-                  if (context.mounted) context.showMessage(t.common.saveError);
-                }
-              },
+              icon: _togglingFavourite
+                  ? const AppActivityIndicator(size: 18)
+                  : Icon(
+                      favourite
+                          ? Icons.bookmark_rounded
+                          : Icons.bookmark_border_rounded,
+                    ),
+              onPressed: _togglingFavourite ? null : _toggleFavourite,
             ),
           ],
         ),
@@ -209,7 +223,7 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
                           borderRadius: BorderRadius.circular(10),
                           child: InkWell(
                             borderRadius: BorderRadius.circular(10),
-                            onTap: () => _toggle(index),
+                            onTap: _saving ? null : () => _toggle(index),
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                 vertical: 7,
@@ -247,19 +261,27 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
                       children: [
                         IconButton(
                           tooltip: t.lyrics.selection.clear,
-                          onPressed: () => setState(_selected.clear),
+                          onPressed: _saving
+                              ? null
+                              : () => setState(_selected.clear),
                           icon: const Icon(Icons.close),
                         ),
                         IconButton(
                           tooltip: t.lyrics.selection.save,
-                          onPressed: _save,
-                          icon: const Icon(Icons.bookmark_add_outlined),
+                          onPressed: _saving ? null : _save,
+                          icon: _saving
+                              ? const AppActivityIndicator(size: 18)
+                              : const Icon(Icons.bookmark_add_outlined),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: FilledButton.icon(
-                            onPressed: () =>
-                                context.push('/studio', extra: _savedLines),
+                            onPressed: _saving
+                                ? null
+                                : () => context.push(
+                                    '/studio',
+                                    extra: _savedLines,
+                                  ),
                             icon: const Icon(Icons.auto_awesome_outlined),
                             label: Text(
                               '${t.shareStudio.actions.createCard} '

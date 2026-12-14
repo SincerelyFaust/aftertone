@@ -2,6 +2,7 @@ import 'package:aftertone/src/core/extensions/context_extensions.dart';
 import 'package:aftertone/src/core/loading/app_loading.dart';
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/core/providers/core_providers.dart';
+import 'package:aftertone/src/features/settings/models/backup_action.dart';
 import 'package:aftertone/src/features/settings/models/backup_data.dart';
 import 'package:aftertone/src/features/settings/providers/backup_provider.dart';
 import 'package:aftertone/src/features/settings/providers/language_provider.dart';
@@ -18,9 +19,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BackupRestoreView extends ConsumerStatefulWidget {
-  const new({super.key, required this.busy, required this.builder});
+  const new({super.key, required this.activeAction, required this.builder});
 
-  final ValueNotifier<bool> busy;
+  final ValueNotifier<BackupAction?> activeAction;
   final Widget Function(List<Widget> children, Widget actionBar) builder;
 
   @override
@@ -33,12 +34,16 @@ class _BackupRestoreViewState extends ConsumerState<BackupRestoreView> {
   String? _fileName;
   BackupImportMode _mode = BackupImportMode.merge;
 
+  bool get _busy => widget.activeAction.value != null;
+
   bool get _hasStoredData =>
       _selected.any((section) => section != BackupSection.preferences);
 
   Future<void> _pick() async {
-    if (widget.busy.value) return;
-    widget.busy.value = true;
+    if (_busy) return;
+    widget.activeAction.value = _backup == null
+        ? BackupAction.chooseFile
+        : BackupAction.changeFile;
     try {
       final files = ref.read(fileServiceProvider);
       final file = await files.pickJson(maxBytes: BackupService.maxBytes);
@@ -67,7 +72,7 @@ class _BackupRestoreViewState extends ConsumerState<BackupRestoreView> {
         context.showMessage(context.t.settings.backup.readError);
       }
     } finally {
-      if (mounted) widget.busy.value = false;
+      if (mounted) widget.activeAction.value = null;
     }
   }
 
@@ -80,10 +85,10 @@ class _BackupRestoreViewState extends ConsumerState<BackupRestoreView> {
 
   Future<void> _restore() async {
     final backup = _backup;
-    if (widget.busy.value || backup == null || _selected.isEmpty) return;
+    if (_busy || backup == null || _selected.isEmpty) return;
     final selected = backup.select(_selected);
     final mode = _mode;
-    widget.busy.value = true;
+    widget.activeAction.value = BackupAction.restoreData;
     var dataRestored = false;
     try {
       if (_hasStoredData && mode == BackupImportMode.replace) {
@@ -124,7 +129,7 @@ class _BackupRestoreViewState extends ConsumerState<BackupRestoreView> {
         );
       }
     } finally {
-      if (mounted) widget.busy.value = false;
+      if (mounted) widget.activeAction.value = null;
     }
   }
 
@@ -148,7 +153,8 @@ class _BackupRestoreViewState extends ConsumerState<BackupRestoreView> {
         BackupFileCard(
           backup: backup,
           fileName: _fileName ?? t.backupFile,
-          onChangeFile: widget.busy.value ? null : _pick,
+          loading: widget.activeAction.value == BackupAction.changeFile,
+          onChangeFile: _busy ? null : _pick,
         ),
         const SizedBox(height: 24),
         AppSectionHeading(t.chooseImport),
@@ -156,7 +162,7 @@ class _BackupRestoreViewState extends ConsumerState<BackupRestoreView> {
         BackupSectionList(
           available: backup.sections,
           selected: _selected,
-          enabled: !widget.busy.value,
+          enabled: !_busy,
           onChanged: (selected) => setState(() => _selected = selected),
           count: backup.count,
         ),
@@ -168,7 +174,7 @@ class _BackupRestoreViewState extends ConsumerState<BackupRestoreView> {
           const SizedBox(height: 12),
           BackupRestoreMethodSelector(
             selected: _mode,
-            enabled: !widget.busy.value,
+            enabled: !_busy,
             onChanged: (mode) => setState(() => _mode = mode),
           ),
         ],
@@ -185,7 +191,12 @@ class _BackupRestoreViewState extends ConsumerState<BackupRestoreView> {
             ? Icons.folder_open_rounded
             : Icons.restore_rounded,
         label: backup == null ? t.chooseFile : t.importAction,
-        onPressed: widget.busy.value || (backup != null && _selected.isEmpty)
+        loading:
+            widget.activeAction.value ==
+            (backup == null
+                ? BackupAction.chooseFile
+                : BackupAction.restoreData),
+        onPressed: _busy || (backup != null && _selected.isEmpty)
             ? null
             : backup == null
             ? _pick

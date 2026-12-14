@@ -168,50 +168,56 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
   @override
   Widget build(BuildContext context) {
     final t = context.t.shareStudio;
-    return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          return AppScrollView(
-            appBar: SliverAppBar(
-              primary: false,
-              pinned: true,
-              leading: const AppBackButton(fallbackPath: '/library'),
-              titleSpacing: 8,
-              title: Text(t.title),
-              actions: [
-                IconButton(
-                  tooltip: t.preview.expand,
-                  onPressed: _sharing ? null : _expandPreview,
-                  icon: const Icon(Icons.fullscreen_rounded),
+    return PopScope<Object?>(
+      canPop: !_sharing,
+      child: Scaffold(
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            return AppScrollView(
+              appBar: SliverAppBar(
+                primary: false,
+                pinned: true,
+                leading: AppBackButton(
+                  fallbackPath: '/library',
+                  enabled: !_sharing,
+                ),
+                titleSpacing: 8,
+                title: Text(t.title),
+                actions: [
+                  IconButton(
+                    tooltip: t.preview.expand,
+                    onPressed: _sharing ? null : _expandPreview,
+                    icon: const Icon(Icons.fullscreen_rounded),
+                  ),
+                ],
+              ),
+              controller: _scrollController,
+              slivers: [
+                StudioPreview(
+                  format: _design.format,
+                  maxHeight: constraints.maxHeight,
+                  previewKey: _previewKey,
+                  card: _buildCard(onMaxFontSizeChanged: _updateMaxFontSize),
+                ),
+                StudioControls(
+                  design: _design,
+                  maxFontSize: _maxFontSize,
+                  hasAlbum: widget.selection.song.albumName.trim().isNotEmpty,
+                  disabled: _sharing,
+                  onChanged: (design) => setState(() => _design = design),
                 ),
               ],
-            ),
-            controller: _scrollController,
-            slivers: [
-              StudioPreview(
-                format: _design.format,
-                maxHeight: constraints.maxHeight,
-                previewKey: _previewKey,
-                card: _buildCard(onMaxFontSizeChanged: _updateMaxFontSize),
-              ),
-              StudioControls(
-                design: _design,
-                maxFontSize: _maxFontSize,
-                hasAlbum: widget.selection.song.albumName.trim().isNotEmpty,
-                disabled: _sharing,
-                onChanged: (design) => setState(() => _design = design),
-              ),
-            ],
-          );
-        },
-      ),
-      bottomNavigationBar: StudioActionBar(
-        shareButtonKey: _shareButtonKey,
-        moreButtonKey: _moreButtonKey,
-        activeAction: _activeAction,
-        onShare: () => _share(ShareAction.image),
-        onSave: () => _share(ShareAction.save),
-        onMore: _openShareSheet,
+            );
+          },
+        ),
+        bottomNavigationBar: StudioActionBar(
+          shareButtonKey: _shareButtonKey,
+          moreButtonKey: _moreButtonKey,
+          activeAction: _activeAction,
+          onShare: () => _share(ShareAction.image),
+          onSave: () => _share(ShareAction.save),
+          onMore: _openShareSheet,
+        ),
       ),
     );
   }

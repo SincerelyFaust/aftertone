@@ -66,155 +66,165 @@ class _CacheScreenState extends ConsumerState<CacheScreen> {
     final data = usage.asData?.value;
     final total = data == null ? 0 : data.lyricsBytes + data.searchBytes;
 
-    return SettingsDetailScaffold(
-      title: t.settings.cache.title,
-      bottomNavigationBar: data == null
-          ? null
-          : Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Divider(),
-                SafeArea(
-                  top: false,
-                  child: Center(
-                    heightFactor: 1,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 580),
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-                        child: SizedBox(
-                          width: double.infinity,
-                          child: FilledButton.icon(
-                            onPressed: _clearing || total == 0
-                                ? null
-                                : () => _clear(total),
-                            icon: const Icon(Icons.delete_outline_rounded),
-                            label: Text(t.settings.cache.clear),
+    return PopScope<Object?>(
+      canPop: !_clearing,
+      child: SettingsDetailScaffold(
+        title: t.settings.cache.title,
+        backEnabled: !_clearing,
+        bottomNavigationBar: data == null
+            ? null
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Divider(),
+                  SafeArea(
+                    top: false,
+                    child: Center(
+                      heightFactor: 1,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 580),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: FilledButton.icon(
+                              onPressed: _clearing || total == 0
+                                  ? null
+                                  : () => _clear(total),
+                              icon: _clearing
+                                  ? const AppActivityIndicator(size: 18)
+                                  : const Icon(Icons.delete_outline_rounded),
+                              label: Text(
+                                _clearing
+                                    ? t.common.loading
+                                    : t.settings.cache.clear,
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
+        children: usage.when(
+          loading: () => const [
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 40),
+              child: Center(child: AppActivityIndicator(size: 32)),
             ),
-      children: usage.when(
-        loading: () => const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(child: AppActivityIndicator(size: 32)),
-          ),
-        ],
-        error: (_, _) => [
-          AppErrorView(
-            message: t.settings.cache.loadError,
-            onRetry: () => ref.invalidate(cacheUsageProvider),
-          ),
-        ],
-        data: (data) => [
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 20),
-            child: Column(
-              children: [
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: scheme.primaryContainer,
-                    borderRadius: AppShapes.controlGroup,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Icon(
-                      Icons.storage_rounded,
-                      size: 40,
-                      color: scheme.primary,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  _formatSize(data.lyricsBytes + data.searchBytes),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.displaySmall,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  t.settings.cache.cachedData,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
+          ],
+          error: (_, _) => [
+            AppErrorView(
+              message: t.settings.cache.loadError,
+              onRetry: () => ref.invalidate(cacheUsageProvider),
             ),
-          ),
-          const SizedBox(height: 12),
-          Card(
-            color: scheme.surfaceContainerLow,
-            child: Column(
-              children: [
-                _UsageTile(
-                  icon: Icons.music_note_rounded,
-                  title: t.settings.cache.lyrics,
-                  size: _formatSize(data.lyricsBytes),
-                ),
-                const Divider(indent: 52, endIndent: 16),
-                _UsageTile(
-                  icon: Icons.search_rounded,
-                  title: t.settings.cache.searchResults,
-                  size: _formatSize(data.searchBytes),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              t.settings.cache.sizeEstimate,
-              style: theme.textTheme.bodySmall,
-            ),
-          ),
-          const SizedBox(height: 20),
-          Card(
-            color: scheme.surfaceContainerLow,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+          ],
+          data: (data) => [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              child: Column(
                 children: [
-                  SizedBox(
-                    width: 24,
-                    child: Icon(
-                      Icons.info_outline_rounded,
-                      size: 20,
-                      color: scheme.onSurfaceVariant,
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: scheme.primaryContainer,
+                      borderRadius: AppShapes.controlGroup,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Icon(
+                        Icons.storage_rounded,
+                        size: 40,
+                        color: scheme.primary,
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          t.settings.cache.explanation,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          t.settings.cache.librarySafe,
-                          style: theme.textTheme.bodyMedium,
-                        ),
-                      ],
+                  const SizedBox(height: 16),
+                  Text(
+                    _formatSize(data.lyricsBytes + data.searchBytes),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.displaySmall,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    t.settings.cache.cachedData,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
                     ),
                   ),
                 ],
               ),
             ),
-          ),
-        ],
+            const SizedBox(height: 12),
+            Card(
+              color: scheme.surfaceContainerLow,
+              child: Column(
+                children: [
+                  _UsageTile(
+                    icon: Icons.music_note_rounded,
+                    title: t.settings.cache.lyrics,
+                    size: _formatSize(data.lyricsBytes),
+                  ),
+                  const Divider(indent: 52, endIndent: 16),
+                  _UsageTile(
+                    icon: Icons.search_rounded,
+                    title: t.settings.cache.searchResults,
+                    size: _formatSize(data.searchBytes),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(
+                t.settings.cache.sizeEstimate,
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Card(
+              color: scheme.surfaceContainerLow,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 24,
+                      child: Icon(
+                        Icons.info_outline_rounded,
+                        size: 20,
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            t.settings.cache.explanation,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            t.settings.cache.librarySafe,
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

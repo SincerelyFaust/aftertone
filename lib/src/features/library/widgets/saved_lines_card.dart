@@ -2,6 +2,7 @@ import 'package:aftertone/src/core/extensions/context_extensions.dart';
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/features/library/models/library_data.dart';
 import 'package:aftertone/src/features/library/providers/library_provider.dart';
+import 'package:aftertone/src/widgets/app_activity_indicator.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,7 +31,10 @@ class _SavedLinesCardState extends ConsumerState<SavedLinesCard> {
     }
   }
 
-  void _openStudio() => context.push('/studio', extra: widget.selection);
+  Future<void> _openStudio() async {
+    if (_removing) return;
+    await context.push('/studio', extra: widget.selection);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +49,7 @@ class _SavedLinesCardState extends ConsumerState<SavedLinesCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           InkWell(
-            onTap: _openStudio,
+            onTap: _removing ? null : _openStudio,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
               child: Column(
@@ -119,7 +123,7 @@ class _SavedLinesCardState extends ConsumerState<SavedLinesCard> {
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: TextButton.icon(
-                      onPressed: _openStudio,
+                      onPressed: _removing ? null : _openStudio,
                       icon: const Icon(Icons.auto_awesome_outlined, size: 18),
                       label: Text(t.shareStudio.actions.createCard),
                     ),
@@ -128,7 +132,9 @@ class _SavedLinesCardState extends ConsumerState<SavedLinesCard> {
                 IconButton(
                   tooltip: t.library.savedLines.remove,
                   onPressed: _removing ? null : _remove,
-                  icon: const Icon(Icons.delete_outline_rounded),
+                  icon: _removing
+                      ? const AppActivityIndicator(size: 18)
+                      : const Icon(Icons.delete_outline_rounded),
                   color: scheme.onSurfaceVariant,
                 ),
               ],

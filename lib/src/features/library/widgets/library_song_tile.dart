@@ -57,7 +57,7 @@ class _LibrarySongTileState extends ConsumerState<LibrarySongTile> {
           extentRatio: 0.28,
           children: [
             SlidableAction(
-              onPressed: (_) => _remove(),
+              onPressed: _removing ? null : (_) => _remove(),
               backgroundColor: scheme.errorContainer,
               foregroundColor: scheme.onErrorContainer,
               icon: Icons.delete_outline_rounded,

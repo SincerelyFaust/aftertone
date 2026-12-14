@@ -1,3 +1,5 @@
+import 'package:aftertone/src/core/localization/generated/strings.g.dart';
+import 'package:aftertone/src/widgets/app_activity_indicator.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Matches the outlined bottom action bars used in Cache and Share Studio.
@@ -7,11 +9,13 @@ class BackupActionBar extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onPressed,
+    required this.loading,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback? onPressed;
+  final bool loading;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -30,9 +34,11 @@ class BackupActionBar extends StatelessWidget {
               child: SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
-                  onPressed: onPressed,
-                  icon: Icon(icon),
-                  label: Text(label),
+                  onPressed: loading ? null : onPressed,
+                  icon: loading
+                      ? const AppActivityIndicator(size: 18)
+                      : Icon(icon),
+                  label: Text(loading ? context.t.common.loading : label),
                 ),
               ),
             ),
