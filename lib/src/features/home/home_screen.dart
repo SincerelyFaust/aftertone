@@ -6,6 +6,7 @@ import 'package:aftertone/src/features/home/widgets/home_recent_songs.dart';
 import 'package:aftertone/src/features/library/providers/library_provider.dart';
 import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
 import 'package:aftertone/src/navigation/main_navigation_shell.dart';
+import 'package:aftertone/src/widgets/app_content_reveal.dart';
 import 'package:aftertone/src/widgets/app_logomark.dart';
 import 'package:aftertone/src/widgets/app_logotype.dart';
 import 'package:aftertone/src/widgets/app_scroll_view.dart';
@@ -54,30 +55,35 @@ class HomeScreen extends ConsumerWidget {
               children: [
                 const HomeDiscoveryCard(),
                 const SizedBox(height: 20),
-                library.when(
-                  loading: () => Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const HomeLibrarySkeleton(),
-                      const SizedBox(height: 28),
-                      AppSectionHeading(t.home.recent.title),
-                      const SizedBox(height: 10),
-                      const SongListSkeleton(count: 3),
-                    ],
-                  ),
-                  error: (_, _) => AppErrorView(
-                    message: t.common.saveError,
-                    onRetry: () => ref.invalidate(libraryProvider),
-                  ),
-                  data: (data) => Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      HomeLibraryPreview(data: data),
-                      const SizedBox(height: 28),
-                      AppSectionHeading(t.home.recent.title),
-                      const SizedBox(height: 10),
-                      HomeRecentSongs(songs: data.recent),
-                    ],
+                AppContentReveal(
+                  loading: library.isLoading && !library.hasValue,
+                  child: library.when(
+                    skipLoadingOnRefresh: library.hasValue,
+                    skipLoadingOnReload: library.hasValue,
+                    loading: () => Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const HomeLibrarySkeleton(),
+                        const SizedBox(height: 28),
+                        AppSectionHeading(t.home.recent.title),
+                        const SizedBox(height: 10),
+                        const SongListSkeleton(count: 3),
+                      ],
+                    ),
+                    error: (_, _) => AppErrorView(
+                      message: t.common.saveError,
+                      onRetry: () => ref.invalidate(libraryProvider),
+                    ),
+                    data: (data) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        HomeLibraryPreview(data: data),
+                        const SizedBox(height: 28),
+                        AppSectionHeading(t.home.recent.title),
+                        const SizedBox(height: 10),
+                        HomeRecentSongs(songs: data.recent),
+                      ],
+                    ),
                   ),
                 ),
               ],

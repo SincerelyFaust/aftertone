@@ -6,6 +6,8 @@ import 'package:aftertone/src/features/settings/widgets/clear_cache_sheet.dart';
 import 'package:aftertone/src/features/settings/widgets/settings_detail_scaffold.dart';
 import 'package:aftertone/src/theme/app_shapes.dart';
 import 'package:aftertone/src/widgets/app_activity_indicator.dart';
+import 'package:aftertone/src/widgets/app_content_reveal.dart';
+import 'package:aftertone/src/widgets/app_skeleton.dart';
 import 'package:aftertone/src/widgets/app_state_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -108,126 +110,205 @@ class _CacheScreenState extends ConsumerState<CacheScreen> {
                   ),
                 ],
               ),
-        children: usage.when(
-          loading: () => const [
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 40),
-              child: Center(child: AppActivityIndicator(size: 32)),
-            ),
-          ],
-          error: (_, _) => [
-            AppErrorView(
-              message: t.settings.cache.loadError,
-              onRetry: () => ref.invalidate(cacheUsageProvider),
-            ),
-          ],
-          data: (data) => [
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 20),
-              child: Column(
-                children: [
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: scheme.primaryContainer,
-                      borderRadius: AppShapes.controlGroup,
+        children: [
+          AppContentReveal(
+            loading: usage.isLoading && !usage.hasValue,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: usage.when(
+                skipLoadingOnRefresh: usage.hasValue,
+                skipLoadingOnReload: usage.hasValue,
+                loading: () => const [_CacheSkeleton()],
+                error: (_, _) => [
+                  AppErrorView(
+                    message: t.settings.cache.loadError,
+                    onRetry: () => ref.invalidate(cacheUsageProvider),
+                  ),
+                ],
+                data: (data) => [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: Column(
+                      children: [
+                        DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: scheme.primaryContainer,
+                            borderRadius: AppShapes.controlGroup,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(20),
+                            child: Icon(
+                              Icons.storage_rounded,
+                              size: 40,
+                              color: scheme.primary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          _formatSize(data.lyricsBytes + data.searchBytes),
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.displaySmall,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          t.settings.cache.cachedData,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
+                  ),
+                  const SizedBox(height: 12),
+                  Card(
+                    color: scheme.surfaceContainerLow,
+                    child: Column(
+                      children: [
+                        _UsageTile(
+                          icon: Icons.music_note_rounded,
+                          title: t.settings.cache.lyrics,
+                          size: _formatSize(data.lyricsBytes),
+                        ),
+                        const Divider(indent: 52, endIndent: 16),
+                        _UsageTile(
+                          icon: Icons.search_rounded,
+                          title: t.settings.cache.searchResults,
+                          size: _formatSize(data.searchBytes),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                      t.settings.cache.sizeEstimate,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Card(
+                    color: scheme.surfaceContainerLow,
                     child: Padding(
-                      padding: const EdgeInsets.all(20),
-                      child: Icon(
-                        Icons.storage_rounded,
-                        size: 40,
-                        color: scheme.primary,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    _formatSize(data.lyricsBytes + data.searchBytes),
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.displaySmall,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    t.settings.cache.cachedData,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-            Card(
-              color: scheme.surfaceContainerLow,
-              child: Column(
-                children: [
-                  _UsageTile(
-                    icon: Icons.music_note_rounded,
-                    title: t.settings.cache.lyrics,
-                    size: _formatSize(data.lyricsBytes),
-                  ),
-                  const Divider(indent: 52, endIndent: 16),
-                  _UsageTile(
-                    icon: Icons.search_rounded,
-                    title: t.settings.cache.searchResults,
-                    size: _formatSize(data.searchBytes),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                t.settings.cache.sizeEstimate,
-                style: theme.textTheme.bodySmall,
-              ),
-            ),
-            const SizedBox(height: 20),
-            Card(
-              color: scheme.surfaceContainerLow,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      width: 24,
-                      child: Icon(
-                        Icons.info_outline_rounded,
-                        size: 20,
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            t.settings.cache.explanation,
-                            style: theme.textTheme.bodyMedium?.copyWith(
+                          SizedBox(
+                            width: 24,
+                            child: Icon(
+                              Icons.info_outline_rounded,
+                              size: 20,
                               color: scheme.onSurfaceVariant,
                             ),
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            t.settings.cache.librarySafe,
-                            style: theme.textTheme.bodyMedium,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  t.settings.cache.explanation,
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                    color: scheme.onSurfaceVariant,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  t.settings.cache.librarySafe,
+                                  style: theme.textTheme.bodyMedium,
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
+}
+
+class _CacheSkeleton extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => const AppSkeleton(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(vertical: 20),
+          child: Column(
+            children: [
+              AppSkeletonBlock(width: 80, height: 80, radius: 16),
+              SizedBox(height: 16),
+              AppSkeletonBlock(width: 110, height: 36),
+              SizedBox(height: 4),
+              AppSkeletonBlock(width: 128, height: 16),
+            ],
+          ),
+        ),
+        SizedBox(height: 12),
+        Card(
+          child: Column(
+            children: [
+              _CacheTileSkeleton(),
+              Divider(indent: 52, endIndent: 16),
+              _CacheTileSkeleton(),
+            ],
+          ),
+        ),
+        SizedBox(height: 8),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16),
+          child: AppSkeletonLine(fraction: 0.8, height: 12),
+        ),
+        SizedBox(height: 20),
+        Card(
+          child: Padding(
+            padding: EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppSkeletonLine(fraction: 0.9),
+                SizedBox(height: 8),
+                AppSkeletonLine(fraction: 0.75),
+                SizedBox(height: 8),
+                AppSkeletonLine(fraction: 0.5),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _CacheTileSkeleton extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+    child: Row(
+      children: [
+        AppSkeletonBlock(width: 24, height: 24),
+        SizedBox(width: 12),
+        Expanded(child: AppSkeletonLine(fraction: 0.68)),
+        SizedBox(width: 12),
+        AppSkeletonBlock(width: 56, height: 16),
+      ],
+    ),
+  );
 }
 
 class _UsageTile extends StatelessWidget {

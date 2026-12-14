@@ -89,18 +89,23 @@ class RecentSearchesSkeleton extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      AppSectionHeading(context.t.search.history.title),
+      Row(
+        children: [
+          Expanded(child: AppSectionHeading(context.t.search.history.title)),
+          const SizedBox(width: 48, height: 48),
+        ],
+      ),
       const SizedBox(height: 8),
       AppSkeleton(
         child: Column(
           children: [
             for (var index = 0; index < 4; index++) ...[
               if (index > 0) _separator,
-              Padding(
-                padding: _contentPadding,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: _minTileHeight),
-                  child: const Row(
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: _minTileHeight),
+                child: const Padding(
+                  padding: _contentPadding,
+                  child: Row(
                     children: [
                       AppSkeletonBlock(
                         width: _iconSize,

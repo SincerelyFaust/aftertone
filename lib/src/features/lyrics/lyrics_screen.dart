@@ -9,6 +9,7 @@ import 'package:aftertone/src/features/lyrics/providers/lyrics_providers.dart';
 import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
 import 'package:aftertone/src/widgets/app_activity_indicator.dart';
 import 'package:aftertone/src/widgets/app_back_button.dart';
+import 'package:aftertone/src/widgets/app_content_reveal.dart';
 import 'package:aftertone/src/widgets/app_scroll_view.dart';
 import 'package:aftertone/src/widgets/app_state_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,33 +24,40 @@ class LyricsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t;
     final songId = id;
-    return songId == null
-        ? _empty(context, t.lyrics.missingSong)
-        : ref
-              .watch(songProvider(songId))
-              .when(
-                loading: () => const Scaffold(
-                  body: AppScrollView(
-                    appBar: SliverAppBar(
-                      primary: false,
-                      leading: AppBackButton(fallbackPath: '/search'),
-                    ),
-                    slivers: [LyricsReaderSkeleton()],
-                  ),
-                ),
-                error: (_, _) => Scaffold(
-                  appBar: AppBar(
-                    leading: const AppBackButton(fallbackPath: '/search'),
-                  ),
-                  body: AppErrorView(
-                    message: t.lyrics.networkError,
-                    onRetry: () => ref.invalidate(songProvider(songId)),
-                  ),
-                ),
-                data: (value) => value == null
-                    ? _empty(context, t.lyrics.missingSong)
-                    : _LyricsReader(key: ValueKey(value.id), song: value),
-              );
+    if (songId == null) return _empty(context, t.lyrics.missingSong);
+    final song = ref.watch(songProvider(songId));
+    return ColoredBox(
+      color: Theme.of(context).scaffoldBackgroundColor,
+      child: AppContentReveal(
+        key: ValueKey(songId),
+        loading: song.isLoading && !song.hasValue,
+        child: song.when(
+          skipLoadingOnRefresh: song.hasValue,
+          skipLoadingOnReload: song.hasValue,
+          loading: () => const Scaffold(
+            body: AppScrollView(
+              appBar: SliverAppBar(
+                primary: false,
+                leading: AppBackButton(fallbackPath: '/search'),
+              ),
+              slivers: [LyricsReaderSkeleton()],
+            ),
+          ),
+          error: (_, _) => Scaffold(
+            appBar: AppBar(
+              leading: const AppBackButton(fallbackPath: '/search'),
+            ),
+            body: AppErrorView(
+              message: t.lyrics.networkError,
+              onRetry: () => ref.invalidate(songProvider(songId)),
+            ),
+          ),
+          data: (value) => value == null
+              ? _empty(context, t.lyrics.missingSong)
+              : _LyricsReader(key: ValueKey(value.id), song: value),
+        ),
+      ),
+    );
   }
 
   Widget _empty(BuildContext context, String message) => Scaffold(

@@ -15,12 +15,12 @@ class _AppLoadingPulseState extends State<AppLoadingPulse>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 850),
+    duration: const Duration(milliseconds: 900),
     value: 1,
   );
   late final Animation<double> _opacity = _controller.drive(
     Tween<double>(
-      begin: 0.55,
+      begin: 0.72,
       end: 1,
     ).chain(CurveTween(curve: Curves.easeInOut)),
   );

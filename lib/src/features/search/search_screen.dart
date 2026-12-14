@@ -12,6 +12,7 @@ import 'package:aftertone/src/features/search/providers/search_history_provider.
 import 'package:aftertone/src/features/search/providers/song_search_provider.dart';
 import 'package:aftertone/src/features/search/widgets/recent_searches.dart';
 import 'package:aftertone/src/navigation/main_navigation_shell.dart';
+import 'package:aftertone/src/widgets/app_content_reveal.dart';
 import 'package:aftertone/src/widgets/app_scroll_view.dart';
 import 'package:aftertone/src/widgets/app_search_field.dart';
 import 'package:aftertone/src/widgets/app_state_view.dart';
@@ -183,65 +184,72 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   Widget _buildHistory(BuildContext context) {
     final t = context.t;
-    return ref
-        .watch(searchHistoryProvider)
-        .when(
-          loading: () =>
-              _scrollContent(context, const RecentSearchesSkeleton()),
-          error: (_, _) => _emptyContent(
-            AppErrorView(
-              message: t.common.saveError,
-              onRetry: () => ref.invalidate(searchHistoryProvider),
-            ),
+    final state = ref.watch(searchHistoryProvider);
+    return AppContentReveal.sliver(
+      key: const ValueKey('history'),
+      loading: state.isLoading && !state.hasValue,
+      child: state.when(
+        skipLoadingOnRefresh: state.hasValue,
+        skipLoadingOnReload: state.hasValue,
+        loading: () => _scrollContent(context, const RecentSearchesSkeleton()),
+        error: (_, _) => _emptyContent(
+          AppErrorView(
+            message: t.common.saveError,
+            onRetry: () => ref.invalidate(searchHistoryProvider),
           ),
-          data: (queries) => queries.isEmpty
-              ? _emptyContent(
-                  AppStateView(
-                    icon: Icons.search_rounded,
-                    title: t.search.prompt,
+        ),
+        data: (queries) => queries.isEmpty
+            ? _emptyContent(
+                AppStateView(
+                  icon: Icons.search_rounded,
+                  title: t.search.prompt,
+                ),
+              )
+            : _scrollContent(
+                context,
+                RecentSearches(
+                  queries: queries,
+                  onSearch: _repeatSearch,
+                  onRemove: (query) => unawaited(
+                    _updateHistory((controller) => controller.remove(query)),
                   ),
-                )
-              : _scrollContent(
-                  context,
-                  RecentSearches(
-                    queries: queries,
-                    onSearch: _repeatSearch,
-                    onRemove: (query) => unawaited(
-                      _updateHistory((controller) => controller.remove(query)),
-                    ),
-                    onClear: () => unawaited(
-                      _updateHistory((controller) => controller.clear()),
-                    ),
+                  onClear: () => unawaited(
+                    _updateHistory((controller) => controller.clear()),
                   ),
                 ),
-        );
+              ),
+      ),
+    );
   }
 
   Widget _buildResults(BuildContext context, String query) {
     final t = context.t;
-    return ref
-        .watch(songSearchProvider(query))
-        .when(
-          skipLoadingOnRefresh: false,
-          skipLoadingOnReload: false,
-          loading: () =>
-              _scrollContent(context, const SongListSkeleton(count: 7)),
-          error: (_, _) => _emptyContent(
-            AppErrorView(
-              message: t.lyrics.networkError,
-              onRetry: () => ref.invalidate(songSearchProvider(query)),
-            ),
+    final state = ref.watch(songSearchProvider(query));
+    return AppContentReveal.sliver(
+      key: ValueKey(('results', query)),
+      loading: state.isLoading && !state.hasValue,
+      child: state.when(
+        skipLoadingOnRefresh: state.hasValue,
+        skipLoadingOnReload: state.hasValue,
+        loading: () =>
+            _scrollContent(context, const SongListSkeleton(count: 7)),
+        error: (_, _) => _emptyContent(
+          AppErrorView(
+            message: t.lyrics.networkError,
+            onRetry: () => ref.invalidate(songSearchProvider(query)),
           ),
-          data: (songs) => songs.isEmpty
-              ? _emptyContent(
-                  AppStateView(
-                    icon: Icons.music_off_rounded,
-                    title: t.search.results.empty,
-                    description: t.search.results.tryDifferent,
-                  ),
-                )
-              : _buildSongList(context, songs, query),
-        );
+        ),
+        data: (songs) => songs.isEmpty
+            ? _emptyContent(
+                AppStateView(
+                  icon: Icons.music_off_rounded,
+                  title: t.search.results.empty,
+                  description: t.search.results.tryDifferent,
+                ),
+              )
+            : _buildSongList(context, songs, query),
+      ),
+    );
   }
 
   Widget _buildSongList(

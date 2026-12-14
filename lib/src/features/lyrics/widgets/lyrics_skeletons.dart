@@ -7,11 +7,11 @@ class SongTileSkeleton extends StatelessWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: SongTile.contentPadding,
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: SongTile.minTileHeight),
-      child: const Row(
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: SongTile.minTileHeight),
+    child: const Padding(
+      padding: SongTile.contentPadding,
+      child: Row(
         children: [
           AppSkeletonBlock(
             width: SongTile.thumbnailSize,
@@ -78,13 +78,13 @@ class LyricsReaderSkeleton extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AppSkeletonLine(fraction: 0.78, height: 34),
-              SizedBox(height: 12),
-              AppSkeletonLine(fraction: 0.46, height: 20),
               SizedBox(height: 8),
+              AppSkeletonLine(fraction: 0.46, height: 20),
+              SizedBox(height: 4),
               AppSkeletonLine(fraction: 0.58),
               SizedBox(height: 30),
               AppSkeletonLine(fraction: 0.52, height: 12),
-              SizedBox(height: 24),
+              SizedBox(height: 18),
               _StanzaSkeleton(fractions: [0.88, 0.70, 0.94, 0.57]),
               SizedBox(height: 30),
               _StanzaSkeleton(fractions: [0.74, 0.91, 0.64, 0.82]),
@@ -109,8 +109,8 @@ class _StanzaSkeleton extends StatelessWidget {
     children: [
       for (final fraction in fractions)
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 9),
-          child: AppSkeletonLine(fraction: fraction, height: 20),
+          padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 8),
+          child: AppSkeletonLine(fraction: fraction, height: 28),
         ),
     ],
   );
