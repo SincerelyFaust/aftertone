@@ -899,6 +899,12 @@ class Translations$shareStudio$card$palette$en_GB {
 
 	/// en-GB: 'Amber'
 	String get amber => 'Amber';
+
+	/// en-GB: 'Obsidian'
+	String get obsidian => 'Obsidian';
+
+	/// en-GB: 'Porcelain'
+	String get porcelain => 'Porcelain';
 }
 
 // Path: shareStudio.text.style
@@ -1062,6 +1068,8 @@ extension on Translations {
 			'shareStudio.card.palette.slate' => 'Slate',
 			'shareStudio.card.palette.moss' => 'Moss',
 			'shareStudio.card.palette.amber' => 'Amber',
+			'shareStudio.card.palette.obsidian' => 'Obsidian',
+			'shareStudio.card.palette.porcelain' => 'Porcelain',
 			'shareStudio.text.title' => 'Text',
 			'shareStudio.text.size' => 'Text size',
 			'shareStudio.text.style.title' => 'Text style',

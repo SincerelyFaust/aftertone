@@ -9,7 +9,9 @@ enum LyricCardPalette {
   rose(Color(0xFFF7E4E8), Color(0xFFA33456), Color(0xFF47212F)),
   slate(Color(0xFF1E2A3E), Color(0xFFADC9FF), Color(0xFFF3F6FF)),
   moss(Color(0xFF26382A), Color(0xFFC9DF9B), Color(0xFFF4F7EB)),
-  amber(Color(0xFFFFE7C4), Color(0xFF964519), Color(0xFF472B1C));
+  amber(Color(0xFFFFE7C4), Color(0xFF964519), Color(0xFF472B1C)),
+  obsidian(Color(0xFF000000), Color(0xFFFFFFFF), Color(0xFFFFFFFF)),
+  porcelain(Color(0xFFFFFFFF), Color(0xFF000000), Color(0xFF000000));
 
   new(this.background, this.accent, this.foreground);
 

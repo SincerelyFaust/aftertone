@@ -12,5 +12,7 @@ extension LyricCardPalettePresentation on LyricCardPalette {
     LyricCardPalette.slate => context.t.shareStudio.card.palette.slate,
     LyricCardPalette.moss => context.t.shareStudio.card.palette.moss,
     LyricCardPalette.amber => context.t.shareStudio.card.palette.amber,
+    LyricCardPalette.obsidian => context.t.shareStudio.card.palette.obsidian,
+    LyricCardPalette.porcelain => context.t.shareStudio.card.palette.porcelain,
   };
 }

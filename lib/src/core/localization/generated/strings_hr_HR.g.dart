@@ -517,6 +517,8 @@ class _Translations$shareStudio$card$palette$hr_HR implements Translations$share
 	@override String get slate => 'Škriljevac';
 	@override String get moss => 'Mahovina';
 	@override String get amber => 'Jantar';
+	@override String get obsidian => 'Opsidijan';
+	@override String get porcelain => 'Porculan';
 }
 
 // Path: shareStudio.text.style
@@ -654,6 +656,8 @@ extension on TranslationsHrHr {
 			'shareStudio.card.palette.slate' => 'Škriljevac',
 			'shareStudio.card.palette.moss' => 'Mahovina',
 			'shareStudio.card.palette.amber' => 'Jantar',
+			'shareStudio.card.palette.obsidian' => 'Opsidijan',
+			'shareStudio.card.palette.porcelain' => 'Porculan',
 			'shareStudio.text.title' => 'Tekst',
 			'shareStudio.text.size' => 'Veličina teksta',
 			'shareStudio.text.style.title' => 'Stil teksta',
