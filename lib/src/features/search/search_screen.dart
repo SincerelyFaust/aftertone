@@ -71,7 +71,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     try {
       await update(ref.read(searchHistoryProvider.notifier));
     } on Object {
-      if (mounted) context.showMessage(context.t.common.saveError);
+      if (mounted) context.showErrorMessage(context.t.common.saveError);
     }
   }
 

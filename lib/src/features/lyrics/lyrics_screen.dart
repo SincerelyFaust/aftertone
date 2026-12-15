@@ -96,7 +96,7 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
     try {
       await ref.read(libraryProvider.notifier).view(widget.song);
     } on Object {
-      if (mounted) context.showMessage(context.t.common.saveError);
+      if (mounted) context.showErrorMessage(context.t.common.saveError);
     }
   }
 
@@ -120,9 +120,9 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
     setState(() => _saving = true);
     try {
       await ref.read(libraryProvider.notifier).saveLines(selection);
-      if (mounted) context.showMessage(context.t.library.savedMessage);
+      if (mounted) context.showSuccessMessage(context.t.library.savedMessage);
     } on Object {
-      if (mounted) context.showMessage(context.t.common.saveError);
+      if (mounted) context.showErrorMessage(context.t.common.saveError);
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -134,7 +134,7 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
     try {
       await ref.read(libraryProvider.notifier).toggleFavourite(widget.song);
     } on Object {
-      if (mounted) context.showMessage(context.t.common.saveError);
+      if (mounted) context.showErrorMessage(context.t.common.saveError);
     } finally {
       if (mounted) setState(() => _togglingFavourite = false);
     }

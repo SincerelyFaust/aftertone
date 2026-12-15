@@ -51,9 +51,9 @@ class _CacheScreenState extends ConsumerState<CacheScreen> {
         final repository = await repositoryFuture;
         await repository.clearCache();
       });
-      if (mounted) context.showMessage(context.t.settings.cache.cleared);
+      if (mounted) context.showSuccessMessage(context.t.settings.cache.cleared);
     } on Object {
-      if (mounted) context.showMessage(context.t.settings.cache.error);
+      if (mounted) context.showErrorMessage(context.t.settings.cache.error);
     } finally {
       if (mounted) setState(() => _clearing = false);
     }

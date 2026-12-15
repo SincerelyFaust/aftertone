@@ -64,12 +64,12 @@ class _BackupRestoreViewState extends ConsumerState<BackupRestoreView> {
       // Do not leave a previous preview ready for import after a bad file.
       if (mounted) {
         _reset();
-        context.showMessage(context.t.settings.backup.invalidFile);
+        context.showErrorMessage(context.t.settings.backup.invalidFile);
       }
     } on Object {
       if (mounted) {
         _reset();
-        context.showMessage(context.t.settings.backup.readError);
+        context.showErrorMessage(context.t.settings.backup.readError);
       }
     } finally {
       if (mounted) widget.activeAction.value = null;
@@ -119,10 +119,10 @@ class _BackupRestoreViewState extends ConsumerState<BackupRestoreView> {
       });
       if (!mounted) return;
       _reset();
-      context.showMessage(context.t.settings.backup.imported);
+      context.showSuccessMessage(context.t.settings.backup.imported);
     } on Object {
       if (mounted) {
-        context.showMessage(
+        context.showErrorMessage(
           dataRestored
               ? context.t.settings.backup.preferencesError
               : context.t.settings.backup.importError,

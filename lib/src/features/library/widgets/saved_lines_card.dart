@@ -25,7 +25,7 @@ class _SavedLinesCardState extends ConsumerState<SavedLinesCard> {
     try {
       await ref.read(libraryProvider.notifier).removeLines(widget.selection);
     } on Object {
-      if (mounted) context.showMessage(context.t.common.saveError);
+      if (mounted) context.showErrorMessage(context.t.common.saveError);
     } finally {
       if (mounted) setState(() => _removing = false);
     }

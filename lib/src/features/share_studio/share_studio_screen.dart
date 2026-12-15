@@ -114,7 +114,9 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
               .read(clipboardServiceProvider)
               .copyText(widget.selection.text);
           if (mounted) {
-            context.showMessage(context.t.shareStudio.feedback.copiedLyrics);
+            context.showSuccessMessage(
+              context.t.shareStudio.feedback.copiedLyrics,
+            );
           }
         case ShareAction.text:
           final selection = widget.selection;
@@ -149,12 +151,14 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
             await gallery.saveImage(imageBytes);
           });
           if (mounted) {
-            context.showMessage(context.t.shareStudio.feedback.imageSaved);
+            context.showSuccessMessage(
+              context.t.shareStudio.feedback.imageSaved,
+            );
           }
       }
     } on Object {
       if (mounted) {
-        context.showMessage(
+        context.showErrorMessage(
           action == ShareAction.save
               ? context.t.shareStudio.feedback.imageSaveError
               : context.t.shareStudio.feedback.shareError,

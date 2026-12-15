@@ -62,10 +62,12 @@ class _BackupExportViewState extends ConsumerState<BackupExportView> {
         name: 'aftertone-backup-$stamp.json',
       );
       if (saved && mounted) {
-        context.showMessage(context.t.settings.backup.exported);
+        context.showSuccessMessage(context.t.settings.backup.exported);
       }
     } on Object {
-      if (mounted) context.showMessage(context.t.settings.backup.exportError);
+      if (mounted) {
+        context.showErrorMessage(context.t.settings.backup.exportError);
+      }
     } finally {
       if (mounted) widget.activeAction.value = null;
     }

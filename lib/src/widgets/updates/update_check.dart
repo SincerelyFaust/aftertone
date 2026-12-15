@@ -33,14 +33,14 @@ Future<void> checkForUpdates(
     ),
     onError: () {
       if (!automatic && context.mounted) {
-        context.showMessage(context.t.updates.checkError);
+        context.showErrorMessage(context.t.updates.checkError);
       }
     },
     onResult: (release) async {
       if (!context.mounted) return false;
 
       if (release == null) {
-        if (!automatic) context.showMessage(context.t.updates.upToDate);
+        if (!automatic) context.showSuccessMessage(context.t.updates.upToDate);
         return true;
       }
       if (automatic) {
@@ -73,7 +73,7 @@ Future<void> checkForUpdates(
             await preferences.skip(release.version.toString());
           } on Object {
             if (context.mounted) {
-              context.showMessage(context.t.common.saveError);
+              context.showErrorMessage(context.t.common.saveError);
             }
           }
         case _UpdateAction.download:
@@ -94,7 +94,7 @@ Future<void> _openLink(BuildContext context, Uri uri) async {
   } on Object {
     // Treat a missing browser and plugin failures the same way.
   }
-  if (context.mounted) context.showMessage(context.t.updates.openError);
+  if (context.mounted) context.showErrorMessage(context.t.updates.openError);
 }
 
 /// The release's formatted Markdown stays on the website. Preview it as

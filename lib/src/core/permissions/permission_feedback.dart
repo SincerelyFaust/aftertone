@@ -32,7 +32,7 @@ Future<bool> requestPermissionWithFeedback(
     case AppPermissionAccess.granted:
       return true;
     case AppPermissionAccess.denied:
-      context.showMessage(copy.deniedMessage);
+      context.showErrorMessage(copy.deniedMessage);
       return false;
     case AppPermissionAccess.blocked:
       final goToSettings = await showDialog<bool>(
@@ -55,7 +55,7 @@ Future<bool> requestPermissionWithFeedback(
       if (goToSettings == true && context.mounted) {
         final opened = await openSettings();
         if (!opened && context.mounted) {
-          context.showMessage(t.common.error);
+          context.showErrorMessage(t.common.error);
         }
       }
       return false;

@@ -125,11 +125,19 @@ abstract final class AftertoneTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: scheme.inverseSurface,
+        backgroundColor: scheme.surfaceContainerLowest,
         contentTextStyle: text.bodyMedium?.copyWith(
-          color: scheme.onInverseSurface,
+          color: scheme.onSurface,
+          fontWeight: FontWeight.w500,
         ),
-        shape: const RoundedRectangleBorder(borderRadius: AppShapes.small),
+        elevation: 4,
+        insetPadding: const EdgeInsets.fromLTRB(16, 5, 16, 16),
+        showCloseIcon: true,
+        closeIconColor: scheme.onSurfaceVariant,
+        shape: RoundedRectangleBorder(
+          borderRadius: AppShapes.toast,
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
       ),
       dividerTheme: DividerThemeData(
         color: scheme.outlineVariant,

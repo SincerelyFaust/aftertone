@@ -18,7 +18,7 @@ class ThemeModeSelector extends ConsumerWidget {
       await ref.read(themeModeProvider.notifier).setMode(mode);
     } on Object {
       if (context.mounted) {
-        context.showMessage(context.t.settings.theme.saveError);
+        context.showErrorMessage(context.t.settings.theme.saveError);
       }
     }
   }
