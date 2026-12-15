@@ -132,8 +132,6 @@ abstract final class AftertoneTheme {
         ),
         elevation: 4,
         insetPadding: const EdgeInsets.fromLTRB(16, 5, 16, 16),
-        showCloseIcon: true,
-        closeIconColor: scheme.onSurfaceVariant,
         shape: RoundedRectangleBorder(
           borderRadius: AppShapes.toast,
           side: BorderSide(color: scheme.outlineVariant),
