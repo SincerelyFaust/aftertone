@@ -134,7 +134,7 @@ brew install mobile-dev-inc/tap/maestro
 maestro --help
 ```
 
-Boot a **dedicated** Android emulator in Android Studio and/or an iOS simulator in Xcode. Use the same device model, display settings and time zone for consistent screenshots across releases. The README screenshots use a 1206 × 2622 iPhone display; use a simulator with matching dimensions for consistent promotional assets. Physical devices are not supported.
+Boot a **dedicated** Android emulator in Android Studio and/or an iOS simulator in Xcode. Use the same device model, display settings and time zone for consistent screenshots across releases. The website screenshots use a 1206 × 2622 iPhone display; use a simulator with matching dimensions for consistent promotional assets. Physical devices are not supported.
 
 The script installs a debug-only build using the normal Aftertone application ID. It does not erase the existing app or uninstall it, but it does replace the installed binary on the selected virtual device. Use devices reserved for screenshots; if installation fails due to a conflicting signing certificate, use a fresh dedicated virtual device. Restore the ordinary development build with `fvm flutter run` when finished if needed.
 
@@ -144,16 +144,21 @@ With the intended source and generated files up to date, capture both platforms,
 fvm dart run tool/screenshots.dart
 ```
 
-To capture only the existing README's dark iOS style, or other combinations:
+For the website, capture both iOS themes in English (UK):
 
 ```bash
-fvm dart run tool/screenshots.dart ios dark
-fvm dart run tool/screenshots.dart android light
-fvm dart run tool/screenshots.dart ios all all
-fvm dart run tool/screenshots.dart ios dark hr_HR
+fvm dart run tool/screenshots.dart -p ios -t all -l en_GB
 ```
 
-The positional arguments are platform (`all`, `android`, `ios`), theme (`all`, `light`, `dark`) and language (`en_GB`, `hr_HR`, `all`). The defaults are `all all en_GB`. Boot only one device of each requested platform, or specify the target explicitly:
+Other capture combinations:
+
+```bash
+fvm dart run tool/screenshots.dart -p android -t light
+fvm dart run tool/screenshots.dart -p ios -t all -l all
+fvm dart run tool/screenshots.dart -p ios -t dark -l hr_HR
+```
+
+The positional arguments are platform (`all`, `android`, `ios`), theme (`all`, `light`, `dark`) and language (`en_GB`, `hr_HR`, `all`). The defaults are `all all en_GB`. The current tool also accepts `--platform`, `--theme` and `--language` (or `-p`, `-t` and `-l`). Boot only one device of each requested platform, or specify the target explicitly:
 
 ```bash
 adb devices
@@ -183,9 +188,9 @@ build/screenshots/ios/dark/en_GB/
 └── about.png
 ```
 
-A complete capture does not overwrite existing documentation assets. If a flow fails or a capture is invalid, its Maestro diagnostics are retained in the output directory. Earlier captures are retained without a completion marker until a complete replacement set is available. UI changes can require updating selectors in `tool/screenshots/capture.yaml`; use `maestro studio` or `maestro hierarchy` to inspect the running demo app. The capture waits for screen-specific content before taking a screenshot, and the script rejects byte-identical captures of different screen subjects before replacing the output set. Visually inspect the resulting images before publishing them; these checks do not guarantee that every capture is correct.
+A complete capture does not overwrite existing website assets. If a flow fails or a capture is invalid, its Maestro diagnostics are retained in the output directory. Earlier captures are retained without a completion marker until a complete replacement set is available. UI changes can require updating selectors in `tool/screenshots/capture.yaml`; use `maestro studio` or `maestro hierarchy` to inspect the running demo app. The capture waits for screen-specific content before taking a screenshot, and the script rejects byte-identical captures of different screen subjects before replacing the output set. Visually inspect the resulting images before publishing them; these checks do not guarantee that every capture is correct.
 
-Generated screenshots can be copied into the documentation or website manually as needed. Optimise the PNGs losslessly for `docs/screenshots/` and use lossless WebP for the website’s `public/images/screenshots/` directory. Preserve the original dimensions, verify the exported images and update website image dimensions if the capture resolution changes. Screenshot builds do not need release signing and do not call `tool/deploy.dart`.
+Promotional screenshots are maintained only in the [Aftertone Web repository](https://github.com/SincerelyFaust/aftertone-web). Convert the captured PNGs to lossless WebP, preserving their original dimensions and matching filenames in `public/images/screenshots/light/` and `public/images/screenshots/dark/`. See the website's `BUILD.md` for conversion instructions. Screenshot builds do not need release signing and do not call `tool/deploy.dart`.
 
 **Preserve any screenshots you want to keep before running `tool/build.dart` or `tool/deploy.dart`.** The release build runs `fvm flutter clean`, which removes `build/screenshots/`. Copy the screenshots outside the build directory first, for example:
 

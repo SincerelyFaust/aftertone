@@ -26,13 +26,6 @@
 
 Aftertone is free and open-source, requires no account and stores your personal library locally on your device.
 
-## Screenshots
-
-| Home | Recent searches | Search | Lyrics | Library | Share Studio | Settings | Backup | About |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/home.png" alt="Home screen" width="150" /> | <img src="docs/screenshots/recent-searches.png" alt="Recent searches screen" width="150" /> | <img src="docs/screenshots/search.png" alt="Search screen" width="150" /> | <img src="docs/screenshots/lyrics.png" alt="Lyrics screen" width="150" /> | <img src="docs/screenshots/library.png" alt="Library screen" width="150" /> | <img src="docs/screenshots/share-studio.png" alt="Share Studio screen" width="150" /> | <img src="docs/screenshots/settings.png" alt="Settings screen" width="150" /> | <img src="docs/screenshots/backup-restore.png" alt="Backup screen" width="150" /> | <img src="docs/screenshots/about.png" alt="About screen" width="150" /> |
-| Rediscover recently viewed songs. | Revisit previous searches. | Find songs by title, artist or album. | Read lyrics and select meaningful lines. | Keep favourite songs and saved lines. | Create and share lyric cards. | Choose your theme and language. | Back up and restore your personal library. | View app information and open-source licences. |
-
 ## Getting started
 
 Install [FVM](https://fvm.app/) and set up your [Flutter development environment](https://docs.flutter.dev/get-started/install). From the repository root, run:
