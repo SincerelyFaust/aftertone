@@ -37,9 +37,12 @@ Future<void> main(List<String> arguments) => runCli(
       defaultsTo: 'en_GB',
       help: 'Application language.',
     ),
-  positionalOptions: const ['platform', 'theme', 'language'],
-  action: (positional) async {
-    final options = ScreenshotOptions.parse(positional);
+  action: (arguments) async {
+    final options = ScreenshotOptions.parse(
+      platform: arguments.option('platform')!,
+      theme: arguments.option('theme')!,
+      language: arguments.option('language')!,
+    );
     await runTool(
       (process) => captureScreenshots(process, options),
       environment: screenshotEnvironment(Platform.environment),

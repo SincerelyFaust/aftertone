@@ -8,19 +8,15 @@ import 'src/validation.dart';
 
 const _usage = r'''
 Usage:
-  fvm dart run tool/release_context.dart [options] [base-tag] [output-directory]
+  fvm dart run tool/release_context.dart [options]
 
 Export the committed changes and source snapshots for release notes.
 Requires a clean working tree. Does not build, push or publish.
 Existing archives are never overwritten.
 
-Arguments:
-  base-tag          Positional alternative to --base-tag.
-  output-directory  Positional alternative to --output-directory.
-
 Examples:
   fvm dart run tool/release_context.dart --base-tag v1.1.1
-  fvm dart run tool/release_context.dart v1.1.1 "$HOME/Desktop"''';
+  fvm dart run tool/release_context.dart -b v1.1.1 -o "$HOME/Desktop"''';
 
 Future<void> main(List<String> arguments) => runCli(
   arguments,
@@ -40,34 +36,33 @@ Future<void> main(List<String> arguments) => runCli(
       valueHelp: 'path',
       help: r'Output directory. Defaults to $HOME/Downloads.',
     ),
-  positionalOptions: const ['base-tag', 'output-directory'],
-  action: (positional) async {
-    if (positional.isNotEmpty &&
-        positional.first.isNotEmpty &&
-        !isStableTag(positional.first)) {
+  action: (options) async {
+    final baseTag = options.option('base-tag');
+    if (baseTag != null && !isStableTag(baseTag)) {
       throw const ToolException(
         'Expected a stable release tag such as v1.0.0.',
       );
     }
-    await runTool((process) => collectReleaseContext(process, positional));
+    await runTool(
+      (process) => collectReleaseContext(
+        process,
+        requestedBaseTag: baseTag,
+        outputDirectory: options.option('output-directory'),
+      ),
+    );
   },
 );
 
 Future<void> collectReleaseContext(
-  ToolProcess process,
-  List<String> arguments,
-) async {
-  if (arguments.length > 2) {
-    throw const ToolException(
-      'Usage: fvm dart run tool/release_context.dart '
-      '[base-tag] [output-directory]',
-    );
-  }
+  ToolProcess process, {
+  String? requestedBaseTag,
+  String? outputDirectory,
+}) async {
   process.requireCommands(['git', 'zip']);
   final git = Git(process);
   await git.requireCleanTree();
   final target = await git.head();
-  var baseTag = arguments.isEmpty ? '' : arguments.first;
+  var baseTag = requestedBaseTag ?? '';
   if (baseTag.isEmpty) {
     final nearest = await process.capture('git', [
       'describe',
@@ -112,7 +107,7 @@ Future<void> collectReleaseContext(
   }
 
   final home = process.environment['HOME'];
-  final outputArgument = arguments.length == 2 ? arguments[1] : '';
+  final outputArgument = outputDirectory ?? '';
   if (outputArgument.isEmpty && (home == null || home.isEmpty)) {
     throw const ToolException('HOME is not set. Specify an output directory.');
   }

@@ -9,26 +9,22 @@ import 'src/release_info.dart';
 import 'src/validation.dart';
 
 const _usage = r'''
-Usage: fvm dart run tool/release.dart [options] [release-notes.md]
+Usage: fvm dart run tool/release.dart [options]
 
 Publish an existing local build from build/release/ to GitHub.
 Verifies assets, checksums and source commit before pushing and publishing.
 Requires a clean main branch and authenticated GitHub CLI.
 
-Arguments:
-  release-notes.md  Positional alternative to --notes.
-
 Examples:
   fvm dart run tool/release.dart --notes release-notes.md
-  fvm dart run tool/release.dart "$HOME/Downloads/aftertone-release-notes.md"''';
+  fvm dart run tool/release.dart --notes "$HOME/Downloads/aftertone-release-notes.md"''';
 
 Future<void> main(List<String> arguments) => runCli(
   arguments,
   usage: _usage,
   parser: releaseNotesParser(),
-  positionalOptions: const ['notes'],
-  action: (positional) => runTool((process) async {
-    final notes = releaseNotes(process.root, positional, 'release');
+  action: (options) => runTool((process) async {
+    final notes = releaseNotes(process.root, options.option('notes'));
     await releaseBuild(process, notes);
   }),
 );

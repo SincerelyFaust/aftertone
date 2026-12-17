@@ -103,8 +103,8 @@ fvm dart run tool/release_context.dart
 The script uses the nearest reachable version tag by default and requires a stable release tag. To select a specific previous release or change the output directory:
 
 ```bash
-fvm dart run tool/release_context.dart v1.0.0
-fvm dart run tool/release_context.dart v1.0.0 "$HOME/Desktop"
+fvm dart run tool/release_context.dart -b v1.0.0
+fvm dart run tool/release_context.dart -b v1.0.0 -o "$HOME/Desktop"
 ```
 
 It requires Git, `zip` and a clean working tree. The base tag must be an ancestor of `HEAD` and point to an earlier commit. If `HEAD` is already tagged, specify an earlier release tag explicitly.
@@ -158,13 +158,13 @@ fvm dart run tool/screenshots.dart -p ios -t all -l all
 fvm dart run tool/screenshots.dart -p ios -t dark -l hr_HR
 ```
 
-The positional arguments are platform (`all`, `android`, `ios`), theme (`all`, `light`, `dark`) and language (`en_GB`, `hr_HR`, `all`). The defaults are `all all en_GB`. The current tool also accepts `--platform`, `--theme` and `--language` (or `-p`, `-t` and `-l`). Boot only one device of each requested platform, or specify the target explicitly:
+Use `--platform` (`all`, `android`, `ios`), `--theme` (`all`, `light`, `dark`) and `--language` (`en_GB`, `hr_HR`, `all`), or their short forms `-p`, `-t` and `-l`. The defaults are `all`, `all` and `en_GB`, respectively. Boot only one device of each requested platform, or specify the target explicitly:
 
 ```bash
 adb devices
 xcrun simctl list devices booted
-ANDROID_DEVICE=emulator-5554 fvm dart run tool/screenshots.dart android dark
-IOS_DEVICE="<simulator-uuid>" fvm dart run tool/screenshots.dart ios dark
+ANDROID_DEVICE=emulator-5554 fvm dart run tool/screenshots.dart -p android -t dark
+IOS_DEVICE="<simulator-uuid>" fvm dart run tool/screenshots.dart -p ios -t dark
 ```
 
 Replace `<simulator-uuid>` with the booted simulator's actual UUID. If `adb` is not on `PATH`, the script searches the configured Android SDK or default macOS SDK directory.
@@ -248,7 +248,7 @@ fvm dart run tool/release.dart
 Or supply your own Markdown release notes:
 
 ```bash
-fvm dart run tool/release.dart "$HOME/Downloads/aftertone-release-notes.md"
+fvm dart run tool/release.dart --notes "$HOME/Downloads/aftertone-release-notes.md"
 ```
 
 Without a notes file, GitHub generates release notes automatically. Keep custom notes outside the checkout (or in an already ignored location outside `build/`) so they do not dirty the working tree or disappear when Flutter cleans.
@@ -266,7 +266,7 @@ fvm dart run tool/deploy.dart
 With custom notes:
 
 ```bash
-fvm dart run tool/deploy.dart "$HOME/Downloads/aftertone-release-notes.md"
+fvm dart run tool/deploy.dart --notes "$HOME/Downloads/aftertone-release-notes.md"
 ```
 
 This runs both scripts in order and publishes immediately on success. Use the separate build and release steps when you need to test the exact binaries before publication. No device tests, signing-key creation, source commits or version bumps are automated.

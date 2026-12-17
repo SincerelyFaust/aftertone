@@ -51,20 +51,8 @@ class ReleaseInfo {
 Directory releaseDirectory(Directory root) =>
     directoryIn(root, 'build/release');
 
-File? releaseNotes(Directory root, List<String> arguments, String entryPoint) {
-  if (arguments.length > 1) {
-    throw ToolException(
-      'Usage: fvm dart run tool/$entryPoint.dart [release-notes.md]',
-    );
-  }
-  if (arguments.isEmpty) return null;
-  if (arguments.single.isEmpty) {
-    if (entryPoint == 'deploy') {
-      throw const ToolException('Release notes file is missing or empty: ');
-    }
-    return null;
-  }
-  final path = arguments.single;
+File? releaseNotes(Directory root, String? path) {
+  if (path == null) return null;
   final file = path.startsWith('/') ? File(path) : fileIn(root, path);
   requireNonEmptyFile(file, 'Release notes file is missing or empty: $path');
   return file;

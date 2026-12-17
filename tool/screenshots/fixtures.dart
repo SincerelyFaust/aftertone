@@ -339,11 +339,6 @@ class ScreenshotPreferencesStore implements PreferencesStore {
   Future<void> setString(String key, String value) async {
     _values[key] = value;
   }
-
-  @override
-  Future<void> setStringList(String key, List<String> value) async {
-    _values[key] = List.of(value);
-  }
 }
 
 /// Supply a real, encoded example backup without opening a native picker.

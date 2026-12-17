@@ -21,7 +21,4 @@ class PreferencesStore {
 
   Future<void> setString(String key, String value) =>
       _preferences.setString(key, value);
-
-  Future<void> setStringList(String key, List<String> value) =>
-      _preferences.setStringList(key, value);
 }
