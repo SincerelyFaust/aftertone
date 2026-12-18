@@ -72,10 +72,7 @@ class AboutAppScreen extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 10),
-            _InfoCard(
-              label: t.settings.about.platforms,
-              value: t.settings.about.platformNames,
-            ),
+            _InfoCard(label: t.settings.about.lyricsSource, value: 'LRCLIB'),
             if (UpdateService.isSupported) ...[
               const SizedBox(height: 8),
               Center(

@@ -461,8 +461,7 @@ class _Translations$settings$about$hr_HR implements Translations$settings$about$
 	@override String get title => 'O aplikaciji';
 	@override String get subtitle => 'Verzija, informacije i licence';
 	@override String get description => 'Otkrij stihove, spremi omiljene pjesme i izradi kartice za dijeljenje.';
-	@override String get platforms => 'Platforme';
-	@override String get platformNames => 'Android i iOS';
+	@override String get lyricsSource => 'Izvor stihova';
 	@override String get notAvailable => 'Nije dostupno';
 	@override String get version => 'Verzija';
 	@override String get buildNumber => 'Broj izdanja';
@@ -763,8 +762,7 @@ extension on TranslationsHrHr {
 			'settings.about.title' => 'O aplikaciji',
 			'settings.about.subtitle' => 'Verzija, informacije i licence',
 			'settings.about.description' => 'Otkrij stihove, spremi omiljene pjesme i izradi kartice za dijeljenje.',
-			'settings.about.platforms' => 'Platforme',
-			'settings.about.platformNames' => 'Android i iOS',
+			'settings.about.lyricsSource' => 'Izvor stihova',
 			'settings.about.notAvailable' => 'Nije dostupno',
 			'settings.about.version' => 'Verzija',
 			'settings.about.buildNumber' => 'Broj izdanja',

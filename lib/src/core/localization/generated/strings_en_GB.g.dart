@@ -787,11 +787,8 @@ class Translations$settings$about$en_GB {
 	/// en-GB: 'Discover lyrics, save favourite songs and create cards to share.'
 	String get description => 'Discover lyrics, save favourite songs and create cards to share.';
 
-	/// en-GB: 'Platforms'
-	String get platforms => 'Platforms';
-
-	/// en-GB: 'Android and iOS'
-	String get platformNames => 'Android and iOS';
+	/// en-GB: 'Lyrics source'
+	String get lyricsSource => 'Lyrics source';
 
 	/// en-GB: 'Not available'
 	String get notAvailable => 'Not available';
@@ -1175,8 +1172,7 @@ extension on Translations {
 			'settings.about.title' => 'About',
 			'settings.about.subtitle' => 'Version, information and licenses',
 			'settings.about.description' => 'Discover lyrics, save favourite songs and create cards to share.',
-			'settings.about.platforms' => 'Platforms',
-			'settings.about.platformNames' => 'Android and iOS',
+			'settings.about.lyricsSource' => 'Lyrics source',
 			'settings.about.notAvailable' => 'Not available',
 			'settings.about.version' => 'Version',
 			'settings.about.buildNumber' => 'Build number',
