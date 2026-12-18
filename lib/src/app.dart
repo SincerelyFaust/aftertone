@@ -3,6 +3,7 @@ import 'package:aftertone/src/features/settings/providers/theme_mode_provider.da
 import 'package:aftertone/src/navigation/app_router.dart';
 import 'package:aftertone/src/theme/aftertone_theme.dart';
 import 'package:aftertone/src/widgets/app_loading_host.dart';
+import 'package:aftertone/src/widgets/app_toast_host.dart';
 import 'package:aftertone/src/widgets/updates/update_check_host.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,7 +18,9 @@ class AftertoneApp extends ConsumerWidget {
     routerConfig: appRouter,
     builder: (context, child) => UpdateCheckHost(
       navigatorKey: appNavigatorKey,
-      child: AppLoadingHost(child: child ?? const SizedBox.shrink()),
+      child: AppLoadingHost(
+        child: AppToastHost(child: child ?? const SizedBox.shrink()),
+      ),
     ),
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
     locale: TranslationProvider.of(context).flutterLocale,
