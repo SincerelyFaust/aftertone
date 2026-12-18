@@ -1,4 +1,5 @@
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
+import 'package:aftertone/src/widgets/empty_state_art.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shared presentation for errors and empty states across screens.
@@ -24,28 +25,20 @@ class AppStateView extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    final foreground = isError
-        ? scheme.onErrorContainer
-        : scheme.onPrimaryContainer;
-    final background = isError
-        ? scheme.errorContainer
-        : scheme.primaryContainer;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(26),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: background,
-                shape: BoxShape.circle,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Icon(icon, color: foreground, size: 44),
-              ),
-            ),
+            if (isError)
+              CircleAvatar(
+                radius: 46,
+                backgroundColor: scheme.errorContainer,
+                child: Icon(icon, color: scheme.onErrorContainer, size: 44),
+              )
+            else
+              EmptyStateArt(icon: icon),
             const SizedBox(height: 20),
             Text(title, textAlign: TextAlign.center, style: text.titleLarge),
             if (description != null) ...[
@@ -91,4 +84,45 @@ class AppErrorView extends StatelessWidget {
     onAction: onRetry,
     isError: true,
   );
+}
+
+/// Compact empty state beneath an existing section heading.
+class EmptySection extends StatelessWidget {
+  const new({super.key, required this.icon, required this.message});
+
+  final IconData icon;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final stacked =
+              constraints.maxWidth < 240 ||
+              MediaQuery.textScalerOf(context).scale(14) > 22;
+          final art = EmptyStateArt(icon: icon, width: 84);
+          final copy = Text(
+            message,
+            textAlign: stacked ? TextAlign.center : TextAlign.start,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          );
+          if (stacked) {
+            return Column(children: [art, const SizedBox(height: 12), copy]);
+          }
+          return Row(
+            children: [
+              art,
+              const SizedBox(width: 16),
+              Expanded(child: copy),
+            ],
+          );
+        },
+      ),
+    );
+  }
 }

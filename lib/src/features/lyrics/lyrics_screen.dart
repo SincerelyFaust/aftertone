@@ -62,7 +62,13 @@ class LyricsScreen extends ConsumerWidget {
 
   Widget _empty(BuildContext context, String message) => Scaffold(
     appBar: AppBar(leading: const AppBackButton(fallbackPath: '/search')),
-    body: AppStateView(icon: Icons.music_off, title: message),
+    body: SafeArea(
+      child: Center(
+        child: SingleChildScrollView(
+          child: AppStateView(icon: Icons.music_off_rounded, title: message),
+        ),
+      ),
+    ),
   );
 }
 
@@ -204,7 +210,9 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
                 const SizedBox(height: 30),
                 if (song.instrumental || song.lyrics.isEmpty)
                   AppStateView(
-                    icon: Icons.music_off,
+                    icon: song.instrumental
+                        ? Icons.graphic_eq_rounded
+                        : Icons.music_off_rounded,
                     title: song.instrumental
                         ? t.lyrics.instrumental
                         : t.lyrics.unavailable,

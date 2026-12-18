@@ -227,7 +227,7 @@ class _Translations$library$savedSongs$hr_HR implements Translations$library$sav
 
 	// Translations
 	@override String get title => 'Spremljene pjesme';
-	@override String get empty => 'Tvoje omiljene pjesme pojavit će se ovdje.';
+	@override String get empty => 'Za spremanje pjesme dodirni oznaku u gornjem desnom kutu.';
 }
 
 // Path: library.savedLines
@@ -238,7 +238,7 @@ class _Translations$library$savedLines$hr_HR implements Translations$library$sav
 
 	// Translations
 	@override String get title => 'Spremljeni stihovi';
-	@override String get empty => 'Spremi odabrane stihove za kasnije.';
+	@override String get empty => 'Odaberi stihove pa dodirni oznaku sa znakom plus.';
 	@override String get remove => 'Ukloni spremljene stihove';
 }
 
@@ -614,9 +614,9 @@ extension on TranslationsHrHr {
 			'search.results.tryDifferent' => 'Pokušaj s drugim naslovom ili izvođačem.',
 			'library.title' => 'Biblioteka',
 			'library.savedSongs.title' => 'Spremljene pjesme',
-			'library.savedSongs.empty' => 'Tvoje omiljene pjesme pojavit će se ovdje.',
+			'library.savedSongs.empty' => 'Za spremanje pjesme dodirni oznaku u gornjem desnom kutu.',
 			'library.savedLines.title' => 'Spremljeni stihovi',
-			'library.savedLines.empty' => 'Spremi odabrane stihove za kasnije.',
+			'library.savedLines.empty' => 'Odaberi stihove pa dodirni oznaku sa znakom plus.',
 			'library.savedLines.remove' => 'Ukloni spremljene stihove',
 			'library.savedMessage' => 'Spremljeno u biblioteku.',
 			'lyrics.networkError' => 'Učitavanje nije uspjelo. Provjeri vezu i pokušaj ponovno.',

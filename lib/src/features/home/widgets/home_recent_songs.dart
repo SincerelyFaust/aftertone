@@ -2,6 +2,7 @@ import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/features/library/widgets/library_song_list.dart';
 import 'package:aftertone/src/features/library/widgets/library_song_tile.dart';
 import 'package:aftertone/src/features/lyrics/models/song_metadata.dart';
+import 'package:aftertone/src/widgets/app_state_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeRecentSongs extends StatelessWidget {
@@ -12,25 +13,9 @@ class HomeRecentSongs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (songs.isEmpty) {
-      final theme = Theme.of(context);
-      final scheme = theme.colorScheme;
-
-      return Card(
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Row(
-            children: [
-              Icon(Icons.history_rounded, color: scheme.primary, size: 28),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(
-                  context.t.home.recent.empty,
-                  style: theme.textTheme.bodyMedium,
-                ),
-              ),
-            ],
-          ),
-        ),
+      return EmptySection(
+        icon: Icons.history_rounded,
+        message: context.t.home.recent.empty,
       );
     }
 

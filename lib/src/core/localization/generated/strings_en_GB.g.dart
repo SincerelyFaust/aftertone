@@ -348,8 +348,8 @@ class Translations$library$savedSongs$en_GB {
 	/// en-GB: 'Saved songs'
 	String get title => 'Saved songs';
 
-	/// en-GB: 'Your favourite songs will appear here.'
-	String get empty => 'Your favourite songs will appear here.';
+	/// en-GB: 'Tap the bookmark on a song to save it here.'
+	String get empty => 'Tap the bookmark on a song to save it here.';
 }
 
 // Path: library.savedLines
@@ -363,8 +363,8 @@ class Translations$library$savedLines$en_GB {
 	/// en-GB: 'Saved lines'
 	String get title => 'Saved lines';
 
-	/// en-GB: 'Save a selection of lyrics to revisit it here.'
-	String get empty => 'Save a selection of lyrics to revisit it here.';
+	/// en-GB: 'Select a few lines, then tap the bookmark with a plus sign.'
+	String get empty => 'Select a few lines, then tap the bookmark with a plus sign.';
 
 	/// en-GB: 'Remove saved lines'
 	String get remove => 'Remove saved lines';
@@ -1024,9 +1024,9 @@ extension on Translations {
 			'search.results.tryDifferent' => 'Try a different title or artist.',
 			'library.title' => 'Library',
 			'library.savedSongs.title' => 'Saved songs',
-			'library.savedSongs.empty' => 'Your favourite songs will appear here.',
+			'library.savedSongs.empty' => 'Tap the bookmark on a song to save it here.',
 			'library.savedLines.title' => 'Saved lines',
-			'library.savedLines.empty' => 'Save a selection of lyrics to revisit it here.',
+			'library.savedLines.empty' => 'Select a few lines, then tap the bookmark with a plus sign.',
 			'library.savedLines.remove' => 'Remove saved lines',
 			'library.savedMessage' => 'Saved to your library.',
 			'lyrics.networkError' => 'Could not load lyrics. Check your connection and try again.',

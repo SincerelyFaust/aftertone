@@ -177,7 +177,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget _emptyContent(Widget child) => SliverFillRemaining(
     hasScrollBody: false,
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.viewInsetsOf(context).bottom == 0
+            ? mainNavigationBottomPadding(context)
+            : 0,
+      ),
       child: child,
     ),
   );
@@ -242,7 +246,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         data: (songs) => songs.isEmpty
             ? _emptyContent(
                 AppStateView(
-                  icon: Icons.music_off_rounded,
+                  icon: Icons.search_off_rounded,
                   title: t.search.results.empty,
                   description: t.search.results.tryDifferent,
                 ),

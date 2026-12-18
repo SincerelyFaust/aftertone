@@ -41,11 +41,11 @@
     "title": "Biblioteka",
     "savedSongs": {
       "title": "Spremljene pjesme",
-      "empty": "Tvoje omiljene pjesme pojavit će se ovdje."
+      "empty": "Za spremanje pjesme dodirni oznaku u gornjem desnom kutu."
     },
     "savedLines": {
       "title": "Spremljeni stihovi",
-      "empty": "Spremi odabrane stihove za kasnije.",
+      "empty": "Odaberi stihove pa dodirni oznaku sa znakom plus.",
       "remove": "Ukloni spremljene stihove"
     },
     "savedMessage": "Spremljeno u biblioteku."

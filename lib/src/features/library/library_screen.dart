@@ -47,7 +47,10 @@ class LibraryScreen extends ConsumerWidget {
                     AppSectionHeading(t.library.savedSongs.title),
                     const SizedBox(height: 10),
                     if (data.favourites.isEmpty)
-                      Text(t.library.savedSongs.empty)
+                      EmptySection(
+                        icon: Icons.bookmark_border_rounded,
+                        message: t.library.savedSongs.empty,
+                      )
                     else
                       LibrarySongList(
                         songs: data.favourites,
@@ -56,7 +59,11 @@ class LibraryScreen extends ConsumerWidget {
                     const SizedBox(height: 28),
                     AppSectionHeading(t.library.savedLines.title),
                     const SizedBox(height: 12),
-                    if (data.lines.isEmpty) Text(t.library.savedLines.empty),
+                    if (data.lines.isEmpty)
+                      EmptySection(
+                        icon: Icons.format_quote_rounded,
+                        message: t.library.savedLines.empty,
+                      ),
                     for (final selection in data.lines)
                       Padding(
                         key: ValueKey((selection.song.id, selection.text)),

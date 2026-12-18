@@ -41,11 +41,11 @@
     "title": "Library",
     "savedSongs": {
       "title": "Saved songs",
-      "empty": "Your favourite songs will appear here."
+      "empty": "Tap the bookmark on a song to save it here."
     },
     "savedLines": {
       "title": "Saved lines",
-      "empty": "Save a selection of lyrics to revisit it here.",
+      "empty": "Select a few lines, then tap the bookmark with a plus sign.",
       "remove": "Remove saved lines"
     },
     "savedMessage": "Saved to your library."
