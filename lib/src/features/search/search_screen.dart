@@ -29,7 +29,7 @@ class SearchScreen extends ConsumerStatefulWidget {
 class _SearchScreenState extends ConsumerState<SearchScreen> {
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
-  final _debouncer = Debouncer(const Duration(milliseconds: 450));
+  final _debouncer = Debouncer(const Duration(milliseconds: 600));
   Timer? _historyTimer;
   String _inputQuery = '';
   String _query = '';
