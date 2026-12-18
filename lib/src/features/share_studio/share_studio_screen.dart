@@ -80,6 +80,7 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
   Future<void> _expandPreview() async {
     await showDialog<void>(
       context: context,
+      useSafeArea: false,
       builder: (context) =>
           StudioFullscreenPreview(format: _design.format, card: _buildCard()),
     );
