@@ -47,10 +47,10 @@ class LyricsScreen extends ConsumerWidget {
             appBar: AppBar(
               leading: const AppBackButton(fallbackPath: '/search'),
             ),
-            body: SafeArea(
-              top: false,
-              child: Center(
-                child: SingleChildScrollView(
+            body: Center(
+              child: SingleChildScrollView(
+                child: SafeArea(
+                  top: false,
                   child: LyricsErrorView(
                     error: error,
                     onRetry: () => ref.invalidate(songProvider(songId)),
@@ -70,9 +70,10 @@ class LyricsScreen extends ConsumerWidget {
 
   Widget _empty(BuildContext context, String message) => Scaffold(
     appBar: AppBar(leading: const AppBackButton(fallbackPath: '/search')),
-    body: SafeArea(
-      child: Center(
-        child: SingleChildScrollView(
+    body: Center(
+      child: SingleChildScrollView(
+        child: SafeArea(
+          top: false,
           child: AppStateView(icon: Icons.music_off_rounded, title: message),
         ),
       ),

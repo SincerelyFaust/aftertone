@@ -127,9 +127,9 @@ class _UpdateSheet extends StatelessWidget {
     final scheme = theme.colorScheme;
     final notes = _notesPreview(release.notes);
 
-    return SafeArea(
-      top: false,
-      child: SingleChildScrollView(
+    return SingleChildScrollView(
+      child: SafeArea(
+        top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
           child: Column(

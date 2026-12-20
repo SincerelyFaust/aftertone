@@ -12,9 +12,9 @@ class ClearCacheSheet extends StatelessWidget {
     final t = context.t;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    return SafeArea(
-      top: false,
-      child: SingleChildScrollView(
+    return SingleChildScrollView(
+      child: SafeArea(
+        top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
           child: Column(

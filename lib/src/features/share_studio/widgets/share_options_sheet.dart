@@ -9,9 +9,10 @@ class ShareOptionsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.t.shareStudio;
-    return SafeArea(
-      child: SingleChildScrollView(
-        physics: const ScrollPhysics(),
+    return SingleChildScrollView(
+      physics: const ScrollPhysics(),
+      child: SafeArea(
+        top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           child: Column(

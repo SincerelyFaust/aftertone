@@ -90,6 +90,7 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
     if (_sharing) return;
     final action = await showModalBottomSheet<ShareAction>(
       context: context,
+      useSafeArea: true,
       showDragHandle: true,
       isScrollControlled: true,
       builder: (context) => const ShareOptionsSheet(),
