@@ -4,8 +4,8 @@ import 'dart:math' as math;
 import 'package:aftertone/src/core/async/debouncer.dart';
 import 'package:aftertone/src/core/extensions/context_extensions.dart';
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
-import 'package:aftertone/src/features/lyrics/lyrics_error_message.dart';
 import 'package:aftertone/src/features/lyrics/models/song_summary.dart';
+import 'package:aftertone/src/features/lyrics/widgets/lyrics_error_view.dart';
 import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
 import 'package:aftertone/src/features/lyrics/widgets/song_tile.dart';
 import 'package:aftertone/src/features/search/controllers/search_history_controller.dart';
@@ -239,8 +239,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         loading: () =>
             _scrollContent(context, const SongListSkeleton(count: 7)),
         error: (error, _) => _emptyContent(
-          AppErrorView(
-            message: lyricsErrorMessage(t, error),
+          LyricsErrorView(
+            error: error,
             onRetry: () => ref.invalidate(songSearchProvider(query)),
             retrying: state.isLoading,
           ),

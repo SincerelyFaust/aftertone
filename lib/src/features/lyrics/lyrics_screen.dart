@@ -4,9 +4,9 @@ import 'package:aftertone/src/core/extensions/context_extensions.dart';
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/features/library/models/library_data.dart';
 import 'package:aftertone/src/features/library/providers/library_provider.dart';
-import 'package:aftertone/src/features/lyrics/lyrics_error_message.dart';
 import 'package:aftertone/src/features/lyrics/models/song.dart';
 import 'package:aftertone/src/features/lyrics/providers/lyrics_providers.dart';
+import 'package:aftertone/src/features/lyrics/widgets/lyrics_error_view.dart';
 import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
 import 'package:aftertone/src/widgets/app_activity_indicator.dart';
 import 'package:aftertone/src/widgets/app_back_button.dart';
@@ -51,8 +51,8 @@ class LyricsScreen extends ConsumerWidget {
               top: false,
               child: Center(
                 child: SingleChildScrollView(
-                  child: AppErrorView(
-                    message: lyricsErrorMessage(t, error),
+                  child: LyricsErrorView(
+                    error: error,
                     onRetry: () => ref.invalidate(songProvider(songId)),
                     retrying: song.isLoading,
                   ),
