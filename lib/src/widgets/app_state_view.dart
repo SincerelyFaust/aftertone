@@ -62,10 +62,7 @@ class AppStateView extends StatelessWidget {
                 FilledButton.icon(
                   onPressed: actionBusy ? null : onAction,
                   icon: actionBusy
-                      ? AppActivityIndicator(
-                          size: 18,
-                          color: scheme.onSurfaceVariant,
-                        )
+                      ? const AppActivityIndicator(size: 18)
                       : const Icon(Icons.refresh, size: 18),
                   label: Text(actionLabel!),
                 )
