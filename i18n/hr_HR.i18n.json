@@ -13,7 +13,8 @@
     "notSpecified": "Nije navedeno",
     "noMatchingOptions": "Nema odgovarajućih opcija",
     "tagline": "Pronađi svoje riječi u glazbi.",
-    "saveError": "Spremanje nije uspjelo."
+    "saveError": "Spremanje nije uspjelo.",
+    "loadError": "Sadržaj nije moguće učitati. Pokušaj ponovno."
   },
   "home": {
     "title": "Početna",
@@ -51,7 +52,11 @@
     "savedMessage": "Spremljeno u biblioteku."
   },
   "lyrics": {
-    "networkError": "Učitavanje nije uspjelo. Provjeri vezu i pokušaj ponovno.",
+    "networkError": "Povezivanje s uslugom za tekstove pjesama nije uspjelo. Provjeri internetsku vezu i pokušaj ponovno.",
+    "timeoutError": "Zahtjev je istekao. Pokušaj ponovno za koji trenutak.",
+    "serviceError": "Usluga za tekstove pjesama privremeno je nedostupna. Pokušaj ponovno kasnije.",
+    "rateLimitError": "Previše zahtjeva. Pričekaj malo prije ponovnog pokušaja.",
+    "secureConnectionError": "Nije moguće uspostaviti sigurnu vezu s uslugom za tekstove pjesama.",
     "unavailable": "Stihovi nisu dostupni",
     "instrumental": "Ova je pjesma instrumentalna.",
     "selection": {

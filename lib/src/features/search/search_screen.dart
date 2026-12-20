@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:aftertone/src/core/async/debouncer.dart';
 import 'package:aftertone/src/core/extensions/context_extensions.dart';
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
+import 'package:aftertone/src/features/lyrics/lyrics_error_message.dart';
 import 'package:aftertone/src/features/lyrics/models/song_summary.dart';
 import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
 import 'package:aftertone/src/features/lyrics/widgets/song_tile.dart';
@@ -138,7 +139,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         controller: _scrollController,
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         appBar: SliverAppBar(
-          primary: false,
           floating: true,
           snap: true,
           title: Text(t.search.title),
@@ -191,15 +191,16 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final state = ref.watch(searchHistoryProvider);
     return AppContentReveal.sliver(
       key: const ValueKey('history'),
-      loading: state.isLoading && !state.hasValue,
+      loading: state.isLoading && !state.hasValue && !state.hasError,
       child: state.when(
-        skipLoadingOnRefresh: state.hasValue,
-        skipLoadingOnReload: state.hasValue,
+        skipLoadingOnRefresh: true,
+        skipLoadingOnReload: state.hasValue || state.hasError,
         loading: () => _scrollContent(context, const RecentSearchesSkeleton()),
         error: (_, _) => _emptyContent(
           AppErrorView(
-            message: t.common.saveError,
+            message: t.common.loadError,
             onRetry: () => ref.invalidate(searchHistoryProvider),
+            retrying: state.isLoading,
           ),
         ),
         data: (queries) => queries.isEmpty
@@ -231,16 +232,17 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final state = ref.watch(songSearchProvider(query));
     return AppContentReveal.sliver(
       key: ValueKey(('results', query)),
-      loading: state.isLoading && !state.hasValue,
+      loading: state.isLoading && !state.hasValue && !state.hasError,
       child: state.when(
-        skipLoadingOnRefresh: state.hasValue,
-        skipLoadingOnReload: state.hasValue,
+        skipLoadingOnRefresh: true,
+        skipLoadingOnReload: state.hasValue || state.hasError,
         loading: () =>
             _scrollContent(context, const SongListSkeleton(count: 7)),
-        error: (_, _) => _emptyContent(
+        error: (error, _) => _emptyContent(
           AppErrorView(
-            message: t.lyrics.networkError,
+            message: lyricsErrorMessage(t, error),
             onRetry: () => ref.invalidate(songSearchProvider(query)),
+            retrying: state.isLoading,
           ),
         ),
         data: (songs) => songs.isEmpty

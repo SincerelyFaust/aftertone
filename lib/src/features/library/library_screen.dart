@@ -20,19 +20,21 @@ class LibraryScreen extends ConsumerWidget {
     final library = ref.watch(libraryProvider);
     return Scaffold(
       body: AppScrollView(
-        appBar: SliverAppBar(primary: false, title: Text(t.library.title)),
+        appBar: SliverAppBar(title: Text(t.library.title)),
         slivers: [
           AppContentReveal.sliver(
-            loading: library.isLoading && !library.hasValue,
+            loading:
+                library.isLoading && !library.hasValue && !library.hasError,
             child: library.when(
-              skipLoadingOnRefresh: library.hasValue,
-              skipLoadingOnReload: library.hasValue,
+              skipLoadingOnRefresh: true,
+              skipLoadingOnReload: library.hasValue || library.hasError,
               loading: () => const LibrarySkeleton(),
               error: (_, _) => SliverFillRemaining(
                 hasScrollBody: false,
                 child: AppErrorView(
-                  message: t.common.saveError,
+                  message: t.common.loadError,
                   onRetry: () => ref.invalidate(libraryProvider),
+                  retrying: library.isLoading,
                 ),
               ),
               data: (data) => SliverPadding(

@@ -13,7 +13,8 @@
     "notSpecified": "Not specified",
     "noMatchingOptions": "No matching options",
     "tagline": "Find your words in music.",
-    "saveError": "Could not save your changes."
+    "saveError": "Could not save your changes.",
+    "loadError": "Could not load content. Try again."
   },
   "home": {
     "title": "Home",
@@ -51,7 +52,11 @@
     "savedMessage": "Saved to your library."
   },
   "lyrics": {
-    "networkError": "Could not load lyrics. Check your connection and try again.",
+    "networkError": "Could not reach the lyrics service. Check your internet connection and try again.",
+    "timeoutError": "The request timed out. Try again in a moment.",
+    "serviceError": "The lyrics service is temporarily unavailable. Try again later.",
+    "rateLimitError": "Too many requests. Wait a moment before trying again.",
+    "secureConnectionError": "Could not establish a secure connection to the lyrics service.",
     "unavailable": "Lyrics unavailable",
     "instrumental": "This track is instrumental.",
     "selection": {

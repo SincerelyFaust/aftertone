@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
+import 'package:aftertone/src/widgets/app_activity_indicator.dart';
 import 'package:aftertone/src/widgets/empty_state_art.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,6 +15,7 @@ class AppStateView extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.isError = false,
+    this.actionBusy = false,
   });
 
   final IconData icon;
@@ -20,6 +24,7 @@ class AppStateView extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
   final bool isError;
+  final bool actionBusy;
 
   @override
   Widget build(BuildContext context) {
@@ -51,16 +56,24 @@ class AppStateView extends StatelessWidget {
                 ),
               ),
             ],
-            if (actionLabel != null && onAction != null) ...[
+            if (actionLabel != null && (onAction != null || actionBusy)) ...[
               const SizedBox(height: 20),
               if (isError)
                 FilledButton.icon(
-                  onPressed: onAction,
-                  icon: const Icon(Icons.refresh),
+                  onPressed: actionBusy ? null : onAction,
+                  icon: actionBusy
+                      ? AppActivityIndicator(
+                          size: 18,
+                          color: scheme.onSurfaceVariant,
+                        )
+                      : const Icon(Icons.refresh, size: 18),
                   label: Text(actionLabel!),
                 )
               else
-                FilledButton(onPressed: onAction, child: Text(actionLabel!)),
+                FilledButton(
+                  onPressed: actionBusy ? null : onAction,
+                  child: Text(actionLabel!),
+                ),
             ],
           ],
         ),
@@ -69,19 +82,54 @@ class AppStateView extends StatelessWidget {
   }
 }
 
-class AppErrorView extends StatelessWidget {
-  const new({super.key, required this.message, this.onRetry});
+class AppErrorView extends StatefulWidget {
+  const new({
+    super.key,
+    required this.message,
+    this.onRetry,
+    this.retrying = false,
+  });
 
   final String message;
   final VoidCallback? onRetry;
+  final bool retrying;
+
+  @override
+  State<AppErrorView> createState() => _AppErrorViewState();
+}
+
+class _AppErrorViewState extends State<AppErrorView> {
+  Timer? _retryCooldown;
+
+  bool get _busy => widget.retrying || _retryCooldown != null;
+
+  void _retry() {
+    if (_busy || widget.onRetry == null) return;
+
+    // Keep fast failures (such as an offline request) from flashing or
+    // accepting repeated taps before the provider reports its new state.
+    setState(() {
+      _retryCooldown = Timer(const Duration(milliseconds: 800), () {
+        setState(() => _retryCooldown = null);
+      });
+    });
+    widget.onRetry!();
+  }
+
+  @override
+  void dispose() {
+    _retryCooldown?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) => AppStateView(
     icon: Icons.error_outline_rounded,
     title: context.t.common.error,
-    description: message,
-    actionLabel: onRetry == null ? null : context.t.common.retry,
-    onAction: onRetry,
+    description: widget.message,
+    actionLabel: widget.onRetry == null ? null : context.t.common.retry,
+    onAction: widget.onRetry == null ? null : _retry,
+    actionBusy: _busy,
     isError: true,
   );
 }

@@ -100,6 +100,9 @@ class Translations$common$en_GB {
 
 	/// en-GB: 'Could not save your changes.'
 	String get saveError => 'Could not save your changes.';
+
+	/// en-GB: 'Could not load content. Try again.'
+	String get loadError => 'Could not load content. Try again.';
 }
 
 // Path: home
@@ -167,8 +170,20 @@ class Translations$lyrics$en_GB {
 
 	// Translations
 
-	/// en-GB: 'Could not load lyrics. Check your connection and try again.'
-	String get networkError => 'Could not load lyrics. Check your connection and try again.';
+	/// en-GB: 'Could not reach the lyrics service. Check your internet connection and try again.'
+	String get networkError => 'Could not reach the lyrics service. Check your internet connection and try again.';
+
+	/// en-GB: 'The request timed out. Try again in a moment.'
+	String get timeoutError => 'The request timed out. Try again in a moment.';
+
+	/// en-GB: 'The lyrics service is temporarily unavailable. Try again later.'
+	String get serviceError => 'The lyrics service is temporarily unavailable. Try again later.';
+
+	/// en-GB: 'Too many requests. Wait a moment before trying again.'
+	String get rateLimitError => 'Too many requests. Wait a moment before trying again.';
+
+	/// en-GB: 'Could not establish a secure connection to the lyrics service.'
+	String get secureConnectionError => 'Could not establish a secure connection to the lyrics service.';
 
 	/// en-GB: 'Lyrics unavailable'
 	String get unavailable => 'Lyrics unavailable';
@@ -1010,6 +1025,7 @@ extension on Translations {
 			'common.noMatchingOptions' => 'No matching options',
 			'common.tagline' => 'Find your words in music.',
 			'common.saveError' => 'Could not save your changes.',
+			'common.loadError' => 'Could not load content. Try again.',
 			'home.title' => 'Home',
 			'home.intro' => 'Discover lyrics, save the songs that stay with you and share the lines that matter.',
 			'home.recent.title' => 'Recently viewed',
@@ -1029,7 +1045,11 @@ extension on Translations {
 			'library.savedLines.empty' => 'Select a few lines, then tap the bookmark with a plus sign.',
 			'library.savedLines.remove' => 'Remove saved lines',
 			'library.savedMessage' => 'Saved to your library.',
-			'lyrics.networkError' => 'Could not load lyrics. Check your connection and try again.',
+			'lyrics.networkError' => 'Could not reach the lyrics service. Check your internet connection and try again.',
+			'lyrics.timeoutError' => 'The request timed out. Try again in a moment.',
+			'lyrics.serviceError' => 'The lyrics service is temporarily unavailable. Try again later.',
+			'lyrics.rateLimitError' => 'Too many requests. Wait a moment before trying again.',
+			'lyrics.secureConnectionError' => 'Could not establish a secure connection to the lyrics service.',
 			'lyrics.unavailable' => 'Lyrics unavailable',
 			'lyrics.instrumental' => 'This track is instrumental.',
 			'lyrics.selection.hint' => 'Tap lines to select them.',

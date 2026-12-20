@@ -20,7 +20,6 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       body: AppScrollView(
         appBar: SliverAppBar(
-          primary: false,
           leading: const AppBackButton(fallbackPath: '/'),
           titleSpacing: 8,
           title: Text(t.settings.title),

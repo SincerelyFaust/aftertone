@@ -4,6 +4,7 @@ import 'package:aftertone/src/core/extensions/context_extensions.dart';
 import 'package:aftertone/src/core/localization/generated/strings.g.dart';
 import 'package:aftertone/src/features/library/models/library_data.dart';
 import 'package:aftertone/src/features/library/providers/library_provider.dart';
+import 'package:aftertone/src/features/lyrics/lyrics_error_message.dart';
 import 'package:aftertone/src/features/lyrics/models/song.dart';
 import 'package:aftertone/src/features/lyrics/providers/lyrics_providers.dart';
 import 'package:aftertone/src/features/lyrics/widgets/lyrics_skeletons.dart';
@@ -30,26 +31,33 @@ class LyricsScreen extends ConsumerWidget {
       color: Theme.of(context).scaffoldBackgroundColor,
       child: AppContentReveal(
         key: ValueKey(songId),
-        loading: song.isLoading && !song.hasValue,
+        loading: song.isLoading && !song.hasValue && !song.hasError,
         child: song.when(
-          skipLoadingOnRefresh: song.hasValue,
-          skipLoadingOnReload: song.hasValue,
+          skipLoadingOnRefresh: true,
+          skipLoadingOnReload: song.hasValue || song.hasError,
           loading: () => const Scaffold(
             body: AppScrollView(
               appBar: SliverAppBar(
-                primary: false,
                 leading: AppBackButton(fallbackPath: '/search'),
               ),
               slivers: [LyricsReaderSkeleton()],
             ),
           ),
-          error: (_, _) => Scaffold(
+          error: (error, _) => Scaffold(
             appBar: AppBar(
               leading: const AppBackButton(fallbackPath: '/search'),
             ),
-            body: AppErrorView(
-              message: t.lyrics.networkError,
-              onRetry: () => ref.invalidate(songProvider(songId)),
+            body: SafeArea(
+              top: false,
+              child: Center(
+                child: SingleChildScrollView(
+                  child: AppErrorView(
+                    message: lyricsErrorMessage(t, error),
+                    onRetry: () => ref.invalidate(songProvider(songId)),
+                    retrying: song.isLoading,
+                  ),
+                ),
+              ),
             ),
           ),
           data: (value) => value == null
@@ -163,7 +171,6 @@ class _LyricsReaderState extends ConsumerState<_LyricsReader> {
     return Scaffold(
       body: AppScrollView(
         appBar: SliverAppBar(
-          primary: false,
           leading: const AppBackButton(fallbackPath: '/search'),
           actions: [
             IconButton(

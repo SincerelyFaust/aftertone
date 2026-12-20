@@ -112,17 +112,18 @@ class _CacheScreenState extends ConsumerState<CacheScreen> {
               ),
         children: [
           AppContentReveal(
-            loading: usage.isLoading && !usage.hasValue,
+            loading: usage.isLoading && !usage.hasValue && !usage.hasError,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: usage.when(
-                skipLoadingOnRefresh: usage.hasValue,
-                skipLoadingOnReload: usage.hasValue,
+                skipLoadingOnRefresh: true,
+                skipLoadingOnReload: usage.hasValue || usage.hasError,
                 loading: () => const [_CacheSkeleton()],
                 error: (_, _) => [
                   AppErrorView(
                     message: t.settings.cache.loadError,
                     onRetry: () => ref.invalidate(cacheUsageProvider),
+                    retrying: usage.isLoading,
                   ),
                 ],
                 data: (data) => [

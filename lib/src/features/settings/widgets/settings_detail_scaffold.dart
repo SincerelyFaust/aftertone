@@ -22,7 +22,6 @@ class SettingsDetailScaffold extends StatelessWidget {
     bottomNavigationBar: bottomNavigationBar,
     body: AppScrollView(
       appBar: SliverAppBar(
-        primary: false,
         leading: AppBackButton(fallbackPath: '/settings', enabled: backEnabled),
         titleSpacing: 8,
         title: Text(title),

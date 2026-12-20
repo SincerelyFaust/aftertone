@@ -69,6 +69,7 @@ class _Translations$common$hr_HR implements Translations$common$en_GB {
 	@override String get noMatchingOptions => 'Nema odgovarajućih opcija';
 	@override String get tagline => 'Pronađi svoje riječi u glazbi.';
 	@override String get saveError => 'Spremanje nije uspjelo.';
+	@override String get loadError => 'Sadržaj nije moguće učitati. Pokušaj ponovno.';
 }
 
 // Path: home
@@ -117,7 +118,11 @@ class _Translations$lyrics$hr_HR implements Translations$lyrics$en_GB {
 	final TranslationsHrHr _root; // ignore: unused_field
 
 	// Translations
-	@override String get networkError => 'Učitavanje nije uspjelo. Provjeri vezu i pokušaj ponovno.';
+	@override String get networkError => 'Povezivanje s uslugom za tekstove pjesama nije uspjelo. Provjeri internetsku vezu i pokušaj ponovno.';
+	@override String get timeoutError => 'Zahtjev je istekao. Pokušaj ponovno za koji trenutak.';
+	@override String get serviceError => 'Usluga za tekstove pjesama privremeno je nedostupna. Pokušaj ponovno kasnije.';
+	@override String get rateLimitError => 'Previše zahtjeva. Pričekaj malo prije ponovnog pokušaja.';
+	@override String get secureConnectionError => 'Nije moguće uspostaviti sigurnu vezu s uslugom za tekstove pjesama.';
 	@override String get unavailable => 'Stihovi nisu dostupni';
 	@override String get instrumental => 'Ova je pjesma instrumentalna.';
 	@override late final _Translations$lyrics$selection$hr_HR selection = _Translations$lyrics$selection$hr_HR._(_root);
@@ -600,6 +605,7 @@ extension on TranslationsHrHr {
 			'common.noMatchingOptions' => 'Nema odgovarajućih opcija',
 			'common.tagline' => 'Pronađi svoje riječi u glazbi.',
 			'common.saveError' => 'Spremanje nije uspjelo.',
+			'common.loadError' => 'Sadržaj nije moguće učitati. Pokušaj ponovno.',
 			'home.title' => 'Početna',
 			'home.intro' => 'Otkrij tekstove, spremi pjesme koje pamtiš i podijeli stihove koji ti znače.',
 			'home.recent.title' => 'Nedavno pregledano',
@@ -619,7 +625,11 @@ extension on TranslationsHrHr {
 			'library.savedLines.empty' => 'Odaberi stihove pa dodirni oznaku sa znakom plus.',
 			'library.savedLines.remove' => 'Ukloni spremljene stihove',
 			'library.savedMessage' => 'Spremljeno u biblioteku.',
-			'lyrics.networkError' => 'Učitavanje nije uspjelo. Provjeri vezu i pokušaj ponovno.',
+			'lyrics.networkError' => 'Povezivanje s uslugom za tekstove pjesama nije uspjelo. Provjeri internetsku vezu i pokušaj ponovno.',
+			'lyrics.timeoutError' => 'Zahtjev je istekao. Pokušaj ponovno za koji trenutak.',
+			'lyrics.serviceError' => 'Usluga za tekstove pjesama privremeno je nedostupna. Pokušaj ponovno kasnije.',
+			'lyrics.rateLimitError' => 'Previše zahtjeva. Pričekaj malo prije ponovnog pokušaja.',
+			'lyrics.secureConnectionError' => 'Nije moguće uspostaviti sigurnu vezu s uslugom za tekstove pjesama.',
 			'lyrics.unavailable' => 'Stihovi nisu dostupni',
 			'lyrics.instrumental' => 'Ova je pjesma instrumentalna.',
 			'lyrics.selection.hint' => 'Dodirni stihove za odabir.',

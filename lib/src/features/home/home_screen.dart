@@ -27,7 +27,6 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       body: AppScrollView(
         appBar: SliverAppBar(
-          primary: false,
           title: const Row(
             children: [
               AppLogomark(size: 34),
@@ -56,10 +55,13 @@ class HomeScreen extends ConsumerWidget {
                 const HomeDiscoveryCard(),
                 const SizedBox(height: 20),
                 AppContentReveal(
-                  loading: library.isLoading && !library.hasValue,
+                  loading:
+                      library.isLoading &&
+                      !library.hasValue &&
+                      !library.hasError,
                   child: library.when(
-                    skipLoadingOnRefresh: library.hasValue,
-                    skipLoadingOnReload: library.hasValue,
+                    skipLoadingOnRefresh: true,
+                    skipLoadingOnReload: library.hasValue || library.hasError,
                     loading: () => Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -71,8 +73,9 @@ class HomeScreen extends ConsumerWidget {
                       ],
                     ),
                     error: (_, _) => AppErrorView(
-                      message: t.common.saveError,
+                      message: t.common.loadError,
                       onRetry: () => ref.invalidate(libraryProvider),
+                      retrying: library.isLoading,
                     ),
                     data: (data) => Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -180,7 +180,6 @@ class _ShareStudioScreenState extends ConsumerState<ShareStudioScreen> {
           builder: (context, constraints) {
             return AppScrollView(
               appBar: SliverAppBar(
-                primary: false,
                 pinned: true,
                 leading: AppBackButton(
                   fallbackPath: '/library',
